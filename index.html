@@ -1790,6 +1790,170 @@ body footer{background:#061a27;color:#c3dfeb;padding-bottom:76px}
 @media(prefers-reduced-motion:reduce){#da-fill{transition:none}}
 
 
+
+#museum-intro.sound-gate:not(.running) .boot-center{visibility:visible}
+#museum-intro.sound-gate #boot-flight{visibility:hidden}
+#museum-intro #gate-play{position:absolute;top:80%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;display:flex;align-items:center;gap:12px;background:#a0ffeb;color:#072545;box-shadow:0 6px 0 #308b91,0 8px 40px #27e9db57;border:1px solid #e0fffc;border-radius:32px;font-size:clamp(15px,2.1vw,20px);padding:16px 24px;font-weight:800;cursor:pointer}
+#museum-intro #gate-play:hover{background:#e2fff7}
+#museum-intro #gate-play[hidden],#museum-intro.finished #gate-play{display:none}
+@media(max-height:500px){#museum-intro #gate-play{top:84%;padding:10px 17px}}
+/* Salle d’arcade */
+#arcade{background:linear-gradient(180deg,#071d32 0,#171d49cd 45%,#1b163bee),url("captures-v16/route-arc-en-ciel.png") center/cover;scroll-margin-top:12px}
+#arcade .section-heading h2 span,#arcade .section-index{color:#ffd47d}
+.hero-actions .arc-jump{display:inline-flex;align-items:center;gap:8px;min-height:46px;color:#ffe993;text-decoration:none;font-size:15px;font-weight:800;border-bottom:2px solid #ffe99375}
+.arc-jump svg{width:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.site-header :is(.brand,.site-nav a,.header-cta){white-space:nowrap}
+@media(min-width:891px) and (max-width:1399px){
+ body .site-header .header-cta{display:none}
+ .site-header .site-nav{gap:clamp(0px,1vw,12px)}
+ .site-header .site-nav a{padding:9px}
+}
+@media(min-width:891px) and (max-width:1110px){
+ body .site-header{gap:8px;padding-inline:12px}
+ .site-header .site-nav{gap:0}
+ .site-header .site-nav a{padding:8px 7px;font-size:13px}
+ .site-header .header-search{font-size:0;gap:0;padding:10px}
+ .site-header .header-actions{gap:8px}
+ #duality-account-trigger{max-width:115px;padding-inline:10px}
+}
+@media(max-width:940px){.hero-actions .arc-jump{font-size:14px;min-height:38px}}
+.arc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.3vw,22px)}
+.arc-choice,#arc-box{--a:#76f6d5;--b:#1b7282;--c:#0a2b46;--d:#132f4d}
+[data-quiz="1"],#arc-box[data-quiz="1"]{--a:#ebc0ff;--b:#7d4cae;--c:#361e58;--d:#2d1f4b}
+[data-quiz="2"],#arc-box[data-quiz="2"]{--a:#ffdf8a;--b:#ce6148;--c:#67293a;--d:#44233c}
+.arc-choice{
+ position:relative;display:flex;flex-direction:column;align-items:start;isolation:isolate;overflow:hidden;
+ padding:clamp(18px,2vw,30px);text-align:left;color:#fff;cursor:pointer;
+ background:radial-gradient(ellipse at 60% 19%,var(--b),transparent 63%),linear-gradient(166deg,var(--c),#081e35 93%);
+ border-radius:24px;border:1px solid #dcfbff4f;box-shadow:0 12px 23px #070d2747,inset 0 2px #ffffff18;
+ transition:transform .28s,border-color .28s;
+}
+.arc-choice::before,.arc-top::after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:radial-gradient(#fff4 1.3px,transparent 1.5px) 0 0/14px 14px;mask-image:linear-gradient(170deg,#000a,transparent 72%)
+}
+.arc-choice:hover,.arc-choice:focus-visible{transform:translateY(-5px);border-color:var(--a)}
+.arc-choice:hover :is(.arc-photos,.arc-illustration){transform:scale(1.05) rotate(3deg)}
+.arc-tag,.arc-code{font-size:11px;font-weight:850;letter-spacing:.13em;color:var(--a)}
+.arc-illustration,.arc-photos{height:clamp(140px,14vw,194px);width:100%;margin:12px auto 18px;position:relative;display:block;transition:transform .32s;filter:drop-shadow(0 10px 12px #020e2e40)}
+.arc-photos img{position:absolute;height:70%;width:65%;left:13%;top:10%;object-fit:cover;border:6px solid #fff9ef;border-bottom-width:14px;border-radius:10px;transform:rotate(-12deg);box-shadow:0 6px 12px #290f3c63}
+.arc-photos img+img{transform:rotate(9deg);left:25%;top:22%}
+.arc-photos i{position:absolute;left:20%;top:14%;width:66%;height:78%;background:linear-gradient(white,white) top left,linear-gradient(white,white) top left,linear-gradient(white,white) bottom right,linear-gradient(white,white) bottom right;background-size:22px 4px,4px 22px,22px 4px,4px 22px;background-repeat:no-repeat;filter:drop-shadow(0 1px 3px #0008)}
+.arc-choice strong{font-size:clamp(23px,2.4vw,36px);line-height:1.04;letter-spacing:-.043em;font-weight:850}
+.arc-choice small{font-size:15px;line-height:1.45;color:#d9ebf7;margin:10px 0 21px}
+.arc-cta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;width:100%;font-size:15px;color:var(--a);font-weight:800}
+.arc-cta b{display:grid;place-items:center;line-height:1;background:var(--a);color:#082334;width:35px;height:35px;border-radius:50%;font-size:20px}
+.arc-account{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:center;color:#e3edff;font-size:14px}
+#arc-profile{background:transparent;color:#a6f7e3;border:0;text-decoration:underline;text-underline-offset:4px;padding:7px;font:inherit;font-weight:700}
+html:has(#arc-box[open]){overflow:hidden}
+#arc-box{
+ position:fixed;inset:0;margin:auto;isolation:isolate;overscroll-behavior:contain;
+ width:min(94vw,745px);max-width:94vw;max-height:92dvh;background:#0b2035;color:#f5fbff;
+ border:1px solid #9edfff56;box-shadow:0 22px 84px #0008;border-radius:26px;
+ padding:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#6895ac transparent
+}
+#arc-box::backdrop{background:#031422d4;backdrop-filter:blur(8px)}
+#arc-box button{font-family:inherit;color:inherit;cursor:pointer;line-height:1.25}
+#arc-box button:disabled{cursor:default}
+#arc-box :is(h2,h3,p,strong){overflow-wrap:anywhere}
+.arc-top{position:relative;isolation:isolate;background:radial-gradient(ellipse at 100% -30%,var(--b),transparent 75%),linear-gradient(100deg,var(--c),var(--d));padding:23px 65px 22px 28px;border-bottom:1px solid #eafcff28}
+#arc-box h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.045em;line-height:1.1;margin-top:5px;font-weight:850}
+#arc-close{position:absolute;top:20px;right:20px;width:38px;height:38px;background:#04172e96;border:1px solid #caffff66;border-radius:50%;font-size:24px}
+#arc-body{padding:24px 28px 26px}
+#arc-body h3{margin:0 0 12px;line-height:1.2;font-size:23px;letter-spacing:-.03em}
+#arc-body p,.arc-small{color:#bcd8e9;line-height:1.52;font-size:15px}
+#arc-body .arc-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+#arc-box .arc-mode,#arc-box .arc-option,#arc-box .arc-btn{
+ border-radius:15px;font-weight:750;border:1px solid #a7dfec46;background:#16344d;
+ text-align:left;padding:14px 16px;font-size:16px;transition:background .16s,border-color .16s
+}
+#arc-box .arc-mode{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;align-items:center}
+.arc-mode>i{display:flex;align-items:end;gap:3px;grid-row:1/3;height:22px}
+.arc-mode>i b{display:block;width:4px;border-radius:5px;background:#ffffff38}
+.arc-mode>i .lit{background:var(--a)}
+#arc-box .arc-mode small{color:#c4ddee;font-weight:550;font-size:13px}
+#arc-box :is(.arc-mode,.arc-option,.arc-btn):is(:hover,:focus-visible):not(:disabled){background:#234c61;border-color:var(--a)}
+#arc-box .arc-mode[aria-pressed=true]{border-color:var(--a);background:var(--c);box-shadow:inset 0 0 0 1px var(--a);color:var(--a)}
+#arc-box .arc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;text-align:center;padding:11px 18px;margin:0}
+#arc-box [tabindex="-1"]:focus{outline:none}
+#arc-box :is(.arc-mode,.arc-option,.arc-btn,#arc-close):focus-visible{outline:2px solid #fff;outline-offset:3px}
+#arc-box .arc-verdict small{display:block;color:inherit;margin-top:8px}
+#arc-box .arc-verdict .arc-meter{margin-top:7px;height:6px}
+@media(prefers-reduced-motion:reduce){#arc-box *,#arcade *{transition:none!important}}
+#arc-box .arc-btn.primary,#arc-box .arc-btn.primary:hover{background:var(--a);color:#0a2033;border-color:transparent}
+#arc-box .arc-btn.primary:hover{filter:brightness(1.09)}
+#arc-box .arc-btn.plain{background:none;border-color:transparent;color:#c4dfec}
+.arc-actions,.arc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.arc-actions{margin-top:19px}
+.arc-actions .primary{flex:1}
+.arc-row{font-size:14px;font-weight:700;color:#e5f6ff}
+.arc-value{color:var(--a);font-weight:800}
+.arc-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 18px}
+.arc-steps i{height:5px;border-radius:5px;background:#e5f7ff24}
+.arc-steps i.now{background:var(--a)}
+.arc-steps i.good{background:#65e8c1}
+.arc-steps i.miss{background:#ff899b}
+.arc-clues{display:grid;gap:8px;list-style:none;padding:0;margin:0 0 16px}
+.arc-clues li{display:flex;align-items:center;gap:13px;border-radius:13px;background:#0616269c;padding:11px 15px;font-size:16px;line-height:1.4}
+.arc-clues li span{color:var(--a);font-size:12px;font-weight:900;letter-spacing:.09em}
+.arc-clues li:last-child{font-weight:650}
+.arc-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#arc-box .arc-option{display:flex;gap:12px;align-items:center;font-size:15px;min-height:57px;padding:11px}
+.arc-option b{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;background:#c9ffff12;font-weight:700;font-size:13px}
+#arc-box .arc-option.correct{background:#154941;border-color:#76efc7;color:#b1ffe7}
+#arc-box .arc-option.wrong{background:#56293e;border-color:#f891a8;color:#ffd2da}
+#arc-box .arc-option:disabled:not(.correct,.wrong){opacity:.65}
+.arc-screen{position:relative;display:block;height:clamp(145px,26vh,250px);aspect-ratio:5/3;max-width:100%;margin:0 auto 17px;border-radius:15px;overflow:hidden;background:#020f1e;box-shadow:0 0 0 4px #041424;border:1px solid #91d4e761}
+.arc-screen img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(var(--zoom));transition:transform .32s ease;transform-origin:var(--focus,50% 50%)}
+#arc-body .arc-verdict{background:#123b40;border-radius:14px;border:1px solid #6be3ba7a;padding:14px 16px;margin:16px 0 0;color:#afffe5;font-size:16px}
+#arc-body .arc-verdict.miss{background:#39283c;color:#ffcfda;border-color:#fc98a44a}
+#arc-body .arc-feedback{font-size:13px;margin:5px 0 0}
+.arc-score{text-align:center;border-radius:19px;padding:20px;background:linear-gradient(145deg,var(--c),#102b42);margin:0 0 18px}
+.arc-score strong{font-size:clamp(36px,6vw,57px);font-weight:880;color:var(--a);letter-spacing:-.05em;line-height:1.1}
+#arc-box .arc-score h3{margin:6px 0}
+.arc-recap{display:grid;gap:5px;padding:0;list-style:none}
+.arc-recap li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;font-size:14px;border-bottom:1px solid #ffffff17}
+.arc-recap b{white-space:nowrap;color:#97f4d2}
+.arc-recap .miss b{color:#ffa3b2}
+.arc-meter{margin:12px 0 6px;height:9px;background:#011928;border-radius:10px;overflow:hidden}
+.arc-meter i{display:block;height:100%;background:#72edd5;border-radius:10px}
+.arc-meter i.gold{background:#ffdf5b}
+#arc-alert{margin:0 28px 20px;font-size:14px;line-height:1.4;color:#ffdf9a}
+#arc-alert:empty{display:none}
+#arc-box[aria-busy=true] #arc-body{opacity:.7;pointer-events:none}
+#arc-box[aria-busy=true] #arc-alert{color:#caf1ed}
+#arc-body .arc-note{font-size:13px;color:#c5dbe8}
+#arc-box .arc-modes + p{font-size:14px}
+@media(max-width:790px){
+ .arc-grid{grid-template-columns:1fr;gap:14px}
+ .arc-choice{display:grid;grid-template-columns:minmax(0,1fr) 32%;gap:5px 8px;align-items:center}
+ .arc-choice .arc-tag,.arc-choice strong,.arc-choice small{grid-column:1}
+ .arc-choice .arc-tag{font-size:10px;margin-bottom:4px}
+ .arc-choice small{font-size:13px;margin:0 0 5px}
+ .arc-illustration,.arc-photos{grid-column:2;grid-row:1/5;min-width:0;margin:0;height:auto;aspect-ratio:1.27}
+ .arc-photos img{border-width:3px;border-bottom-width:7px;border-radius:6px}
+ .arc-cta{justify-content:start;gap:10px}
+ .arc-cta b{width:24px;height:24px;font-size:14px}
+ .arc-account{font-size:13px;gap:2px;text-align:center}
+}
+@media(max-width:540px){
+ #arc-body{padding:17px 15px 19px}
+ .arc-top{padding:17px 50px 16px 16px}
+ #arc-box .arc-mode{padding:12px 10px;display:block}
+ #arc-box .arc-mode>i{display:none}
+ #arc-box .arc-mode small{display:block;margin-top:4px;font-size:11.5px}
+ #arc-box .arc-option{padding:9px 8px;font-size:13px;gap:7px;min-height:51px;overflow-wrap:anywhere}
+ .arc-option b{width:21px;height:21px;font-size:11px}
+ .arc-options{gap:6px}
+ #arc-close{right:13px;top:13px}
+ .arc-clues li{font-size:14px;gap:9px;padding:10px 12px}
+ #arc-box .arc-btn{font-size:14px;padding:10px 12px}
+ .arc-screen{height:auto;width:min(100%,36vh)}
+ .arc-row{font-size:13px}
+ #arc-body p{font-size:14px}
+ #arc-alert{margin:0 15px 14px}
+ .arc-actions{gap:8px;margin-top:14px}
+}
 </style>
 </head>
 <body>
@@ -1878,6 +2042,7 @@ body footer{background:#061a27;color:#c3dfeb;padding-bottom:76px}
    <div class="boot-caption"><i></i><span>MUSÉE NINTENDO <b>3</b>DS</span><i></i></div>
   </div>
  </div>
+ <button id="gate-play" type="button" hidden><span aria-hidden="true">▶</span> Lancer l’intro avec le son</button>
  <button id="boot-start" type="button" disabled><span class="boot-pulse"><span class="boot-play" aria-hidden="true"></span>Clique pour commencer</span></button>
  <button id="boot-sound" type="button" aria-label="Couper la musique de l’intro">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-waves" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="sound-cross" d="m16 10 5 5m0-5-5 5"/></svg>
@@ -1913,6 +2078,7 @@ body footer{background:#061a27;color:#c3dfeb;padding-bottom:76px}
  <nav class="site-nav" aria-label="Navigation principale">
   <a href="#" onclick="showHome();return false">Accueil</a>
   <a href="#collections" onclick="showHome()">Collections</a>
+  <a href="#arcade" onclick="showHome()">Arcade</a>
   <a href="#univers" onclick="showHome()">Univers</a>
   <a href="#about" onclick="showHome()">À propos</a>
  </nav>
@@ -1932,7 +2098,7 @@ body footer{background:#061a27;color:#c3dfeb;padding-bottom:76px}
  <small class="search-hint">Recherche dans tout le musée · Ctrl + K</small>
  <div id="home-search-results" class="home-search-results" hidden></div>
 </div>
-   <div class="hero-actions"><button class="action-primary" onclick="openCategory('consoles')">Découvrir les consoles <span>↗</span></button><a class="action-secondary" href="#univers">Les univers <span>↓</span></a></div>
+   <div class="hero-actions"><button class="action-primary" onclick="openCategory('consoles')">Découvrir les consoles <span>↗</span></button><a class="action-secondary" href="#univers">Les univers <span>↓</span></a><a class="arc-jump" href="#arcade"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M10 4h12c5 0 6 6 7 12s-2 8-7 2l-1-2H11l-1 2c-5 6-8 4-7-2S5 4 10 4Z M8 10h6m-3-3v6m9-2h.5m3-3h.5"/></svg>Mini-jeux</a></div>
    <div class="hero-audio-prompt" id="hero-audio-prompt-wrap" hidden><button id="hero-audio-prompt" type="button">♫ Activer le son</button><span>Un clic dans le musée lance la musique.</span></div></div>
  <div class="stage" aria-label="Console à la une">
   <button type="button" class="stage-model" id="stage-model" data-model="3ds" onclick="showConsole(stageIds[stageIndex])" aria-label="Voir la Nintendo 3DS">
@@ -1967,8 +2133,64 @@ body footer{background:#061a27;color:#c3dfeb;padding-bottom:76px}
    <button class="room room-archives" onclick="openCategory('archives')"><span class="room-visual" aria-hidden="true"><img class="visual-main" data-kind="photo" src="assets/image-013.jpg" alt="" loading="lazy"><img class="visual-secondary" data-kind="photo" src="assets/image-007.jpg" alt="" loading="lazy"></span><span class="room-number">06 / ARCHIVES</span><strong>Archives & souvenirs</strong><small>9 dates et un album photo</small><b class="room-arrow">↗</b></button>
   </div>
  </section>
+ <section class="museum-section" id="arcade" aria-labelledby="arc-title">
+  <div class="section-heading">
+   <div><div class="eyebrow"><span class="section-index">02</span> MINI-JEUX</div><h2 id="arc-title">La salle d’arcade<span>.</span></h2></div>
+   <p>5 questions par partie. Moins tu demandes d’indices, plus tu gagnes d’XP.</p>
+  </div>
+  <div class="arc-grid">
+   <button type="button" class="arc-choice" data-quiz="0">
+    <span class="arc-tag">01 &nbsp; / &nbsp; INDICES</span>
+    <svg viewBox="0 0 280 172" class="arc-illustration" aria-hidden="true">
+     <g transform="rotate(-16,140,91)">
+      <path d="M88 25h99l23 24v99q0 11-11 11H84q-9 0-9-10V38Z" fill="#08738d" stroke="#092e59" stroke-width="6"/>
+      <path d="M88 18h99l23 24v97q0 10-11 10H84q-9 0-9-10V30Z" fill="#eafffb" stroke="#092e59" stroke-width="5"/>
+      <rect x="88" y="46" width="109" height="90" rx="8" fill="#108c9a" stroke="#154264" stroke-width="4"/>
+      <path d="M93 122 173 51h20L105 131H93Z" fill="#2bb7b6"/>
+      <path d="M114 31h52m-77 0h8" stroke="#17526e" stroke-width="6" stroke-linecap="round"/>
+      <text x="142" y="118" fill="#fbffce" font-size="79" font-weight="950" text-anchor="middle">?</text>
+     </g>
+     <g transform="rotate(42 192 108)" stroke="#142d5c" stroke-width="5">
+      <path d="M182 127h20v42q-10 9-20 0Z" fill="#ffb331"/>
+      <circle cx="192" cy="97" r="36" fill="#ffe284"/><circle cx="192" cy="97" r="26" fill="#c6fffc" fill-opacity=".85"/>
+      <path d="M172 99q0-12 11-17" stroke="white" fill="none" stroke-linecap="round"/>
+     </g>
+     <path d="m43 52 4 14 14 5-14 4-4 14-4-14-14-4 14-5ZM230 16l4 14 14 4-14 4-4 14-4-14-14-4 14-4Z" fill="#d8fff9"/>
+    </svg>
+    <strong>Jeu mystère</strong><small>Devine un titre 3DS à partir de quatre indices.</small>
+    <span class="arc-cta">Jouer <b>↗</b></span>
+   </button>
+   <button type="button" class="arc-choice" data-quiz="1">
+    <span class="arc-tag">02 &nbsp; / &nbsp; PERSONNAGES</span>
+    <svg viewBox="0 0 280 172" class="arc-illustration" aria-hidden="true">
+     <g stroke="#2f1e63" stroke-width="5" stroke-linejoin="round">
+      <g transform="rotate(-16 124 90)"><rect x="54" y="31" width="103" height="118" rx="17" fill="#e478cc"/><rect x="53" y="23" width="103" height="118" rx="17" fill="#fff0eb"/><rect x="64" y="35" width="80" height="78" rx="10" fill="#ff8fbe"/><path d="M76 126h52" stroke-linecap="round"/></g>
+      <g transform="rotate(12 157 93)">
+       <rect x="105" y="21" width="116" height="135" rx="18" fill="#7676e7"/>
+       <rect x="105" y="14" width="116" height="134" rx="18" fill="#f3f5ff"/>
+       <rect x="117" y="27" width="92" height="91" rx="11" fill="#9e8cfb"/>
+       <circle cx="163" cy="62" r="26" fill="#392369" stroke="none"/>
+       <path d="M126 116q2-32 37-32t37 32Z" fill="#392369" stroke="none"/>
+       <path d="M141 132h44" stroke-linecap="round"/>
+      </g>
+     </g>
+     <text x="169" y="79" text-anchor="middle" fill="#fffbb5" font-size="49" font-weight="950" transform="rotate(12 169 79)">?</text>
+     <path d="m42 78 5 15 15 5-15 5-5 15-5-15-15-5 15-5ZM232 35l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z" fill="#ffdb6e"/>
+    </svg>
+    <strong>Qui suis-je ?</strong><small>Lis les indices et retrouve le personnage.</small>
+    <span class="arc-cta">Jouer <b>↗</b></span>
+   </button>
+   <button type="button" class="arc-choice" data-quiz="2">
+    <span class="arc-tag">03 &nbsp; / &nbsp; CAPTURES</span>
+    <span class="arc-photos" aria-hidden="true"><img src="captures-v16/pic-wuhu.png" alt="" loading="lazy"><img src="captures-v16/vallee-daisy.png" alt="" loading="lazy"><i></i></span>
+    <strong>Arrêt sur image</strong><small>Retrouve le jeu à partir d’une capture de la 3DS.</small>
+    <span class="arc-cta">Jouer <b>↗</b></span>
+   </button>
+  </div>
+  <div class="arc-account"><span id="arc-info">Entraîne-toi en invité ou connecte-toi pour gagner de l’XP.</span><button type="button" id="arc-profile">Connexion ↗</button></div>
+ </section>
  <section class="museum-section universe-section" id="univers">
-  <div class="section-heading"><div><div class="eyebrow"><span class="section-index">02</span> UNIVERS</div><h2>Les visages du jeu<span>.</span></h2></div><p>Trois univers emblématiques de l’histoire Nintendo.</p></div>
+  <div class="section-heading"><div><div class="eyebrow"><span class="section-index">03</span> UNIVERS</div><h2>Les visages du jeu<span>.</span></h2></div><p>Trois univers emblématiques de l’histoire Nintendo.</p></div>
   <div class="character-grid">
    <article class="character mario"><div class="character-orb"></div><img id="art-mario" alt="Mario"><div class="character-copy"><small>SUPER MARIO</small><h3>Mario</h3><p>Super Mario 3D Land</p><button class="character-open" onclick="openCharacter('mario')">Lire le dossier ↗</button></div><a id="credit-mario" class="art-credit" target="_blank" rel="noopener">Illustration © Nintendo ↗</a></article>
    <article class="character link"><div class="character-orb"></div><img id="art-link" alt="Link"><div class="character-copy"><small>THE LEGEND OF ZELDA</small><h3>Link</h3><p>A Link Between Worlds</p><button class="character-open" onclick="openCharacter('link')">Lire le dossier ↗</button></div><a id="credit-link" class="art-credit" target="_blank" rel="noopener">Illustration © Nintendo ↗</a></article>
@@ -2022,7 +2244,7 @@ body footer{background:#061a27;color:#c3dfeb;padding-bottom:76px}
 <div id="other-collection"></div>
 </section>
 
-<footer><span>DUALITY · MUSÉE NINTENDO 3DS</span><span>VERSION 1.9 · 2026</span><button id="theme-credits" type="button" onclick="document.getElementById('theme-credit-dialog').showModal()">Crédits des décors</button></footer>
+<footer><span>DUALITY · MUSÉE NINTENDO 3DS</span><span>VERSION 2.0 · 2026</span><button id="theme-credits" type="button" onclick="document.getElementById('theme-credit-dialog').showModal()">Crédits des décors</button></footer>
 
 <div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
 <button class="lightbox-close" onclick="closeLightbox()">×</button>
@@ -5100,7 +5322,7 @@ document.addEventListener('click',e=>{
  if(!e.target.closest('.home-search-wrap'))document.getElementById('home-search-results').hidden=true;
 });
 document.addEventListener('keydown',e=>{
- if(document.getElementById('duality-account')?.open)return;
+ if(document.getElementById('duality-account')?.open||document.getElementById('arc-box')?.open)return;
  const target=e.target,editing=target?.matches?.('input,textarea,select,[contenteditable=true]');
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openMuseumSearch();return}
  if(e.key==='/'&&!editing&&!document.querySelector('dialog[open]')){e.preventDefault();openMuseumSearch();return}
@@ -5462,19 +5684,28 @@ window.openCategory=function(category){
   scene.begin();
  }
  function displayTitleSound(){
-  const off=muted||openingBlocked;
-  sound.classList.toggle('off',off);
+  sound.classList.toggle('off',muted);
   sound.hidden=openingFailed;
-  soundLabel.textContent=openingBlocked?'Activer le son':'';
-  const label=off?'Activer la musique de l’intro':'Couper la musique de l’intro';
+  soundLabel.textContent=openingBlocked?'Sans le son':muted?'Activer le son':'';
+  const label=openingBlocked?'Lancer l’intro sans le son':muted?'Activer la musique de l’intro':'Couper la musique de l’intro';
   sound.setAttribute('aria-label',label);sound.title=label;
+  intro.classList.toggle('sound-gate',openingBlocked);
+  $('gate-play').hidden=!openingBlocked;
+  intro.setAttribute('aria-describedby',openingBlocked?'gate-play':'boot-start');
  }
  function titleProblem(err){
-  if(started)return;
-  if(err?.name==='AbortError'&&!opening.paused)return;
+  if(started||muted||err?.name==='AbortError'&&!opening.paused)return;
   openingBlocked=err?.name==='NotAllowedError';
   openingFailed=!openingBlocked;
-  displayTitleSound();animateTitle();
+  if(openingBlocked){
+   // La première interaction relance le générique à partir de la première image.
+   clearTimeout(waitingForAudio);clearTimeout(introTimer);
+   if(animationStarted)scene.stop();
+   animationStarted=false;awaitingClick=false;invite.disabled=true;
+   intro.classList.remove('running','ready');
+  }
+  displayTitleSound();
+  if(!openingBlocked)animateTitle();
  }
  function titlePlaying(){
   if(started)return;
@@ -5485,6 +5716,7 @@ window.openCategory=function(category){
   if(started||openingFailed||muted)return;
   if(host){host.postMessage('intro:play');return}
   const n=++titleRequest;
+  opening.defaultMuted=false;opening.muted=false;opening.volume=openingVolume/100;
   try{
    Promise.resolve(opening.play()).then(()=>{
     if(n===titleRequest)titlePlaying();
@@ -5531,41 +5763,42 @@ window.openCategory=function(category){
  intro.focus({preventScroll:true});
  sound.addEventListener('click',()=>{
   if(started)return;
-  if(openingBlocked){
-   muted=false;
-   opening.muted=false;opening.volume=opening.volume||.35;playTitle();
-  }else{
-   muted=!muted;
-   if(host)host.postMessage(muted?'intro:mute':'intro:unmute');
-   else{
-    opening.muted=muted;
-    if(!muted){opening.volume=opening.volume||.35;if(opening.paused)playTitle()}
-   }
+  muted=!muted;
+  if(host)host.postMessage(muted?'intro:mute':'intro:unmute');
+  else{
+   opening.muted=muted;
+   if(openingBlocked&&muted){
+    ++titleRequest;openingBlocked=false;opening.autoplay=false;
+    animateTitle();
+   }else if(!muted&&opening.paused)playTitle();
   }
   displayTitleSound();
  });
  skip.addEventListener('click',enter);
  invite.addEventListener('click',enter);
  intro.addEventListener('click',e=>{
-  if(started||sound.contains(e.target))return;
-  if(awaitingClick)enter();
-  else if(openingBlocked&&opening.paused)playTitle();
+  if(started||sound.contains(e.target)||skip.contains(e.target))return;
+  if(openingBlocked)playTitle();
+  else if(awaitingClick)enter();
  });
  intro.addEventListener('cancel',e=>{e.preventDefault();enter()});
  window.addEventListener('keydown',e=>{
   if(started||e.key==='Tab')return;
-  if(openingBlocked&&!awaitingClick&&e.key.length===1&&e.key!==' '&&!e.ctrlKey&&!e.metaKey&&!e.altKey)playTitle();
   if(e.metaKey||e.ctrlKey||e.altKey){if(e.key.toLowerCase()==='k')e.stopPropagation();return}
   if(e.key==='Escape'||((e.key==='Enter'||e.key===' ')&&e.target!==sound)){
-   e.preventDefault();if(!e.repeat)enter();
+   e.preventDefault();
+   if(!e.repeat){
+    if(openingBlocked&&e.key!=='Escape'&&e.target!==skip)playTitle();
+    else enter();
+   }
   }
   e.stopPropagation();
  },true);
+ document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&!started&&!host&&!muted&&opening.paused)playTitle();
+ });
  function firstInteraction(event){
-  if(!started){
-   if(openingBlocked&&!awaitingClick&&!muted&&event.type==='pointerdown'&&!sound.contains(event.target)&&!skip.contains(event.target))playTitle();
-   return;
-  }
+  if(!started)return;
   if(widget.contains(event.target))return;
   if(enabled&&!isPlaying())start();
  }
@@ -5589,7 +5822,7 @@ window.openCategory=function(category){
   if(host){host.postMessage('pause');nativePlaying=false;pending=false}
   else media.pause();
  });
- waitingForAudio=setTimeout(animateTitle,650);
+ waitingForAudio=setTimeout(()=>{if(!openingBlocked)animateTitle()},1200);
  playTitle();
 
 
@@ -5896,6 +6129,15 @@ function createBootScene(canvas,reduced){
 })();
 
 </script>
+<dialog id="arc-box" aria-labelledby="arc-title-game">
+ <div class="arc-top">
+  <span class="arc-code" id="arc-code"></span>
+  <h2 id="arc-title-game"></h2>
+  <button id="arc-close" aria-label="Quitter le mini-jeu" type="button">×</button>
+ </div>
+ <div id="arc-body"></div>
+ <p id="arc-alert" role="status" aria-live="polite"></p>
+</dialog>
 <dialog id="duality-account" aria-labelledby="da-title">
   <button type="button" class="da-close" id="da-close" aria-label="Fermer">×</button>
   <div class="da-kicker" id="da-kicker">DUALITY · COMPTE</div>
@@ -6091,7 +6333,7 @@ function drawRank(){
   $('da-fill').style.width=percent+'%';
   $('da-track').setAttribute('aria-valuenow',String(value));
   $('da-track').setAttribute('aria-valuetext',master?'Master, niveau maximum':title+', '+value+' %');
-  $('da-goal').textContent=master?'Niveau maximum atteint':level===100?'Prochain palier · Master':'Prochain palier · Niveau '+(level+1);
+  $('da-goal').textContent=master?'Niveau maximum atteint':value+' / 100 XP · '+(level===100?'Vers Master':'Vers le niveau '+(level+1));
 }
 function setRankOwner(uid){
   if(rankOwner!==uid){rankOwner=uid;rankTicket++;rank=rankPosition();rankAnimation?.cancel();rankAnimation=null}
@@ -6111,7 +6353,7 @@ function showProgress(next){
     rankAnimation=fill.animate(steps,{duration:950,easing:'ease-in-out'});
   }
 }
-// La progression ne provient jamais du document modifiable users/{uid}.
+// Un éventuel rang officiel reste prioritaire s’il dépasse le niveau personnel.
 // Le futur moteur de progression pourra fournir du côté de confiance
 // la déclaration Firebase Auth dualityProgress = { level, percent, master }.
 async function refreshRank(user){
@@ -6359,6 +6601,7 @@ async function stateChanged(user){
   const ticket=++generation;
   resetEditor();
   setRankOwner(user?.uid||null);
+  arcade.changePlayer(user);
   dialog.dataset.member=String(!!user);
   $('da-title').textContent=user?'Mon profil':'Ton espace personnel';
   $('da-kicker').textContent=user?'DUALITY · CARTE DE JOUEUR':'DUALITY · COMPTE';
@@ -6371,7 +6614,8 @@ async function stateChanged(user){
   try{
     const snap=await F.getDoc(F.doc(db,'users',user.uid));
     if(ticket!==generation)return;
-    profileExists=snap.exists();displayProfile(profileExists?snap.data():{});
+    arcade.loadSolo(user.uid,snap.data()?.arcadeSolo);
+    profileExists=typeof snap.data()?.nickname==='string';displayProfile(profileExists?snap.data():{});
     profileReady=true;
     note(profileExists?'Modifications enregistrées automatiquement.':'Choisis ton pseudo pour sauvegarder ton profil.');
   }catch(error){if(ticket!==generation)return;profileError=true;status(errorText(error),'error')}
@@ -6450,6 +6694,295 @@ $('da-delete-form').addEventListener('submit',event=>{
     setMode('login');status('Ton compte et ton profil ont été supprimés.');
   });
 });
+// Les identifiants des jeux correspondent à la ludothèque. Chaque quatrième indice est le plus précis.
+const gameCards=[
+ [94,"Animal Crossing: New Leaf","Un train arrive en gare au début de l’aventure.","Les saisons changent en même temps que dans la vraie vie.","Mes voisins sont des animaux et je rembourse ma maison en clochettes.","Marie m’accueille comme maire de ma nouvelle ville."],
+ [415,"Donkey Kong Country Returns 3D","Des instruments de musique ont hypnotisé les animaux.","Je traverse parfois la jungle à bord d’un wagonnet.","Mon partenaire porte une casquette et un petit propulseur.","Les Tikis ont volé la réserve de bananes de Donkey Kong."],
+ [535,"Fire Emblem Awakening","Un voyage dans le temps peut empêcher une catastrophe.","Sur la grille, deux alliés peuvent combattre en duo.","Le stratège de l’équipe se réveille sans souvenirs.","Chrom et sa fille Lucina combattent le dragon Grima."],
+ [679,"Hey! Pikmin","Mon aventure commence après un atterrissage forcé.","L’écran tactile me sert à lancer mes compagnons.","Pour réparer mon vaisseau, je ramasse des objets étincelants.","Le capitaine Olimar mène des créatures végétales dans des niveaux en vue de côté."],
+ [814,"Kid Icarus: Uprising","J’ajuste l’intensité du combat avec des cœurs.","Mes missions commencent souvent dans les airs puis se poursuivent au sol.","Une déesse ne peut me faire voler que cinq minutes à la fois.","Pit reprend son arc pour affronter Médusa avec l’aide de Palutena."],
+ [824,"Kirby: Triple Deluxe","Une plante géante pousse pendant la nuit.","Des étoiles permettent de passer d’un plan à l’autre.","Un fruit donne le pouvoir d’aspirer des objets gigantesques.","Kirby grimpe dans les îles flottantes pour retrouver le roi Dadidou."],
+ [871,"Zelda: A Link Between Worlds","Je peux louer des objets au lieu de les trouver dans un donjon.","Un marchand nommé Lavio s’installe chez moi.","Je voyage entre Hyrule et son reflet, Lorule.","Link devient une peinture pour se déplacer le long des murs."],
+ [873,"Zelda: Ocarina of Time 3D","Ma quête commence à l’intérieur d’un arbre.","Sept ans séparent deux périodes de mon aventure.","Une fée m’accompagne et une jument me transporte.","Link joue des mélodies sur un ocarina pour réveiller les sages."],
+ [914,"Luigi’s Mansion 2","Un astre brisé a bouleversé une vallée.","Un professeur m’envoie en mission dans plusieurs demeures.","Je dévoile les objets invisibles à l’aide du Révéloscope.","Luigi aspire les fantômes pour réunir les morceaux de la Lune noire."],
+ [947,"Mario Golf: World Tour","Un club accueille mon Mii pour des tournois.","Le vent et le relief changent ma trajectoire.","Un birdie me fait terminer un trou un coup sous le par.","Mario choisit son club et frappe la balle sur le green."],
+ [948,"Mario Kart 7","Je peux personnaliser trois éléments de mon véhicule.","Les pièces que je récupère influencent ma vitesse.","Un deltaplane et une hélice me permettent de changer de terrain.","C’est la première course de karts de Mario sur 3DS."],
+ [953,"Mario Tennis Open","Je peux équiper mon Mii pour les matchs.","Des zones colorées m’indiquent où placer un coup spécial.","Je renvoie des lobs, des amorties et des smashs.","Mario joue de part et d’autre du filet, raquette à la main."],
+ [989,"Metroid: Samus Returns","Ma mission se déroule sur la planète SR388.","Un contre au corps à corps permet de repousser mes ennemis.","Une armure et une boule morphing m’aident à explorer les cavernes.","Samus traque les Métroïdes dans cette relecture du deuxième épisode."],
+ [997,"Miitopia","Mon équipe peut se disputer puis se réconcilier à l’auberge.","Je choisis qui va incarner les habitants et les héros.","Le grand méchant vole le visage des gens.","Mes Mii deviennent guerriers, mages ou même pop stars dans un RPG."],
+ [1027,"Monster Hunter 4 Ultimate","Je voyage avec une caravane.","Je forge mon équipement avec les matériaux de mes proies.","Les différences de hauteur permettent de chevaucher de grandes créatures.","Le Gore Magala menace les chasseurs dans ce quatrième opus Ultimate."],
+ [1216,"New Super Mario Bros. 2","Un compteur garde la trace de mes richesses.","Un mode me pousse à enchaîner trois parcours pour battre un record.","Une fleur transforme les briques en pièces.","Dans cette aventure en 2D, Mario vise le million de pièces d’or."],
+ [1297,"Paper Mario: Sticker Star","Je transporte un album pendant toute mon aventure.","Je peux décoller une partie du décor.","J’utilise des objets collés pour attaquer à chaque tour.","Mario en papier part à la recherche des stickers royaux."],
+ [1348,"Pilotwings Resort","Mon Mii part en vacances sur une île.","Je survole un volcan, une ville et des plages.","Mes trois disciplines utilisent l’avion, le deltaplane et la ceinture-fusée.","Je passe des épreuves de pilotage au-dessus de l’île Wuhu."],
+ [1574,"Shovel Knight","Je peux récupérer mes richesses là où je suis tombé.","Je traverse un royaume en pixel art.","Mon arme sert à rebondir sur les ennemis et à déterrer des trésors.","Je suis un chevalier bleu qui combat avec une pelle."],
+ [1653,"Sonic Lost World","Les environnements prennent parfois la forme de tubes.","Mes ennemis forment un groupe de six.","Des Wisps colorés me prêtent leurs pouvoirs.","Sonic affronte les Effroyables Six sur une planète perdue."],
+ [1674,"Star Fox 64 3D","Mes choix en mission modifient mon itinéraire.","Je défends le système de Lylat.","Mon équipe compte un lapin, un faucon et une grenouille.","Fox McCloud pilote un Arwing dans ce remake du jeu Nintendo 64."],
+ [1711,"Super Mario 3D Land","Le premier objectif de chaque parcours est souvent visible au loin.","Des salles jouent avec la perspective et le relief.","Une feuille me donne une queue qui ralentit ma chute.","Mario traverse des niveaux en 3D en costume de tanuki, drapeau en vue."],
+ [1716,"Super Smash Bros. for Nintendo 3DS","Mes objets viennent de nombreux univers différents.","Un mode me donne cinq minutes pour améliorer mes statistiques avant un combat.","Plus mon pourcentage augmente, plus je risque de voler loin.","Mario, Link, Kirby et d’autres combattants tentent de s’éjecter de l’arène."],
+ [1889,"Yoshi’s New Island","Je commence par une erreur de livraison d’une cigogne.","Un chronomètre se déclenche quand je perds mon passager.","Je peux créer des œufs géants pour briser les obstacles.","Les Yoshi transportent bébé Mario sur leur dos pour sauver son frère."]
+];
+const characterCards=[
+ [73,"Mario","J’ai commencé ma carrière en escaladant des échafaudages.","Je suis aussi médecin à mes heures perdues.","J’ai un frère plus grand que moi.","Ma casquette rouge porte la lettre M."],
+ [32,"Luigi","Je suis souvent dans l’ombre de mon frère.","Je saute très haut et je glisse un peu à l’atterrissage.","Le professeur K. Tastroff me confie un aspirateur.","Ma casquette verte porte la lettre L."],
+ [55,"Link","Je m’exprime surtout par mes actions.","Je trouve souvent des rubis dans des pots.","Je peux manier une épée et un bouclier hylien.","Je suis le héros qui protège la princesse Zelda."],
+ [87,"Kirby","Je vis sur la planète Popstar.","Je peux me gonfler pour flotter.","J’emprunte les pouvoirs de ce que j’avale.","Je suis une petite boule rose aux pieds rouges."],
+ [29,"Pikachu","Je suis le numéro 25 de mon encyclopédie.","J’évolue avec une pierre particulière.","Je stocke de l’électricité dans mes joues.","Je suis le Pokémon jaune à queue en éclair."],
+ [60,"Yoshi","On me rencontre sous plusieurs couleurs.","Je peux prolonger mon saut en battant des pieds.","Ma langue transforme un repas en munition.","Je suis le dinosaure qui lance des œufs et porte bébé Mario."],
+ [44,"Donkey Kong","Un grand-père grincheux me donne souvent des conseils.","Je voyage parfois à bord d’un tonneau.","Je garde une réserve de bananes dans la jungle.","Je suis un gorille avec une cravate rouge marquée DK."],
+ [91,"Peach","J’habite un château entouré de douves.","Mon emblème est une couronne.","Je flotte parfois dans les airs avec une ombrelle.","Je suis la princesse en robe rose du royaume Champignon."],
+ [36,"Bowser","J’ai un fils qui aime utiliser un pinceau.","Mon véhicule volant ressemble à un clown.","Je crache du feu et porte une carapace à pointes.","Je suis le roi des Koopas et le grand rival de Mario."],
+ [82,"Zelda","La sagesse est liée à ma destinée.","Je possède parfois des pouvoirs de lumière.","J’ai déjà pris l’identité de Sheik.","Je suis la princesse d’Hyrule qui donne son nom à la série."],
+ [97,"Samus Aran","J’ai été élevée par les Chozos.","Je suis chasseuse de primes.","Je peux me transformer en boule morphing.","Mon bras droit est équipé d’un canon dans Metroid."],
+ [46,"Fox McCloud","J’ai repris le flambeau de mon père James.","Mon équipe protège le système de Lylat.","Je pilote un Arwing avec Falco et Slippy.","Je suis le renard qui dirige l’équipe Star Fox."],
+ [74,"Sonic","J’ai déjà participé aux Jeux olympiques avec un rival.","Je me protège en ramassant des anneaux.","Je combats le docteur Eggman.","Je suis un hérisson bleu avec des chaussures rouges."],
+ [57,"Marie","Je travaille même pendant les fêtes du village.","Mon frère s’appelle Max.","Je suis la secrétaire du maire de New Leaf.","Je suis la petite chienne jaune d’Animal Crossing, appelée Isabelle en anglais."],
+ [51,"Pit","Je suis un soldat au service d’une déesse.","Mes ailes seules ne me permettent pas de voler.","Palutena guide mes missions.","Je suis l’ange archer de Kid Icarus."],
+ [59,"Toad","Je donne régulièrement des conseils aux aventuriers.","Plusieurs de mes semblables habitent le château.","Je suis au service de la princesse Peach.","Ma tête ressemble à un champignon blanc à pois rouges."],
+ [25,"Diddy Kong","J’aime les casquettes et les vêtements étoilés.","J’utilise parfois des pistolets à cacahuètes.","Je possède un propulseur fait avec des tonneaux.","Je suis le petit singe qui accompagne Donkey Kong."],
+ [71,"Professeur Layton","J’enseigne l’archéologie à Londres.","J’apprécie les bonnes manières et les casse-têtes.","Mon jeune apprenti se nomme Luke.","Je suis le professeur au haut-de-forme qui résout des énigmes."],
+ [41,"Wario","Je dirige une entreprise qui fabrique des micro-jeux.","Je raffole de l’ail et des trésors.","Mon sourire et ma moustache en zigzag sont reconnaissables.","Je porte une casquette jaune avec un grand W."],
+ [95,"Harmonie","Je raconte une histoire dans une bibliothèque.","Mon observatoire voyage dans le cosmos.","Les Lumas me considèrent comme leur maman.","Je porte une robe turquoise et une mèche cache un de mes yeux."],
+ [33,"Marisson","On peut me choisir au début de l’aventure à Kalos.","Ma carapace me protège de certains coups.","Mon évolution finale est Blindépique.","Je suis le Pokémon de départ de type Plante dans X et Y."],
+ [49,"Feunnec","Je viens de la région de Kalos.","J’aime grignoter des brindilles.","Mes grandes oreilles dégagent de la chaleur.","Je suis le renard de départ de type Feu de Pokémon X et Y."],
+ [80,"Grenousse","Mes bulles me servent de protection.","Je suis originaire de Kalos.","En évoluant, je peux devenir Amphinobi.","Je suis la petite grenouille de départ de type Eau dans X et Y."],
+ [62,"Waddle Dee","Je vis au pays des rêves.","Beaucoup de mes semblables servent le roi Dadidou.","L’un de nous porte un bandana et manie une lance.","Je suis la petite créature orange sans bouche visible de l’univers Kirby."]
+];
+// Mini-jeux • le niveau personnel va de 1 à 100, puis Master.
+const arcade=(()=>{
+  const box=$('arc-box'),body=$('arc-body'),alert=$('arc-alert');
+  const games=['Jeu mystère','Qui suis-je ?','Arrêt sur image'];
+  const modes=['Facile','Moyen','Difficile','Expert'],counts=[3,4,6,8];
+  const orders=[[2,1,0,3],[1,0,2,3],[0,1,2,3],[0,1,2,3]];
+  let kind=0,difficulty=0,player=null,total=0,epoch=0,locked=false,stage='';
+  let match=null,choices=[],results=[],roundUid=null,initialXP=0;
+  const deck=k=>k===1?characterCards:gameCards;
+  const target=p=>deck(p.kind)[p.order[p.turn]];
+  const reward=p=>(2+p.mode)*(5-p.hint);
+  const position=xp=>rankPosition({level:Math.floor(xp/100)+1,percent:xp%100,master:xp>=10000});
+  const label=xp=>xp>=10000?'Niveau Master':'Niveau '+(Math.floor(xp/100)+1)+' · '+xp%100+' / 100 XP';
+  const scoreUnit=()=>roundUid&&match?.xp<10000?'XP':'pts';
+  function updateXP(xp){
+    if(!player||auth?.currentUser?.uid!==player)return;
+    if(Number.isInteger(xp)&&xp>=0&&xp<=10000)total=Math.max(total,xp);
+    if(rankOwner===player)showProgress(position(total));
+    $('arc-info').textContent=label(total)+(total>=10000?' · Rang maximum':' · Chaque bonne réponse compte.');
+  }
+  function changePlayer(user){
+    const uid=user?.uid||null;
+    if(uid!==player){
+      if(box.open)close();
+      player=uid;total=0;
+    }
+    $('arc-profile').textContent=uid?'Mon profil ↗':'Connexion ↗';
+    $('arc-info').textContent=uid?'Chargement de ta progression…':'Entraîne-toi en invité ou connecte-toi pour gagner de l’XP.';
+  }
+  function shuffle(array){
+    const a=array.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  }
+  function lock(value,message=''){
+    locked=value;
+    box.setAttribute('aria-busy',String(value));
+    alert.textContent=message;
+  }
+  function close(){
+    ++epoch;lock(false);match=null;stage='';
+    if(box.open)box.close();
+  }
+  function account(){close();trigger.click()}
+  $('arc-close').addEventListener('click',close);
+  $('arc-profile').addEventListener('click',account);
+  box.addEventListener('cancel',e=>{e.preventDefault();close()});
+  box.addEventListener('click',e=>{
+    if(e.target!==box||locked)return;
+    const rect=box.getBoundingClientRect();
+    if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)close();
+  });
+  const button=(act,text,css='')=>`<button type="button" class="arc-btn ${css}" data-act="${act}">${text}</button>`;
+  function show(html,focus){
+    body.innerHTML=html;box.scrollTop=0;
+    const node=body.querySelector(focus);
+    if(node){node.focus({preventScroll:true});if(node.getBoundingClientRect().bottom>box.getBoundingClientRect().bottom)node.scrollIntoView({block:'nearest'})}
+  }
+  function menu(){
+    ++epoch;match=null;stage='menu';lock(false);
+    $('arc-code').textContent='DUALITY  /  MINI-JEUX  0'+(kind+1);
+    const instructions=[
+      'Retrouve le jeu 3DS. Tu peux demander jusqu’à trois indices de plus.',
+      'Un personnage se raconte. À toi de retrouver son nom en un minimum d’indices.',
+      'Reconnais le jeu sur une capture. Chaque dézoom dévoile un peu plus de l’image.'
+    ];
+    const modesHTML=modes.map((name,i)=>`<button type="button" class="arc-mode" data-mode="${i}" aria-pressed="${difficulty===i}">
+      <i aria-hidden="true">${modes.map((_,j)=>`<b style="height:${7+j*5}px" class="${j<=i?'lit':''}"></b>`).join('')}</i>
+      <span>${name}</span><small>${counts[i]} choix · jusqu’à ${10+5*i} XP</small></button>`).join('');
+    show(`<h3>Choisis ta difficulté</h3><p>${instructions[kind]} Une tentative par question.</p>
+      <div class="arc-modes" role="group" aria-label="Difficulté">${modesHTML}</div>
+      <p id="arc-rule"></p>
+      <div class="arc-actions">${player?'':button('profile','Connexion','plain')}${button('start',player?'Lancer la partie  →':'Jouer en invité  →','primary')}</div>`,'[aria-pressed=true]');
+    rule();
+  }
+  function rule(){
+    $('arc-rule').textContent=`5 questions · −${difficulty+2} XP par ${kind===2?'dézoom':'indice supplémentaire'}. ${player?(total>=10000?'Tu es Master. Joue pour le score !':'Tes gains vont directement sur ton profil.'):'En invité, tu joues pour le score. Connecte-toi avant de jouer pour gagner de l’XP.'}`;
+  }
+  document.querySelectorAll('.arc-choice').forEach(b=>b.addEventListener('click',()=>{
+    if(box.open||dialog.open)return;
+    kind=Number(b.dataset.quiz);
+    box.dataset.quiz=String(kind);
+    $('arc-title-game').textContent=games[kind];
+    box.showModal();menu();
+  }));
+  function newMatch(xp,time){
+    return {kind,mode:difficulty,started:time,at:time,turn:0,guess:-1,hint:0,last:0,points:0,wins:0,xp};
+  }
+  function answer(p,id,time){
+    const correct=id===target(p)[0],last=correct?reward(p):0;
+    return {...p,at:time,guess:id,last,turn:p.turn+1,hint:0,wins:p.wins+Number(correct),
+      points:p.points+last,xp:Math.min(10000,p.xp+last)};
+  }
+  // Score personnel uniquement. Les classements doivent avoir leur propre source validée.
+  const safeXP=n=>Number.isSafeInteger(n)&&n>=0&&n<=10000?n:0;
+  function loadSolo(uid,record){
+    if(uid===player)updateXP(safeXP(record?.xp));
+  }
+  async function saveTurn(uid,previous,start,hint,id,token){
+    const ref=F.doc(db,'users',uid);
+    return F.runTransaction(db,async tx=>{
+      const snap=await tx.get(ref);
+      if(epoch!==token||auth.currentUser?.uid!==uid)throw Error('session');
+      const p=snap.data()?.arcadeSolo;
+      let next;
+      if(start){
+        next={...newMatch(safeXP(p?.xp),F.Timestamp.now()),order:shuffle(deck(kind).map((_,i)=>i)).slice(0,5),key:crypto.randomUUID()};
+      }else{
+        if(!p||p.key!==previous.key||p.turn!==previous.turn||p.hint!==previous.hint||
+          p.kind!==previous.kind||p.mode!==previous.mode||p.xp!==previous.xp||p.points!==previous.points||
+          p.wins!==previous.wins||p.order?.join(',')!==previous.order.join(','))throw Error('session');
+        next=hint?{...previous,hint:previous.hint+1}:answer(previous,id,F.Timestamp.now());
+      }
+      tx.set(ref,{arcadeSolo:next},{mergeFields:['arcadeSolo']});
+      return next;
+    });
+  }
+  async function act(action,value){
+    if(locked||!box.open)return;
+    const start=action==='start'||action==='practice',hint=action==='hint';
+    if(!start&&(stage!=='question'||!match||match.turn>=5))return;
+    if(hint&&match.hint>=3)return;
+    if(!start&&!hint&&value!==-2&&!choices.some(c=>c[0]===value))return;
+    const token=++epoch,previous=match;
+    if(start)roundUid=action==='practice'?null:player;
+    const uid=roundUid;
+    lock(true,uid?(start?'Préparation de la partie…':'Enregistrement…'):'');
+    try{
+      if(uid&&auth?.currentUser?.uid!==uid)throw Error('session');
+      if(epoch!==token)return;
+      const next=uid?await saveTurn(uid,previous,start,hint,value,token):
+        start?{...newMatch(0,null),order:shuffle(deck(kind).map((_,i)=>i)).slice(0,5)}:hint?{...previous,hint:previous.hint+1}:answer(previous,value,null);
+      if(uid&&uid===player)updateXP(next.xp);
+      if(epoch!==token||!box.open)return;
+      match=next;lock(false);
+      if(start){results=[];initialXP=next.xp;question()}
+      else if(hint)renderQuestion();
+      else{
+        const card=target(previous);
+        results.push({title:card[1],gain:next.last,delta:next.xp-previous.xp});
+        renderQuestion(previous,next);
+      }
+    }catch(error){
+      if(epoch!==token)return;
+      const changed=error.message==='session';
+      lock(false,changed?'La partie a changé dans un autre onglet. Relance une partie pour continuer.':'Impossible de confirmer la sauvegarde. Vérifie ta connexion puis réessaie, ou joue sans XP.');
+      if(changed)stage='error';
+      if(!body.querySelector('.arc-rescue'))body.insertAdjacentHTML('beforeend',`<div class="arc-actions arc-rescue">${button('menu','Retour au menu')}${button('practice','Entraînement sans XP')}</div>`);
+      alert.scrollIntoView({block:'nearest'});
+      console.warn('Arcade',error.code||error.name);
+    }
+  }
+  function question(){
+    const correct=target(match);
+    const others=shuffle(deck(kind).filter(c=>c!==correct)).slice(0,counts[match.mode]-1);
+    choices=shuffle([correct,...others]);
+    renderQuestion();
+  }
+  function imageSrc(id){
+    return gameCatalog.games[id].visuals.find(v=>v.kind==='Capture')?.src;
+  }
+  function renderQuestion(p=match,verdict=null){
+    stage=verdict?'result':'question';
+    const card=target(p),step=p.turn,unit=scoreUnit();
+    const gain=verdict?.last,good=gain>0;
+    $('arc-code').textContent='ARCADE  /  '+modes[p.mode].toUpperCase();
+    const track=Array.from({length:5},(_,i)=>`<i class="${results[i]?results[i].gain?'good':'miss':i===step?'now':''}"></i>`).join('');
+    const clues=orders[p.mode].slice(0,1+p.hint).map((idx,i)=>`<li><span>0${i+1}</span>${esc(card[idx+2])}</li>`).join('');
+    const zoom=verdict?1:1+[.4,.9,1.45,2.1][p.mode]*(3-p.hint)/3;
+    const visual=kind===2?`<div class="arc-screen"><img alt="${verdict?esc(card[1]):'Capture à identifier'}" draggable="false" style="--zoom:${zoom};object-position:center top" src="${esc(imageSrc(card[0]))}"></div>`:`<ol class="arc-clues">${clues}</ol>`;
+    const options=choices.map(([id,name],i)=>{
+      const state=verdict?(id===card[0]?'correct':id===verdict.guess?'wrong':''):'';
+      return `<button type="button" class="arc-option ${state}" data-guess="${id}" ${verdict?'disabled':''}><b>${state==='correct'?'✓':state==='wrong'?'×':String.fromCharCode(65+i)}</b>${esc(name)}</button>`;
+    }).join('');
+    const next=p.hint<3?button('hint',(kind===2?'Dézoomer':'Indice suivant')+'  ·  −'+(p.mode+2)+' '+unit):'<span class="arc-small">'+(kind===2?'Image complète':'Tous les indices')+'</span>';
+    let info='';
+    if(verdict){
+      const offset=verdict.xp-p.xp;
+      const bonus=good?(roundUid?offset?' · +'+offset+' XP':' · +'+gain+' pts':' · +'+gain+' pts'):'';
+      const levelUp=roundUid&&Math.floor(p.xp/100)<Math.floor(verdict.xp/100);
+      info=`<div role="status" tabindex="-1" class="arc-verdict ${good?'':'miss'}"><b>${good?'Bien joué !':verdict.guess===-2?'Question passée':'Raté !'}${bonus}</b><br>${esc(card[1])}${levelUp?'<br>✦ '+(verdict.xp===10000?'Rang Master atteint !':'Niveau '+(1+Math.floor(verdict.xp/100))+' atteint !'):''}</div>`;
+    }
+    if(verdict&&roundUid){
+      const r=position(verdict.xp);
+      const meter='<small>'+label(verdict.xp)+'</small><div class="arc-meter"><i class="'+(r.master?'gold':'')+'" style="width:'+r.percent+'%"></i></div>';
+      info=info.slice(0,-6)+meter+'</div>';
+    }
+    show(`<div class="arc-row" tabindex="-1"><span>Question ${step+1} / 5</span><span class="arc-value">${verdict?match.wins+' / '+match.turn+' réussies':reward(p)+' '+unit+' en jeu'}</span></div>
+      <div class="arc-steps" aria-hidden="true">${track}</div>${visual}
+      <div class="arc-options">${options}</div>${info}
+      <div class="arc-actions">${verdict?button('next',step===4?'Voir le bilan  →':'Question suivante  →','primary'):next+button('pass','Passer','plain')}</div>`,verdict?'.arc-verdict':'.arc-row');
+    const img=body.querySelector('img');
+    if(img)img.addEventListener('error',()=>{
+      if(!img.isConnected)return;
+      img.parentElement.outerHTML=`<p>Capture indisponible. Retrouve le jeu avec ces indices.</p><ol class="arc-clues">${clues}</ol>`;
+      const more=body.querySelector('[data-act=hint]');
+      if(more)more.textContent=more.textContent.replace('Dézoomer','Indice suivant');
+    },{once:true});
+    if(verdict)body.querySelector('[data-act=next]').scrollIntoView({block:'nearest'});
+  }
+  function summary(){
+    stage='summary';
+    const {wins,xp,points}=match,r=position(xp);
+    const title=wins===5?'Sans faute !':wins>=3?'Bien joué !':'Partie terminée';
+    const recap=results.map(q=>`<li class="${q.gain?'':'miss'}"><span>${esc(q.title)}</span><b>${q.gain?'+'+(roundUid&&q.delta?q.delta:q.gain)+(roundUid&&q.delta?' XP':' pts'):'—'}</b></li>`).join('');
+    show(`<div class="arc-score" tabindex="-1"><strong>${wins} / 5</strong><h3>${title}</h3>
+      <p>${modes[match.mode]} · ${points} points${roundUid?(initialXP===10000?' · Rang maximum':' · +'+(xp-initialXP)+' XP enregistrés'):''}</p>
+      ${roundUid?`<div class="arc-meter"><i class="${r.master?'gold':''}" style="width:${r.percent}%"></i></div><b>${label(xp)}</b>`:'<p class="arc-note">Entraînement sans XP</p>'}</div>
+      <ul class="arc-recap">${recap}</ul>
+      <div class="arc-actions">${button('menu','Difficulté')+button('profile',player?'Mon profil':'Connexion','plain')+button(player&&!roundUid?'practice':'start','Rejouer  ↻','primary')}</div>`,'.arc-score');
+  }
+  body.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b||b.disabled||locked||!body.contains(b)||!box.open)return;
+    if(b.hasAttribute('data-mode')){
+      difficulty=Number(b.dataset.mode);b.focus({preventScroll:true});
+      body.querySelectorAll('[data-mode]').forEach(node=>node.setAttribute('aria-pressed',String(node===b)));
+      rule();return;
+    }
+    if(b.hasAttribute('data-guess'))return void act('guess',Number(b.dataset.guess));
+    const a=b.dataset.act;
+    if(a==='profile')account();
+    else if(a==='menu')menu();
+    else if(a==='next'&&stage==='result')match.turn===5?summary():question();
+    else if(a==='pass')void act('guess',-2);
+    else if(['start','hint','practice'].includes(a))void act(a);
+  });
+  box.addEventListener('keydown',e=>{
+    if(locked||stage!=='question'||e.repeat||e.ctrlKey||e.altKey||e.metaKey||!/^([a-h])$/i.test(e.key))return;
+    const option=body.querySelectorAll('[data-guess]')[e.key.toUpperCase().charCodeAt(0)-65];
+    if(option){e.preventDefault();option.click()}
+  });
+  return {changePlayer,loadSolo};
+})();
 setMode('login');updateControls();
 (async()=>{
   try{
