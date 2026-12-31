@@ -1954,6 +1954,60 @@ html:has(#arc-box[open]){overflow:hidden}
  #arc-alert{margin:0 15px 14px}
  .arc-actions{gap:8px;margin-top:14px}
 }
+/* Carte du propriétaire et outils de modération */
+#da-badge{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:850;letter-spacing:.085em;text-transform:uppercase;border-radius:20px;padding:4px 9px;color:#ffe599;background:#281f0db8;border:1px solid #ffdc7475;margin:0 0 6px}
+#da-badge svg,#da-admin svg{flex-shrink:0;width:16px;height:16px}
+#duality-account #da-admin{display:flex;width:100%;margin:12px 0 0;align-items:center;justify-content:center;gap:9px;color:#ffe9a7;background:linear-gradient(112deg,#50381375,#112b38);border:1px solid #facc5d7a;font-size:14px;min-height:44px}
+#duality-account #da-admin:hover{background:#6547178c;border-color:#ffdf72}
+#duality-account[data-crop=true] #da-admin{display:none}
+#dm{position:fixed;inset:0;margin:auto;background:#0b2232;color:#fff;border-radius:26px;border:1px solid #9ed5de55;padding:0 26px 22px;width:min(560px,94vw);max-width:94vw;max-height:92dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;box-shadow:0 24px 80px #00162788;text-align:left}
+#dm::backdrop{background:#021423cc;backdrop-filter:blur(8px)}
+#dm [hidden],#museum-notice[hidden]{display:none!important}
+#dm .dm-head{display:flex;align-items:center;justify-content:space-between;margin:0 -26px 18px;padding:23px 26px;background:linear-gradient(105deg,#184343,#1a2e3c);border-bottom:1px solid #ffebac36}
+#dm .dm-head small{color:#fbdb83;font-size:10px;font-weight:850;letter-spacing:.12em}
+#dm h2{color:#fff;font-size:clamp(24px,5vw,29px);line-height:1.08;letter-spacing:-.03em;margin:5px 0 0}
+#dm h3{margin:16px 0 8px;overflow-wrap:anywhere;font-size:22px}
+#dm button{display:inline-flex;justify-content:center;align-items:center;border:1px solid #bcffeb41;border-radius:13px;font:inherit;font-weight:750;color:#ecfcff;background:#183847;padding:11px 14px;cursor:pointer;font-size:14px;line-height:1.3}
+#dm #dm-close{font-size:23px;border-radius:50%;width:36px;height:36px;background:#082031}
+#dm button:hover,#dm button:focus-visible{border-color:#a6f1d8;filter:brightness(1.09)}
+#dm button:disabled{opacity:.55;cursor:default}
+#dm button.dm-main,#dm button[aria-pressed=true]{background:#a5f4dd;color:#092636;border-color:#adfbe7}
+#dm button.dm-red{background:#4b2531;color:#ffb6bd;border-color:#ff98a662}
+#dm .dm-nav,#dm .dm-tools,#dm .dm-ban{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+#dm .dm-nav button,#dm .dm-tools button.dm-main{flex:1}
+#dm .dm-tools button{flex-shrink:0}
+#dm label{display:block;color:#c3e3ed;font-size:14px;font-weight:620;margin:13px 0}
+#dm label small{font-weight:400;color:#9ebaca;margin-left:5px}
+#dm :is(input:not([type=checkbox]),textarea){display:block;font:inherit;color:#fff;width:100%;min-width:0;font-size:16px;font-weight:450;background:#031927;border:1px solid #8cc4cd57;border-radius:12px;padding:11px 12px;line-height:1.3;resize:vertical}
+#dm label :is(input:not([type=checkbox]),textarea){margin-top:5px}
+#dm input::placeholder{color:#93b3c2;font-size:13px}
+#dm #dm-list{list-style:none;padding:0;display:grid;gap:9px;margin:0 0 14px}
+#dm .dm-person{width:100%;text-align:left;gap:11px;justify-content:start;padding:12px}
+#dm .dm-person span{min-width:0;flex:1;overflow-wrap:anywhere}
+#dm .dm-person b{color:#a1f2de;font-size:12px;flex-shrink:0}
+#dm .dm-person small{display:block;color:#acd0dc;font-size:12px;font-weight:500;margin-top:3px}
+#dm .dm-person img,#dm .dm-person i{width:40px;height:40px;border-radius:50%;object-fit:cover;flex-shrink:0}
+#dm .dm-person i{background:#0b2333;display:grid;place-items:center;font-size:21px;font-style:normal}
+#dm #dm-editor button[type=submit]{width:100%}
+#dm .dm-ban{justify-content:space-between;border-top:1px solid #a6cedb30;margin:19px 0 0;padding-top:15px;font-size:14px}
+#dm #dm-confirm{margin-top:15px;border:1px solid #ffdf754d;border-radius:14px;background:#132f3f;padding:15px;color:#fff1b1}
+#dm #dm-confirm p{font-size:15px;color:inherit;line-height:1.4;margin:0 0 12px;overflow-wrap:anywhere}
+#dm #dm-confirm .dm-tools{margin:0}
+#dm #dm-msg,#dm .dm-note{font-size:13px;line-height:1.47;color:#adcdd9;margin:12px 0 0}
+#dm #dm-msg{color:#a0f1d9}
+#dm #dm-msg[data-error=true]{color:#ffb5ad}
+#dm #dm-msg:empty{display:none}
+#museum-notice{display:block;position:relative;margin:0 auto 16px;padding:14px 20px;border-radius:18px;border:1px solid #ffde8654;background:#071e32e0;color:#ffe293;font-size:15px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.museum-copy :is(h1,p){overflow-wrap:anywhere}
+@media(max-width:520px){
+ #dm{padding:0 16px 17px}
+ #dm .dm-head{padding:18px 16px;margin:0 -16px 15px}
+ #dm .dm-tools button,#dm .dm-ban button{padding:11px 9px;font-size:13px}
+ #dm #dm-filter{font-size:14px}
+ #dm .dm-person{padding:10px}
+ #dm .dm-person b{font-size:11px}
+ #da-badge{font-size:9px}
+}
 </style>
 </head>
 <body>
@@ -2123,6 +2177,7 @@ html:has(#arc-box[open]){overflow:hidden}
   </div>
  </section>
  <section class="museum-section" id="collections">
+  <aside id="museum-notice" hidden></aside>
   <div class="section-heading"><div><div class="eyebrow"><span class="section-index">01</span> COLLECTIONS</div><h2>Les salles du musée<span>.</span></h2></div><p>Explore les différentes facettes de la famille 3DS.</p></div>
   <div class="museum-grid">
    <button class="room room-hardware" onclick="openCategory('consoles')"><span class="room-visual" aria-hidden="true"><img class="visual-main" data-kind="object" src="assets/image-002.png" alt="" loading="lazy"></span><span class="room-number">01 / CONSOLES</span><strong>Les consoles</strong><small>Six modèles à découvrir</small><b class="room-arrow">↗</b></button>
@@ -2244,7 +2299,7 @@ html:has(#arc-box[open]){overflow:hidden}
 <div id="other-collection"></div>
 </section>
 
-<footer><span>DUALITY · MUSÉE NINTENDO 3DS</span><span>VERSION 2.0 · 2026</span><button id="theme-credits" type="button" onclick="document.getElementById('theme-credit-dialog').showModal()">Crédits des décors</button></footer>
+<footer><span>DUALITY · MUSÉE NINTENDO 3DS</span><span>VERSION 2.1 · 2026</span><button id="theme-credits" type="button" onclick="document.getElementById('theme-credit-dialog').showModal()">Crédits des décors</button></footer>
 
 <div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
 <button class="lightbox-close" onclick="closeLightbox()">×</button>
@@ -6138,6 +6193,47 @@ function createBootScene(canvas,reduced){
  <div id="arc-body"></div>
  <p id="arc-alert" role="status" aria-live="polite"></p>
 </dialog>
+<dialog id="dm" aria-labelledby="dm-title">
+  <header class="dm-head">
+    <div><small>DUALITY &nbsp; / &nbsp; ADMINISTRATEUR</small><h2 id="dm-title">Administration</h2></div>
+    <button id="dm-close" type="button" aria-label="Retour au profil">×</button>
+  </header>
+  <div class="dm-nav">
+    <button type="button" id="dm-tab-users" aria-pressed="true">Joueurs</button>
+    <button type="button" id="dm-tab-site" aria-pressed="false">Accueil</button>
+  </div>
+  <section id="dm-users">
+    <div class="dm-tools">
+      <input id="dm-filter" type="search" aria-label="Filtrer les profils chargés" placeholder="Chercher parmi les profils chargés" maxlength="64">
+      <button id="dm-refresh" type="button">Actualiser</button>
+    </div>
+    <ul id="dm-list"></ul>
+    <button id="dm-more" type="button" hidden>Charger la suite</button>
+    <p class="dm-note">Un bannissement bloque le profil et les gains d’XP du compte. Le musée reste accessible en invité.</p>
+  </section>
+  <form id="dm-editor" hidden>
+    <button type="button" id="dm-back">← Joueurs</button>
+    <h3 id="dm-name"></h3>
+    <label>Pseudo<input id="dm-nick" required minlength="2" maxlength="24"></label>
+    <label>Bio<textarea id="dm-bio" maxlength="160" rows="3"></textarea></label>
+    <label>XP du profil<input id="dm-xp" type="number" step="1" min="0" max="10000" required></label>
+    <label id="dm-photo-line" hidden><input type="checkbox" id="dm-photo"> Retirer la photo du profil</label>
+    <button class="dm-main" type="submit">Enregistrer les modifications</button>
+    <div class="dm-ban"><strong id="dm-state"></strong><button type="button" id="dm-toggle"></button></div>
+  </form>
+  <form id="dm-site" hidden>
+    <label>Titre de l’accueil<input id="dm-line1" maxlength="22" required></label>
+    <label>Deuxième ligne<input id="dm-line2" maxlength="22" required></label>
+    <label>Présentation<textarea id="dm-summary" maxlength="160" rows="3" required></textarea></label>
+    <label>Annonce du musée <small>Facultative</small><textarea id="dm-notice" maxlength="150" rows="2"></textarea></label>
+    <div class="dm-tools"><button type="button" id="dm-default">Texte d’origine</button><button type="submit" class="dm-main">Publier sur le site</button></div>
+  </form>
+  <p id="dm-msg" role="status" aria-live="polite"></p>
+  <div id="dm-confirm" hidden>
+    <p id="dm-prompt"></p>
+    <div class="dm-tools"><button id="dm-no" type="button">Annuler</button><button id="dm-yes" type="button" class="dm-main">Confirmer</button></div>
+  </div>
+</dialog>
 <dialog id="duality-account" aria-labelledby="da-title">
   <button type="button" class="da-close" id="da-close" aria-label="Fermer">×</button>
   <div class="da-kicker" id="da-kicker">DUALITY · COMPTE</div>
@@ -6173,6 +6269,7 @@ function createBootScene(canvas,reduced){
           </svg>
         </div>
         <div class="da-identity">
+          <span id="da-badge" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3.8 5.3v6.2C3.8 16 8.5 20.3 12 22c3.5-1.7 8.2-6 8.2-10.5V5.3Z"/><path d="m8 11 3 3 5-6"/></svg> Administrateur</span>
           <h3 id="da-display-name">Mon profil</h3>
           <span id="da-member-email"></span>
           <span id="da-verified" class="da-verification"></span>
@@ -6192,6 +6289,7 @@ function createBootScene(canvas,reduced){
       </div>
     </div>
 
+    <button id="da-admin" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3.8 5.3v6.2C3.8 16 8.5 20.3 12 22c3.5-1.7 8.2-6 8.2-10.5V5.3Z"/><path d="m8 11 3 3 5-6"/></svg> Gérer Duality <span aria-hidden="true">→</span></button>
     <div id="da-verification-actions" hidden>
       <p class="da-note">Confirme ton adresse via le lien envoyé par e-mail.</p>
       <div class="da-two"><button type="button" id="da-resend">Renvoyer le lien</button><button type="button" id="da-refresh">J’ai confirmé</button></div>
@@ -6599,6 +6697,7 @@ $('da-profile-form').addEventListener('submit',e=>{e.preventDefault();void saveC
 
 async function stateChanged(user){
   const ticket=++generation;
+  staff.reset();
   resetEditor();
   setRankOwner(user?.uid||null);
   arcade.changePlayer(user);
@@ -6612,6 +6711,8 @@ async function stateChanged(user){
   $('da-password').value='';$('da-member-email').textContent=user.email||'';
   verification(user);displayProfile();loading=true;updateControls();
   try{
+    await staff.activate(user,ticket);
+    if(ticket!==generation)return;
     const snap=await F.getDoc(F.doc(db,'users',user.uid));
     if(ticket!==generation)return;
     arcade.loadSolo(user.uid,snap.data()?.arcadeSolo);
@@ -6843,7 +6944,7 @@ const arcade=(()=>{
       points:p.points+last,xp:Math.min(10000,p.xp+last)};
   }
   // Score personnel uniquement. Les classements doivent avoir leur propre source validée.
-  const safeXP=n=>Number.isSafeInteger(n)&&n>=0&&n<=10000?n:0;
+  const safeXP=n=>staff.admin(player)?10000:Number.isSafeInteger(n)&&n>=0&&n<=10000?n:0;
   function loadSolo(uid,record){
     if(uid===player)updateXP(safeXP(record?.xp));
   }
@@ -6983,6 +7084,239 @@ const arcade=(()=>{
   });
   return {changePlayer,loadSolo};
 })();
+// L’empreinte évite d’inscrire l’identifiant brut dans le HTML public.
+// La décision d’autoriser chaque lecture et écriture appartient à Firestore.
+const staff=(()=>{
+  const panel=$('dm'),button=$('da-admin'),badge=$('da-badge');
+  const fingerprint='b673ded9bada5519dbe71ca44f5b4a13fc5db6b7bb3f4ec0742b21765e45d08d';
+  let verifiedUid=null,stopWatch=null,held=false,serial=0,confirmAction=null;
+  let records=[],lastDoc=null,member=null,ban=false,bye=false;
+  const eligible=()=>Boolean(verifiedUid&&auth?.currentUser?.uid===verifiedUid&&auth.currentUser.emailVerified&&currentUid===verifiedUid);
+  const admin=id=>Boolean(id&&verifiedUid===id&&eligible());
+  const controls=['line1','line2','summary','notice'];
+  const heading=document.querySelector('.museum-copy h1'),introduction=document.querySelector('.museum-copy > p');
+  const defaults={line1:heading.firstChild.textContent,line2:heading.querySelector('em').textContent,summary:introduction.textContent,notice:''};
+  const siteRef=()=>F.doc(db,'site','home');
+  const banRef=id=>F.doc(db,'suspensions',id);
+  const profile=id=>F.doc(db,'users',id);
+  const validXP=x=>Number.isSafeInteger(x)&&x>=0&&x<=10000?x:0;
+  const shortName=(d,id)=>String(d?.nickname||('Joueur · '+id.slice(-6))).slice(0,24);
+  let page={...defaults};
+  function renderHome(d){
+    page=Object.fromEntries(controls.map(k=>[k,typeof d?.[k]==='string'&&d[k].trim()?d[k].trim():defaults[k]]));
+    heading.firstChild.textContent=page.line1;heading.querySelector('em').textContent=page.line2;
+    introduction.textContent=page.summary;
+    $('museum-notice').textContent=page.notice;$('museum-notice').hidden=!page.notice;
+  }
+  async function readHome(){
+    try{const snap=await F.getDoc(siteRef());if(snap.exists())renderHome(snap.data())}catch{ /* Le musée reste disponible hors ligne. */ }
+  }
+  function message(t='',error=false){
+    $('dm-msg').textContent=t;$('dm-msg').dataset.error=String(error);
+  }
+  function reset(){
+    verifiedUid=null;button.hidden=badge.hidden=true;
+    stopWatch?.();stopWatch=null;
+    if(panel.open)panel.close();
+    clearPanel();
+  }
+  async function activate(user,ticket){
+    if(!user)return;
+    const uid=user.uid;
+    if(user.emailVerified&&globalThis.crypto?.subtle){
+      const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
+      const digest=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+      if(ticket!==generation||auth?.currentUser?.uid!==uid)return;
+      if(digest===fingerprint){
+        verifiedUid=uid;
+        badge.hidden=button.hidden=false;
+        showProgress(rankPosition({master:true}));
+        arcade.loadSolo(uid,{xp:10000});
+        return;
+      }
+    }
+    if(ticket!==generation||auth?.currentUser?.uid!==uid)return;
+    stopWatch=F.onSnapshot(banRef(uid),snapshot=>{
+      if(!snapshot.metadata.fromCache&&!snapshot.metadata.hasPendingWrites&&snapshot.data()?.active===true)void disconnect(uid);
+    },()=>{ /* Les règles de la base restent appliquées à chaque opération. */ });
+  }
+  async function disconnect(uid){
+    if(bye||auth?.currentUser?.uid!==uid)return;
+    bye=true;clearTimeout(saveTimer);savePending=false;profileReady=false;
+    try{
+      await A.signOut(auth);
+      if(!auth.currentUser){
+        setMode('login');
+        if(!dialog.open)dialog.showModal();
+        status('Ce compte est banni. Ton profil et tes gains d’XP sont bloqués. Tu peux consulter le musée en invité.','error');
+      }
+    }catch{status('Accès au profil suspendu.','error')}
+    finally{bye=false}
+  }
+  function section(id){
+    for(const k of ['users','editor','site'])$('dm-'+k).hidden=k!==id;
+    $('dm-tab-users').setAttribute('aria-pressed',String(id!=='site'));
+    $('dm-tab-site').setAttribute('aria-pressed',String(id==='site'));
+    message();panel.scrollTop=0;
+  }
+  function lock(value){
+    held=value;
+    panel.setAttribute('aria-busy',String(value));
+    for(const k of ['users','editor','site','tab-users','tab-site'])$('dm-'+k).inert=value||!!confirmAction;
+    $('dm-yes').disabled=$('dm-no').disabled=value;
+  }
+  function clearPanel(){
+    ++serial;records=[];lastDoc=member=confirmAction=null;
+    $('dm-list').replaceChildren();$('dm-filter').value='';
+    $('dm-name').textContent='';$('dm-prompt').textContent='';
+    $('dm-confirm').hidden=true;$('dm-editor').reset();lock(false);message();
+  }
+  function dismiss(){if(panel.open)panel.close();clearPanel()}
+  const current=n=>n===serial&&panel.open&&eligible();
+  async function perform(task){
+    if(held||!panel.open||!eligible())return;
+    const n=++serial;
+    lock(true);message('Connexion à Duality…');
+    try{await task(n)}
+    catch(e){
+      if(!current(n))return;
+      message(e.message==='conflict'?'Le profil a changé entre-temps. Actualise la liste avant de réessayer.':
+        e.code==='permission-denied'?'Accès refusé par Firebase. Vérifie que les règles d’administration sont publiées.':
+        'Opération non confirmée. Vérifie ta connexion et actualise la liste.',true);
+    }finally{if(current(n))lock(false)}
+  }
+  function confirmStep(text,action){
+    if(held||!eligible())return;
+    confirmAction=action;message();lock(false);$('dm-prompt').textContent=text;
+    $('dm-confirm').hidden=false;$('dm-no').focus();
+    $('dm-confirm').scrollIntoView({block:'nearest'});
+  }
+  function cancelStep(){confirmAction=null;$('dm-confirm').hidden=true;lock(false)}
+  $('dm-no').onclick=cancelStep;
+  $('dm-yes').onclick=()=>{const fn=confirmAction;if(fn&&!held){cancelStep();void perform(fn)}};
+  $('dm-close').onclick=dismiss;
+  panel.addEventListener('cancel',e=>{e.preventDefault();if(confirmAction)cancelStep();else dismiss()});
+  button.onclick=()=>{
+    if(!eligible()||panel.open)return;
+    clearPanel();section('users');panel.showModal();load(false);
+  };
+  function renderList(){
+    const filter=$('dm-filter').value.toLocaleLowerCase('fr').trim();
+    const list=$('dm-list');list.replaceChildren();
+    for(const item of records){
+      const {id,d}=item,name=shortName(d,id);
+      if(!name.toLocaleLowerCase('fr').includes(filter)&&!id.toLowerCase().includes(filter))continue;
+      const li=document.createElement('li'),row=document.createElement('button');
+      row.type='button';row.className='dm-person';
+      const isSelf=id===verifiedUid,score=validXP(d.arcadeSolo?.xp);
+      const photo=typeof d.photo==='string'&&d.photo.length<=maxPortrait&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(d.photo);
+      const icon=document.createElement(photo?'img':'i');
+      if(photo){icon.src=d.photo;icon.alt=''}else icon.textContent=avatars.includes(d.avatar)?d.avatar:'🎮';
+      const span=document.createElement('span'),sub=document.createElement('small'),tag=document.createElement('b');
+      span.textContent=name;span.dir='auto';sub.textContent=isSelf?'Administrateur · Master':(score===10000?'Master':'Niveau '+(1+Math.floor(score/100)))+' · …'+id.slice(-6);
+      span.append(sub);tag.textContent=isSelf?'Mon profil':item.banned?'Banni · Gérer':'Gérer →';
+      row.append(icon,span,tag);
+      row.onclick=()=>isSelf?dismiss():void perform(n=>edit(id,n));
+      li.append(row);list.append(li);
+    }
+    if(!list.children.length)list.textContent='Aucun profil correspondant dans cette liste.';
+  }
+  async function listPage(append,n){
+    const constraints=[F.orderBy(F.documentId())];
+    if(append&&lastDoc)constraints.push(F.startAfter(lastDoc));
+    constraints.push(F.limit(20));
+    const pageSnap=await F.getDocsFromServer(F.query(F.collection(db,'users'),...constraints));
+    if(!current(n))return;
+    const rows=pageSnap.docs.map(s=>({id:s.id,d:s.data()}));
+    if(rows.length){
+      const set=await F.getDocsFromServer(F.query(F.collection(db,'suspensions'),F.where(F.documentId(),'in',rows.map(r=>r.id)),F.limit(20)));
+      if(!current(n))return;
+      const banned=new Set(set.docs.filter(s=>s.data().active===true).map(s=>s.id));
+      for(const row of rows)row.banned=banned.has(row.id);
+    }
+    records=append?records.concat(rows):rows;
+    lastDoc=pageSnap.docs.at(-1);$('dm-more').hidden=rows.length<20;
+    section('users');renderList();message();
+  }
+  function load(append){void perform(n=>listPage(append,n))}
+  $('dm-filter').oninput=renderList;
+  $('dm-tab-users').onclick=()=>{section('users');load(false)};
+  $('dm-refresh').onclick=()=>load(false);
+  $('dm-more').onclick=()=>load(true);
+  $('dm-back').onclick=()=>{section('users');renderList()};
+  function banLabel(){
+    $('dm-state').textContent=ban?'Compte banni':'Compte actif';
+    $('dm-toggle').textContent=ban?'Lever le bannissement':'Bannir ce compte';
+    $('dm-toggle').classList.toggle('dm-red',!ban);
+  }
+  async function edit(id,n){
+    if(id===verifiedUid||!current(n))return;
+    const [snap,flag]=await Promise.all([F.getDocFromServer(profile(id)),F.getDocFromServer(banRef(id))]);
+    if(!current(n))return;
+    if(!snap.exists())throw Error('conflict');
+    const d=snap.data();member={id,d};ban=flag.data()?.active===true;
+    $('dm-name').textContent=shortName(d,id)+' · …'+id.slice(-6);
+    $('dm-nick').value=String(d.nickname||'').slice(0,24);
+    $('dm-bio').value=String(d.bio||'').slice(0,160);
+    $('dm-xp').value=validXP(d.arcadeSolo?.xp);
+    $('dm-photo-line').hidden=!d.photo;$('dm-photo').checked=false;
+    section('editor');banLabel();
+  }
+  $('dm-toggle').onclick=()=>{
+    if(!member||member.id===verifiedUid)return;
+    const {id,d}=member,prior=ban;
+    confirmStep((prior?'Rétablir l’accès de ':'Bannir ')+shortName(d,id)+' (…'+id.slice(-6)+') ? '+(prior?'Ce compte pourra à nouveau se connecter.':'Le compte perdra l’accès au profil et aux gains d’XP. Ses données seront conservées.'),async n=>{
+      await F.runTransaction(db,async tx=>{
+        const flag=await tx.get(banRef(id)),snap=await tx.get(profile(id));
+        if(!current(n)||id===verifiedUid||!snap.exists()||snap.data().nickname!==d.nickname||(flag.data()?.active===true)!==prior)throw Error('conflict');
+        tx.set(banRef(id),{active:!prior,updatedAt:F.serverTimestamp()});
+      });
+      if(!current(n))return;
+      ban=!prior;banLabel();
+      const item=records.find(r=>r.id===id);if(item)item.banned=ban;
+      message(ban?'Compte banni.':'Bannissement levé.');
+    });
+  };
+  $('dm-editor').onsubmit=e=>{
+    e.preventDefault();if(!member||member.id===verifiedUid)return;
+    const {id,d}=member;
+    const nickname=$('dm-nick').value.trim(),bio=$('dm-bio').value.trim(),xp=Number($('dm-xp').value),remove=$('dm-photo').checked;
+    if(nickname.length<2||nickname.length>24||bio.length>160||xp!==validXP(xp)){message('Vérifie le pseudo, la bio et les XP.',true);return}
+    const labels=[];
+    if(nickname!==d.nickname)labels.push('pseudo');
+    if(bio!==(d.bio||''))labels.push('bio');
+    if(remove&&d.photo)labels.push('retrait de la photo');
+    if(xp!==validXP(d.arcadeSolo?.xp))labels.push('XP de '+validXP(d.arcadeSolo?.xp)+' à '+xp);
+    if(!labels.length){message('Aucun changement.');return}
+    confirmStep('Modifier le profil de '+shortName(d,id)+' (…'+id.slice(-6)+') ? Changements prévus · '+labels.join(', ')+'.',async n=>{
+      await F.runTransaction(db,async tx=>{
+        const snap=await tx.get(profile(id)),now=snap.data();
+        if(!current(n)||!now||id===verifiedUid||now.nickname!==d.nickname||now.bio!==d.bio||now.photo!==d.photo||now.arcadeSolo?.xp!==d.arcadeSolo?.xp)throw Error('conflict');
+        const patch={nickname,bio,updatedAt:F.serverTimestamp()};
+        if(remove&&d.photo)patch.photo=F.deleteField();
+        if(xp!==validXP(now.arcadeSolo?.xp))patch['arcadeSolo.xp']=xp;
+        tx.update(profile(id),patch);
+      });
+      if(!current(n))return;
+      await edit(id,n);if(!current(n))return;
+      const item=records.find(r=>r.id===id);if(item)item.d=member.d;
+      message('Profil mis à jour.');
+    });
+  };
+  function populate(data){for(const k of controls)$('dm-'+k).value=data[k]}
+  $('dm-tab-site').onclick=()=>{section('site');populate(page)};
+  $('dm-default').onclick=()=>populate(defaults);
+  $('dm-site').onsubmit=e=>{
+    e.preventDefault();
+    const data=Object.fromEntries(controls.map(k=>[k,$('dm-'+k).value.trim()]));
+    if(!data.line1||!data.line2||!data.summary){message('Renseigne le titre et la présentation.',true);return}
+    confirmStep('Publier ces textes sur la page d’accueil pour tous les visiteurs ?',async n=>{
+      await F.setDoc(siteRef(),{...data,updatedAt:F.serverTimestamp()});
+      if(current(n)){renderHome(data);message('Accueil publié. Les visiteurs le verront au prochain chargement.')}
+    });
+  };
+  return {admin,activate,reset,readHome};
+})();
 setMode('login');updateControls();
 (async()=>{
   try{
@@ -7000,6 +7334,7 @@ setMode('login');updateControls();
   measurementId: "G-5FW1G9S1MW"
 });
     auth=A.getAuth(app);db=F.getFirestore(app);
+    void staff.readHome();
     await A.setPersistence(auth,A.browserLocalPersistence);
     A.onIdTokenChanged(auth,user=>{if(user)void refreshRank(user);else setRankOwner(null)});
     A.onAuthStateChanged(auth,user=>{void stateChanged(user)},error=>{loading=false;initError=true;status(errorText(error),'error');updateControls()});
