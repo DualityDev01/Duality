@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320" role="img">
+ <defs>
+  <linearGradient id="shell" x2="0.8" y2="1"><stop stop-color="#657992"/><stop offset="1" stop-color="#263548"/></linearGradient>
+  <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0l8 8M-4 4l8 8M4-4l8 8" stroke="#c0d0e5" stroke-opacity=".14" stroke-width="2"/></pattern>
+ </defs>
+ <path d="M93 107q9-22 35-27l251-15q34-1 48 28l26 105q7 31-21 45l-287 28q-39 1-52-30L77 140q-4-20 16-33Z" fill="#192434" stroke="#71859d" stroke-width="4"/>
+ <path d="M93 103q9-22 35-27l251-15q34-1 48 28l26 105q7 31-21 45l-287 28q-39 1-52-30L77 136q-4-20 16-33Z" fill="url(#shell)" stroke="#94a7ba" stroke-width="3"/>
+ <path d="M93 103q9-22 35-27l251-15q34-1 48 28l26 105q7 31-21 45l-287 28q-39 1-52-30L77 136q-4-20 16-33Z" fill="url(#weave)"/>
+ <path d="M83 183q140 23 363-24M83 190q140 23 365-24" fill="none" stroke="#101b29" stroke-width="5"/>
+ <path d="M361 172l20 9-12 25-16-9z" fill="#a2c3dd" stroke="#172332" stroke-width="3"/>
+ <text x="260" y="302" text-anchor="middle" fill="#b9c9de" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">ÉTUI · SCHÉMA</text>
+</svg>
