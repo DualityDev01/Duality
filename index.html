@@ -1698,6 +1698,98 @@ body footer{background:#061a27;color:#c3dfeb;padding-bottom:76px}
 #duality-account #da-delete-form p{font-size:13px;line-height:1.5}
 @media(max-width:620px){#duality-account-trigger{max-width:91px;padding:8px 9px;font-size:11px}body .site-header .header-cta{display:none}#duality-account{padding:21px}}
 
+/* Carte de joueur */
+#duality-account[data-member="true"]{
+ width:min(94vw,540px);max-height:92dvh;overscroll-behavior:contain;
+ background:linear-gradient(153deg,#173648,#0b2031 69%);scrollbar-width:thin;
+ scrollbar-color:#55828a #11293a;
+}
+#duality-account[data-member="true"] #da-title{font-size:clamp(23px,5vw,30px);margin-bottom:18px}
+#duality-account #da-status:empty{display:none}
+#duality-account .da-close{z-index:2;display:grid;place-items:center}
+#da-card{
+ --shine:#85f3d9;position:relative;isolation:isolate;border-radius:22px;overflow:hidden;
+ background:linear-gradient(100deg,#092536f7 0%,#062439bf 58%,#10344355),linear-gradient(180deg,#0c28372a,#051b2acc 78%),url("theme-art-v9/scene-forest.jpg") center 48% / cover;
+ box-shadow:inset 0 0 0 1px #afffee40,0 9px 22px #021b2c4d;padding:22px;
+}
+#da-card::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(#ddfff953 1px,transparent 1.4px) top right / 13px 13px;mask-image:linear-gradient(-120deg,#000a,transparent 45%)}
+#da-card.master{--shine:#ffdc50;box-shadow:inset 0 0 0 1.5px #ffe173ab,0 4px 18px #f4c65214}
+#da-card.master::before{background:radial-gradient(ellipse at 70% 5%,#ffc4405c,transparent 76%);mask-image:none}
+#da-card .da-player{display:flex;align-items:center;gap:17px}
+#da-card .da-portrait{position:relative;flex:0 0 auto}
+#duality-account #da-avatar-preview{
+ display:grid;place-items:center;width:78px;height:78px;border:3px solid var(--shine);border-radius:50%;
+ font-size:36px;background:linear-gradient(140deg,#2c6775,#193454);overflow:hidden;
+ box-shadow:0 0 0 5px #b1fbe413,0 7px 18px #0004;
+}
+#da-photo-preview{width:100%;height:100%;object-fit:cover;display:block}
+#da-crown{position:absolute;width:34px;height:28px;top:-16px;left:-4px;transform:rotate(-25deg);filter:drop-shadow(0 3px 4px #071829b8)}
+#duality-account #da-crown[hidden]{display:none}
+.da-identity{min-width:0;flex:1}
+#duality-account #da-display-name{color:#fff;font-size:clamp(21px,5.4vw,27px);line-height:1.13;letter-spacing:-.04em;overflow-wrap:anywhere}
+#duality-account #da-member-email{font-size:12px;color:#d4edea;overflow-wrap:anywhere;word-break:normal}
+#duality-account .da-verification{display:flex;align-items:center;gap:5px;font-weight:650;color:#ffdd97}
+#duality-account .da-verification::before{content:"";height:6px;width:6px;background:currentColor;border-radius:50%}
+#duality-account .da-verification.ok{color:#96f6c9}
+#da-biography{margin:16px 0 0;white-space:pre-line;overflow-wrap:anywhere;color:#f1fffe;line-height:1.5;font-size:14px;max-height:9em;overflow:auto;scrollbar-width:thin}
+#da-progress{margin-top:17px;border-top:1px solid #d5fff522;padding-top:14px}
+.da-rank{display:flex;align-items:center;gap:6px;line-height:1.25;color:var(--shine)}
+.da-rank svg{width:20px;height:20px}
+.da-rank strong{font-size:17px;font-weight:800;letter-spacing:-.02em}
+#da-percent{margin-left:auto;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+#da-track{position:relative;width:100%;height:12px;border-radius:12px;background:#011523c9;margin:10px 0 7px;box-shadow:inset 0 0 0 1px #adf9ff40;overflow:hidden}
+#da-fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#35badc,#83ffd5);box-shadow:inset 0 2px #fff4;transition:width .6s cubic-bezier(.15,.8,.25,1)}
+#da-track::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#c2fff02b calc(10% - 1px) 10%)}
+#da-card.master #da-fill{width:100%;background:linear-gradient(90deg,#ffbe24,#ffe76a 69%,#ffd440);transition:none}
+#da-card.master #da-track{box-shadow:0 0 12px #ffc92842}
+#da-card.master #da-track::after{display:none}
+#da-goal{font-size:12px;line-height:1.45;color:#d2edea}
+#da-card.master #da-goal{color:#ffeb9e}
+#da-edit-tools{margin-top:16px}
+#duality-account #da-edit-tools button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font-size:13px;padding:10px 6px}
+#da-edit-tools svg{flex:none;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#duality-account #da-import{background:#a4efd5;color:#092b35;border-color:#a4efd5}
+#duality-account #da-import:hover{background:#ccffec}
+#duality-account #da-edit[aria-expanded=true]{background:#71efd516;color:#aeffed;border-color:#92e1cc70}
+#duality-account #da-profile-form{margin-top:12px;gap:7px}
+#da-profile-form .da-bio-title{display:flex;align-items:baseline;justify-content:space-between}
+#da-count{font-size:11px;color:#a6c9ce;font-variant-numeric:tabular-nums}
+#duality-account #da-bio{width:100%;min-height:76px;max-height:200px;padding:11px 12px;display:block;resize:vertical;font:inherit;font-size:15px;line-height:1.42;background:#0d2434;border:1px solid #9cddce40;color:#f5fff9;border-radius:12px}
+#da-bio::placeholder{color:#90abae}
+#duality-account :is(#da-bio,#da-crop):focus-visible{outline:2px solid #a4f5dc;outline-offset:3px}
+#da-emoji-area label{display:block;margin-bottom:8px}
+#da-avatars{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+#duality-account #da-avatars button{padding:4px 0;font-size:21px;line-height:1.3;min-height:42px}
+#duality-account #da-avatars [aria-pressed=true]{background:#5ef0c133;border-color:#99ffe1;box-shadow:inset 0 0 0 1px #99ffe1}
+#duality-account #da-save-note{font-size:12px;text-align:center;color:#abdad6;overflow-wrap:anywhere;margin:11px 0 0}
+#duality-account #da-save-note[data-kind=error]{color:#ffb5af}
+#duality-account .da-account-actions{padding-top:14px;border-top:1px solid #efffff20}
+#duality-account :is(.da-account-actions,#da-verification-actions,#da-delete-form,#da-crop-panel) button{font-size:13px;padding:11px 6px}
+#da-crop-panel{text-align:center;padding:6px 0}
+#da-crop-panel h3{font-size:20px}
+#da-crop-panel .da-frame{display:grid;place-items:center;margin:auto;width:min(240px,48vh,100%);background:#051520;border-radius:18px;position:relative;overflow:hidden}
+#da-crop-panel .da-frame::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #cdfff3;box-shadow:0 0 0 110px #061828ab;pointer-events:none}
+#da-crop{display:block;width:100%;aspect-ratio:1;cursor:grab;touch-action:none}
+#da-crop:active{cursor:grabbing}
+#duality-account .da-zoom-row{display:flex;align-items:center;gap:16px;margin:12px auto;width:min(100%,300px)}
+#duality-account .da-zoom-row label{margin:0}
+#duality-account #da-zoom{padding:6px 0;accent-color:#91f5d6;cursor:pointer}
+#duality-account #da-use-photo{margin:0}
+#duality-account[data-crop=true] :is(#da-card,#da-edit-tools,#da-profile-form,#da-remove-photo,.da-account-actions,#da-verification-actions,#da-delete-form){display:none}
+#duality-account[data-crop=true] #da-save-note:empty{display:none}
+@media(max-width:480px){
+ #duality-account[data-member=true]{padding:18px}
+ #da-card{padding:18px 15px}
+ #duality-account #da-avatar-preview{width:65px;height:65px;font-size:29px}
+ #da-card .da-player{gap:12px}
+ #da-crown{width:29px;left:-1px;top:-14px}
+ #duality-account #da-avatars{grid-template-columns:repeat(4,1fr)}
+ #duality-account #da-edit-tools button{font-size:12px;gap:4px}
+ #duality-account #da-bio{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){#da-fill{transition:none}}
+
+
 </style>
 </head>
 <body>
@@ -1930,7 +2022,7 @@ body footer{background:#061a27;color:#c3dfeb;padding-bottom:76px}
 <div id="other-collection"></div>
 </section>
 
-<footer><span>DUALITY · MUSÉE NINTENDO 3DS</span><span>VERSION 1.8 · 2026</span><button id="theme-credits" type="button" onclick="document.getElementById('theme-credit-dialog').showModal()">Crédits des décors</button></footer>
+<footer><span>DUALITY · MUSÉE NINTENDO 3DS</span><span>VERSION 1.9 · 2026</span><button id="theme-credits" type="button" onclick="document.getElementById('theme-credit-dialog').showModal()">Crédits des décors</button></footer>
 
 <div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
 <button class="lightbox-close" onclick="closeLightbox()">×</button>
@@ -5008,6 +5100,7 @@ document.addEventListener('click',e=>{
  if(!e.target.closest('.home-search-wrap'))document.getElementById('home-search-results').hidden=true;
 });
 document.addEventListener('keydown',e=>{
+ if(document.getElementById('duality-account')?.open)return;
  const target=e.target,editing=target?.matches?.('input,textarea,select,[contenteditable=true]');
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openMuseumSearch();return}
  if(e.key==='/'&&!editing&&!document.querySelector('dialog[open]')){e.preventDefault();openMuseumSearch();return}
@@ -5805,7 +5898,7 @@ function createBootScene(canvas,reduced){
 </script>
 <dialog id="duality-account" aria-labelledby="da-title">
   <button type="button" class="da-close" id="da-close" aria-label="Fermer">×</button>
-  <div class="da-kicker">DUALITY · COMPTE</div>
+  <div class="da-kicker" id="da-kicker">DUALITY · COMPTE</div>
   <h2 id="da-title">Ton espace personnel</h2>
   <p id="da-status" role="status" aria-live="polite"></p>
   <section id="da-guest">
@@ -5824,25 +5917,88 @@ function createBootScene(canvas,reduced){
     <div class="da-separator">ou</div>
     <button type="button" class="da-google" id="da-google"><span aria-hidden="true">G</span> Continuer avec Google</button>
     <button type="button" class="da-link" id="da-browse">Continuer en tant qu’invité</button>
-    <p class="da-note">Le musée reste accessible sans compte. Firebase gère la connexion. Ton pseudo et ton avatar sont sauvegardés dans ta base de données privée. Ton e-mail n’est pas affiché aux autres visiteurs.</p>
+    <p class="da-note">Le musée reste accessible sans compte. Firebase gère la connexion. Ton pseudo, ton avatar et ta bio sont enregistrés dans ton espace privé. Ton adresse e-mail reste confidentielle.</p>
   </section>
   <section id="da-member" hidden>
-    <div class="da-profile-hero">
-      <div id="da-avatar-preview" aria-hidden="true">🎮</div>
-      <div><h3 id="da-display-name">Mon profil</h3><span id="da-member-email"></span><span id="da-verified" class="da-verification"></span></div>
+    <div id="da-card">
+      <div class="da-player">
+        <div class="da-portrait">
+          <div id="da-avatar-preview" aria-hidden="true"><span id="da-emoji">🎮</span><img id="da-photo-preview" alt="" hidden></div>
+          <svg id="da-crown" viewBox="0 0 42 32" aria-hidden="true" hidden>
+            <path d="M3 7l10 7L21 3l8 11 10-7-5 21H8Z" fill="#ffda50" stroke="#fff1a7" stroke-width="2.3" stroke-linejoin="round"/>
+            <g fill="#fff3ab"><circle cx="3" cy="6" r="3"/><circle cx="21" cy="3" r="3"/><circle cx="39" cy="6" r="3"/></g>
+            <path d="M8 24h26M21 13l3 4-3 4-3-4Z" stroke="#c77616" fill="#ff853a" stroke-width="1.7"/>
+          </svg>
+        </div>
+        <div class="da-identity">
+          <h3 id="da-display-name">Mon profil</h3>
+          <span id="da-member-email"></span>
+          <span id="da-verified" class="da-verification"></span>
+        </div>
+      </div>
+      <p id="da-biography" dir="auto" hidden></p>
+      <div id="da-progress">
+        <div class="da-rank">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 8-7 8 7M4 19l8-7 8 7"/></svg>
+          <strong id="da-level">Niveau 1</strong>
+          <span id="da-percent">0 %</span>
+        </div>
+        <div id="da-track" role="progressbar" aria-labelledby="da-level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="da-fill"></div>
+        </div>
+        <p id="da-goal">Prochain palier · Niveau 2</p>
+      </div>
     </div>
+
     <div id="da-verification-actions" hidden>
       <p class="da-note">Confirme ton adresse via le lien envoyé par e-mail.</p>
       <div class="da-two"><button type="button" id="da-resend">Renvoyer le lien</button><button type="button" id="da-refresh">J’ai confirmé</button></div>
     </div>
-    <form id="da-profile-form">
+    <input id="da-file" type="file" accept="image/jpeg,image/png,image/webp" hidden aria-label="Choisir une photo de profil">
+    <div class="da-two" id="da-edit-tools">
+      <button id="da-import" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11H2V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span id="da-import-text">Importer une photo</span>
+      </button>
+      <button id="da-edit" type="button" aria-controls="da-profile-form" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 16 4q2-2 4 0t0 4L8 20l-5 1ZM14 6l4 4"/></svg>
+        <span id="da-edit-text">Modifier le profil</span>
+      </button>
+    </div>
+    <button id="da-remove-photo" type="button" class="da-link" hidden>Retirer la photo</button>
+    <div id="da-crop-panel" hidden>
+      <h3>Cadre ta photo</h3>
+      <p class="da-note" id="da-crop-help">Déplace l’image avec le doigt, la souris ou les flèches du clavier.</p>
+      <div class="da-frame">
+        <canvas id="da-crop" width="320" height="320" tabindex="0" role="img" aria-label="Cadrage de la photo" aria-describedby="da-crop-help"></canvas>
+      </div>
+      <div class="da-zoom-row">
+        <label for="da-zoom">Zoom</label>
+        <input type="range" min="1" max="4" step="0.05" value="1" id="da-zoom">
+      </div>
+      <div class="da-two">
+        <button id="da-cancel-crop" type="button">Annuler</button>
+        <button id="da-use-photo" type="button" class="da-primary">Utiliser la photo</button>
+      </div>
+    </div>
+    <form id="da-profile-form" hidden>
       <label for="da-nickname">Ton pseudo</label>
       <input id="da-nickname" type="text" autocomplete="nickname" minlength="2" maxlength="24" required placeholder="2 à 24 caractères">
-      <label for="da-avatar">Ton avatar</label>
-      <select id="da-avatar"><option value="🎮">🎮 Manette</option><option value="🦆">🦆 Canard</option><option value="⭐">⭐ Étoile</option><option value="🚀">🚀 Fusée</option><option value="🌊">🌊 Vague</option><option value="🐱">🐱 Chat</option><option value="👾">👾 Pixel</option><option value="🌿">🌿 Feuille</option></select>
+      <div class="da-bio-title">
+        <label for="da-bio">Ta bio</label>
+        <span id="da-count">0 / 160</span>
+      </div>
+      <textarea id="da-bio" maxlength="160" rows="3" placeholder="Ton jeu préféré, un souvenir de la 3DS…" aria-describedby="da-count" dir="auto"></textarea>
+      <div id="da-emoji-area">
+        <label for="da-avatar">Ton avatar</label>
+        <select id="da-avatar" aria-label="Ton avatar"><option value="🎮">🎮 Manette</option><option value="🦆">🦆 Canard</option><option value="⭐">⭐ Étoile</option><option value="🚀">🚀 Fusée</option><option value="🌊">🌊 Vague</option><option value="🐱">🐱 Chat</option><option value="👾">👾 Pixel</option><option value="🌿">🌿 Feuille</option></select>
+        <div id="da-avatars" role="group" aria-label="Choisir un avatar"></div>
+      </div>
       <button type="submit" class="da-primary" id="da-save">Enregistrer mon profil</button>
-      <p class="da-note" id="da-save-note">Ton profil est sauvegardé automatiquement lorsque tu modifies tes choix.</p>
     </form>
+    <p class="da-note" id="da-save-note" role="status" aria-live="polite"></p>
+
+
     <div class="da-two da-account-actions"><button type="button" id="da-logout">Se déconnecter</button><button type="button" id="da-delete" class="da-danger">Supprimer mon compte</button></div>
     <form id="da-delete-form" hidden>
       <p>Cette action supprime ton profil et ton compte Duality. Pour confirmer, reconnecte-toi.</p>
@@ -5860,11 +6016,17 @@ let auth, db, A, F, mode = 'login', profileReady = false, profileExists = false,
 function status(message='',kind=''){ $('da-status').textContent=message; $('da-status').dataset.kind=kind; }
 function updateControls(){
   const blocked = loading || busy || initError;
-  for (const el of dialog.querySelectorAll('button,input,select')){
+  for (const el of dialog.querySelectorAll('button,input,select,textarea')){
     if(['da-close','da-browse'].includes(el.id)) continue;
-    el.disabled=blocked || (el.closest('#da-profile-form')&&!profileReady);
+    el.disabled=blocked || (!profileReady&&!!el.closest('#da-profile-form,#da-edit-tools,#da-crop-panel,#da-remove-photo,#da-file'));
   }
-  $('da-delete').disabled=blocked||!profileReady;
+  $('da-delete').disabled=blocked||!profileReady||saving||readingPhoto;
+  $('da-logout').disabled=blocked||saving||readingPhoto;
+  $('da-import').disabled=blocked||!profileReady||readingPhoto;
+  $('da-delete-form').querySelector('button[type=submit]').disabled=blocked||!profileReady||saving;
+  if($('da-delete-form').hidden===false){
+    for(const field of dialog.querySelectorAll('#da-profile-form button,#da-profile-form input,#da-profile-form textarea,#da-edit-tools button,#da-file,#da-remove-photo'))field.disabled=true;
+  }
   if(profileError && !blocked) $('da-save').disabled=true;
 }
 function setMode(next){
@@ -5907,18 +6069,299 @@ async function run(action){
 function verification(user){
   $('da-verified').textContent=user.emailVerified?'Adresse confirmée':'Adresse à confirmer';
   $('da-verification-actions').hidden=user.emailVerified;
+  $('da-verified').classList.toggle('ok',user.emailVerified);
 }
-function displayProfile(data={}){
-  const name=typeof data.nickname==='string'?data.nickname.slice(0,24):'';
-  const avatar=avatars.includes(data.avatar)?data.avatar:avatars[0];
-  $('da-nickname').value=name;$('da-avatar').value=avatar;
-  $('da-avatar-preview').textContent=avatar;
-  $('da-display-name').textContent=name||'Mon profil';
+// Une progression est une position dans les 100 barres, sans barème d’XP.
+// Seul un palier achevé au niveau 100 donne le rang Master.
+function rankPosition(source){
+  const level=Number.isInteger(source?.level)&&source.level>0&&source.level<=100?source.level:1;
+  const percent=Number.isFinite(source?.percent)?Math.max(0,Math.min(100,source.percent)):0;
+  if(source?.master===true||(level===100&&percent===100))return {level:100,percent:100,master:true};
+  return percent===100?{level:level+1,percent:0,master:false}:{level,percent,master:false};
+}
+let rank=rankPosition(),rankOwner=null,rankTicket=0,rankAnimation=null;
+function drawRank(){
+  const {level,percent,master}=rank;
+  const value=master?100:Math.floor(percent);
+  const title=master?'Niveau Master':'Niveau '+level;
+  $('da-level').textContent=title;
+  $('da-percent').textContent=value+' %';
+  $('da-card').classList.toggle('master',master);
+  $('da-crown').toggleAttribute('hidden',!master);
+  $('da-fill').style.width=percent+'%';
+  $('da-track').setAttribute('aria-valuenow',String(value));
+  $('da-track').setAttribute('aria-valuetext',master?'Master, niveau maximum':title+', '+value+' %');
+  $('da-goal').textContent=master?'Niveau maximum atteint':level===100?'Prochain palier · Master':'Prochain palier · Niveau '+(level+1);
+}
+function setRankOwner(uid){
+  if(rankOwner!==uid){rankOwner=uid;rankTicket++;rank=rankPosition();rankAnimation?.cancel();rankAnimation=null}
+  drawRank();
+}
+function showProgress(next){
+  if(rank.master||(!next.master&&(next.level<rank.level||next.level===rank.level&&next.percent<rank.percent)))return;
+  const previous=rank;
+  rank=next;drawRank();
+  const fill=$('da-fill');
+  if(!dialog.open||!fill.animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(next.master||next.level>previous.level){
+    rankAnimation?.cancel();
+    const steps=[{width:previous.percent+'%'},{width:'100%',offset:.45}];
+    if(!next.master)steps.push({width:'100%',offset:.6},{width:'0%',offset:.61});
+    steps.push({width:next.percent+'%'});
+    rankAnimation=fill.animate(steps,{duration:950,easing:'ease-in-out'});
+  }
+}
+// La progression ne provient jamais du document modifiable users/{uid}.
+// Le futur moteur de progression pourra fournir du côté de confiance
+// la déclaration Firebase Auth dualityProgress = { level, percent, master }.
+async function refreshRank(user){
+  if(!user||auth.currentUser?.uid!==user.uid)return;
+  setRankOwner(user.uid);
+  const ticket=++rankTicket;
+  try{
+    const token=await A.getIdTokenResult(user);
+    if(ticket!==rankTicket||rankOwner!==user.uid||auth.currentUser?.uid!==user.uid)return;
+    const next=rankPosition(token.claims.dualityProgress);
+    showProgress(next);
+  }catch{ /* Une actualisation du jeton réessaiera sans bloquer le profil. */ }
+}
+
+const nicknameField=$('da-nickname'),bioField=$('da-bio'),avatarField=$('da-avatar');
+const fields=['nickname','avatar','bio','photo'];
+const maxPortrait=92000;
+let photo='',saved={},saveTimer=0,savePending=false,saving=false,hideAfterSave=false;
+let decodeTicket=0,readingPhoto=false,crop=null;
+function note(message,kind=''){
+  $('da-save-note').textContent=message;
+  $('da-save-note').dataset.kind=kind;
+}
+function editing(value){
+  $('da-profile-form').hidden=!value;
+  $('da-edit').setAttribute('aria-expanded',String(value));
+  $('da-edit-text').textContent=value?'Réduire':'Modifier le profil';
+}
+function readFields(){
+  return {nickname:nicknameField.value.trim(),avatar:avatarField.value,bio:bioField.value.trim(),photo};
+}
+function preview(){
+  const {nickname,avatar,bio}=readFields();
+  const picture=$('da-photo-preview');
+  $('da-display-name').textContent=nickname||'Mon profil';
+  $('da-biography').textContent=bio;
+  $('da-biography').hidden=!bio;
+  $('da-count').textContent=bioField.value.length+' / 160';
+  $('da-emoji').hidden=!!photo;
+  $('da-emoji').textContent=avatar;
+  if(photo){if(picture.getAttribute('src')!==photo)picture.src=photo}
+  else picture.removeAttribute('src');
+  picture.hidden=!photo;
+  $('da-import-text').textContent=photo?'Changer la photo':'Importer une photo';
+  $('da-remove-photo').hidden=!photo;
+  $('da-emoji-area').hidden=!!photo;
+  for(const button of $('da-avatars').children)button.setAttribute('aria-pressed',String(avatar===button.value));
+}
+function updateTrigger(name){
   trigger.textContent=name?'Mon profil · '+name:'Mon profil';
   trigger.title=name?'Profil de '+name:'Mon profil';
 }
+function displayProfile(data={}){
+  nicknameField.value=typeof data.nickname==='string'?data.nickname.slice(0,24):'';
+  avatarField.value=avatars.includes(data.avatar)?data.avatar:avatars[0];
+  bioField.value=typeof data.bio==='string'?data.bio.slice(0,160):'';
+  photo=typeof data.photo==='string'&&data.photo.length<=maxPortrait&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+={0,2}$/.test(data.photo)?data.photo:'';
+  saved=readFields();preview();updateTrigger(saved.nickname);editing(!saved.nickname);
+}
+function resetEditor(){
+  clearTimeout(saveTimer);
+  saving=false;savePending=false;hideAfterSave=false;
+  endCrop();note('');
+}
+function dirty(){
+  const value=readFields();
+  return fields.some(field=>value[field]!==saved[field]);
+}
+function changed(now=false){
+  preview();clearTimeout(saveTimer);hideAfterSave=false;
+  if(!profileReady||!currentUid)return;
+  if(!dirty()&&!saving){note('Profil à jour.');return}
+  if(!activeName()){note('Choisis un pseudo de 2 à 24 caractères pour enregistrer ton profil.');return}
+  note('Modifications en attente…');
+  if(now)void saveChanges();
+  else saveTimer=setTimeout(()=>void saveChanges(),1150);
+}
+function activeName(){const name=nicknameField.value.trim();return name.length>=2&&name.length<=24}
+async function saveChanges(manual=false){
+  clearTimeout(saveTimer);
+  const user=auth?.currentUser;
+  if(!user||!profileReady||currentUid!==user.uid||loading)return;
+  if(manual)hideAfterSave=true;
+  if(saving){savePending=true;return}
+  if(!activeName()||!avatars.includes(avatarField.value)||bioField.value.length>160){
+    hideAfterSave=false;note('Choisis un pseudo de 2 à 24 caractères et une bio de 160 caractères maximum.','error');
+    if(manual){editing(true);nicknameField.focus()}
+    return;
+  }
+  if(!dirty()&&profileExists){
+    if(manual){editing(false);note('Profil à jour.')}
+    hideAfterSave=false;return;
+  }
+  const ticket=generation;
+  const value=readFields();
+  // N’envoyer que les champs modifiés évite de réécrire la photo à chaque frappe.
+  const patch={updatedAt:F.serverTimestamp()};
+  for(const key of fields){
+    if(!profileExists||value[key]!==saved[key])patch[key]=value[key];
+  }
+  if(!profileExists)patch.createdAt=F.serverTimestamp();
+  if(patch.photo==='')delete patch.photo;
+  if(saved.photo&&!value.photo)patch.photo=F.deleteField();
+  saving=true;savePending=false;note('Enregistrement…');updateControls();
+  let success=false;
+  try{
+    await F.setDoc(F.doc(db,'users',user.uid),patch,{merge:true});
+    if(ticket!==generation||auth.currentUser?.uid!==user.uid)return;
+    success=true;profileExists=true;saved=value;updateTrigger(value.nickname);
+    if(!dirty()){
+      note('Profil enregistré.');
+      if(hideAfterSave){editing(false);dialog.scrollTop=0}
+      hideAfterSave=false;
+    }
+  }catch(error){
+    if(ticket!==generation)return;
+    hideAfterSave=false;note('Profil non enregistré. '+errorText(error),'error');
+    if(!crop)editing(true);
+  }finally{
+    if(ticket===generation){
+      saving=false;updateControls();
+      if(success&&(savePending||dirty())){savePending=false;void saveChanges()}
+    }
+  }
+}
+
+function endCrop(){
+  decodeTicket++;readingPhoto=false;crop=null;
+  $('da-crop-panel').hidden=true;dialog.dataset.crop='false';
+  $('da-file').value='';
+  const canvas=$('da-crop');canvas.width=320;
+}
+function drawCrop(){
+  if(!crop)return;
+  const canvas=$('da-crop'),ctx=canvas.getContext('2d',{alpha:false});
+  const {image}=crop;
+  const side=Math.min(image.naturalWidth,image.naturalHeight)/Number($('da-zoom').value);
+  crop.side=side;
+  crop.x=Math.max(side/2,Math.min(image.naturalWidth-side/2,crop.x));
+  crop.y=Math.max(side/2,Math.min(image.naturalHeight-side/2,crop.y));
+  ctx.fillStyle='#133347';ctx.fillRect(0,0,320,320);
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  ctx.drawImage(image,crop.x-side/2,crop.y-side/2,side,side,0,0,320,320);
+}
+async function importPhoto(file){
+  if(!file||!profileReady||!currentUid)return;
+  $('da-file').value='';
+  const request=++decodeTicket;
+  const uid=currentUid;
+  if(!['image/jpeg','image/webp','image/png'].includes(file.type)||file.size>8*1024*1024){
+    note('Choisis une image JPEG, PNG ou WebP de 8 Mo maximum.','error');return;
+  }
+  const url=URL.createObjectURL(file);
+  readingPhoto=true;note('Préparation de la photo…');updateControls();
+  try{
+    const image=new Image();
+    image.src=url;await image.decode();
+    if(request!==decodeTicket||uid!==currentUid||!dialog.open)return;
+    const w=image.naturalWidth,h=image.naturalHeight;
+    if(!w||!h||w*h>48000000||w>16384||h>16384)throw Error('dimensions');
+    crop={image,x:w/2,y:h/2,side:0,drag:null};
+    $('da-zoom').value='1';drawCrop();
+    dialog.dataset.crop='true';$('da-crop-panel').hidden=false;
+    note('Seul le portrait recadré sera sauvegardé.');
+    dialog.scrollTop=0;$('da-crop').focus({preventScroll:true});
+  }catch{
+    if(request===decodeTicket){endCrop();note('Image illisible ou trop grande. Choisis une autre photo.','error')}
+  }finally{
+    URL.revokeObjectURL(url);
+    if(request===decodeTicket)readingPhoto=false;
+    updateControls();
+  }
+}
+function applyPhoto(){
+  if(!crop||!profileReady)return;
+  const canvas=$('da-crop');
+  let result='';
+  try{
+    for(const q of [.87,.75,.62,.48,.35]){
+      result=canvas.toDataURL('image/jpeg',q);
+      if(result.length<=maxPortrait)break;
+    }
+    if(!result.startsWith('data:image/jpeg;base64,/9j/')||result.length>maxPortrait)throw Error('format');
+    photo=result;
+  }catch{note('Impossible de préparer cette image. Essaie une autre photo.','error');return}
+  endCrop();updateControls();changed(true);
+  if(!activeName()){editing(true);nicknameField.focus()}else $('da-import').focus();
+}
+const cropCanvas=$('da-crop');
+cropCanvas.addEventListener('pointerdown',e=>{
+  if(!crop||!e.isPrimary||e.button!==0)return;
+  crop.drag={id:e.pointerId,x:e.clientX,y:e.clientY};cropCanvas.setPointerCapture(e.pointerId);
+});
+cropCanvas.addEventListener('pointermove',e=>{
+  const drag=crop?.drag;if(!drag||drag.id!==e.pointerId)return;
+  const ratio=crop.side/cropCanvas.getBoundingClientRect().width;
+  crop.x-=(e.clientX-drag.x)*ratio;crop.y-=(e.clientY-drag.y)*ratio;drag.x=e.clientX;drag.y=e.clientY;drawCrop();
+});
+cropCanvas.addEventListener('lostpointercapture',()=>{if(crop)crop.drag=null});
+cropCanvas.addEventListener('keydown',e=>{
+  const dirs={ArrowLeft:[1,0],ArrowRight:[-1,0],ArrowDown:[0,-1],ArrowUp:[0,1]};
+  if(!crop||!Object.hasOwn(dirs,e.key))return;
+  e.preventDefault();e.stopPropagation();
+  const [dx,dy]=dirs[e.key],step=crop.side*(e.shiftKey ? 0.1 : 0.025);
+  crop.x+=dx*step;crop.y+=dy*step;drawCrop();
+});
+$('da-zoom').addEventListener('input',drawCrop);
+$('da-import').addEventListener('click',()=>$('da-file').click());
+$('da-file').addEventListener('change',e=>void importPhoto(e.target.files[0]));
+$('da-use-photo').addEventListener('click',applyPhoto);
+$('da-remove-photo').addEventListener('click',()=>{photo='';editing(true);changed(true)});
+function cancelCrop(){
+  endCrop();updateControls();$('da-import').focus();
+  if(!dirty())note('Photo inchangée.');
+  else changed();
+}
+$('da-cancel-crop').addEventListener('click',cancelCrop);
+dialog.addEventListener('cancel',e=>{if(crop){e.preventDefault();cancelCrop()}});
+$('da-edit').addEventListener('click',()=>{
+  const show=$('da-profile-form').hidden;
+  if(!show&&!activeName()){nicknameField.focus();note('Choisis un pseudo de 2 à 24 caractères.','error');return}
+  editing(show);
+  if(show)nicknameField.focus();else if(dirty())void saveChanges();
+});
+$('da-photo-preview').addEventListener('error',()=>{
+  $('da-photo-preview').hidden=true;$('da-emoji').hidden=false;
+  note('La photo ne peut pas être affichée. Tu peux la remplacer.','error');
+});
+for(const option of avatarField.options){
+  const button=document.createElement('button');
+  button.type='button';button.value=option.value;button.textContent=option.value;
+  button.title=option.textContent;button.setAttribute('aria-label',option.textContent);
+  button.addEventListener('click',()=>{avatarField.value=button.value;changed(true)});
+  $('da-avatars').append(button);
+}
+avatarField.hidden=true;
+for(const field of [nicknameField,bioField]){
+  field.addEventListener('input',()=>changed());
+  field.addEventListener('change',()=>{if(dirty())void saveChanges()});
+}
+$('da-profile-form').addEventListener('submit',e=>{e.preventDefault();void saveChanges(true)});
+
+
 async function stateChanged(user){
   const ticket=++generation;
+  resetEditor();
+  setRankOwner(user?.uid||null);
+  dialog.dataset.member=String(!!user);
+  $('da-title').textContent=user?'Mon profil':'Ton espace personnel';
+  $('da-kicker').textContent=user?'DUALITY · CARTE DE JOUEUR':'DUALITY · COMPTE';
   currentUid=user?.uid||null;profileReady=false;profileExists=false;profileError=false;
   $('da-guest').hidden=!!user;$('da-member').hidden=!user;
   $('da-delete-form').hidden=true;$('da-delete-password').value='';
@@ -5930,12 +6373,12 @@ async function stateChanged(user){
     if(ticket!==generation)return;
     profileExists=snap.exists();displayProfile(profileExists?snap.data():{});
     profileReady=true;
-    $('da-save-note').textContent=profileExists?'Ton profil est synchronisé avec Firebase.':'Choisis ton pseudo et ton avatar. Ils seront enregistrés automatiquement.';
+    note(profileExists?'Modifications enregistrées automatiquement.':'Choisis ton pseudo pour sauvegarder ton profil.');
   }catch(error){if(ticket!==generation)return;profileError=true;status(errorText(error),'error')}
   finally{if(ticket===generation){loading=false;updateControls();if($('da-status').textContent==='Connexion à Firebase…')status('')}}
 }
 function open(){
-  if(!dialog.open)dialog.showModal();
+  if(!dialog.open){dialog.showModal();dialog.scrollTop=0}
   if(initError)status('Firebase est indisponible. Ouvre le site via GitHub Pages et actualise la page.','error');
   else if(loading)status('Connexion à Firebase…');
   else if(profileError&&auth?.currentUser){status('Le profil n’a pas pu être chargé. Actualisation…');void stateChanged(auth.currentUser)}
@@ -5944,7 +6387,12 @@ function open(){
 trigger.addEventListener('click',open);
 $('da-close').addEventListener('click',()=>dialog.close());
 $('da-browse').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('close',()=>{$('da-password').value='';$('da-delete-password').value='';$('da-delete-form').hidden=true;});
+dialog.addEventListener('close',()=>{
+  endCrop();$('da-password').value='';$('da-delete-password').value='';$('da-delete-form').hidden=true;
+  if(profileReady&&dirty()&&activeName())void saveChanges();
+  if(profileExists&&!dirty())editing(false);
+  updateControls();
+});
 $('da-login-tab').addEventListener('click',()=>{setMode('login');status('')});
 $('da-register-tab').addEventListener('click',()=>{setMode('register');status('')});
 $('da-auth-form').addEventListener('submit',event=>{
@@ -5978,40 +6426,17 @@ $('da-refresh').addEventListener('click',()=>void run(async()=>{
   const user=auth.currentUser;if(!user)return;await A.reload(user);verification(user);
   status(user.emailVerified?'Adresse confirmée.':'Adresse encore non confirmée. Vérifie le lien reçu.');
 }));
-$('da-avatar').addEventListener('change',()=>{$('da-avatar-preview').textContent=$('da-avatar').value});
-$('da-profile-form').addEventListener('submit',event=>{
-  event.preventDefault();
-  const nickname=$('da-nickname').value.trim(),avatar=$('da-avatar').value;
-  if(nickname.length<2||nickname.length>24||!avatars.includes(avatar)){status('Choisis un pseudo de 2 à 24 caractères et un avatar.','error');return}
-  void run(async()=>{
-    const user=auth.currentUser;if(!user||!profileReady||currentUid!==user.uid)return;
-    const ref=F.doc(db,'users',user.uid);
-    const data={nickname,avatar,updatedAt:F.serverTimestamp()};
-    if(!profileExists)data.createdAt=F.serverTimestamp();
-    await F.setDoc(ref,data,{merge:true});
-    if(auth.currentUser?.uid!==user.uid)return;
-    profileExists=true;displayProfile(data);$('da-save-note').textContent='Ton profil est synchronisé avec Firebase.';status('Profil enregistré.');
-  });
-});
-
-function autoSave(){
-  if(!profileReady||busy||loading||!auth?.currentUser)return;
-  if($('da-nickname').value.trim().length<2||!$('da-profile-form').checkValidity())return;
-  $('da-profile-form').requestSubmit();
-}
-$('da-nickname').addEventListener('change',autoSave);
-$('da-avatar').addEventListener('change',autoSave);
-
 $('da-logout').addEventListener('click',()=>void run(async()=>{await A.signOut(auth);setMode('login');status('Tu es déconnecté.')}));
 $('da-delete').addEventListener('click',()=>{
   const user=auth.currentUser;if(!user)return;
-  $('da-delete-form').hidden=false;
+  clearTimeout(saveTimer);
+  $('da-delete-form').hidden=false;updateControls();
   const passwordProvider=user.providerData.some(p=>p.providerId==='password');
   $('da-delete-password-field').hidden=!passwordProvider;
   $('da-delete-password').required=passwordProvider;
   if(passwordProvider)$('da-delete-password').focus();
 });
-$('da-delete-cancel').addEventListener('click',()=>{$('da-delete-form').hidden=true;$('da-delete-password').value=''});
+$('da-delete-cancel').addEventListener('click',()=>{$('da-delete-form').hidden=true;$('da-delete-password').value='';updateControls();if(dirty())changed()});
 $('da-delete-form').addEventListener('submit',event=>{
   event.preventDefault();const password=$('da-delete-password').value;
   void run(async()=>{
@@ -6019,7 +6444,8 @@ $('da-delete-form').addEventListener('submit',event=>{
     if(user.providerData.some(p=>p.providerId==='password')){
       await A.reauthenticateWithCredential(user,A.EmailAuthProvider.credential(user.email,password));
     }else{await A.reauthenticateWithPopup(user,new A.GoogleAuthProvider())}
-    await F.deleteDoc(F.doc(db,'users',user.uid));profileExists=false;
+    clearTimeout(saveTimer);
+    await F.deleteDoc(F.doc(db,'users',user.uid));profileExists=false;profileReady=false;profileError=true;
     try{await A.deleteUser(user)}catch(e){status('Profil supprimé, mais le compte existe encore. Réessaie la suppression.','error');return}
     setMode('login');status('Ton compte et ton profil ont été supprimés.');
   });
@@ -6042,6 +6468,7 @@ setMode('login');updateControls();
 });
     auth=A.getAuth(app);db=F.getFirestore(app);
     await A.setPersistence(auth,A.browserLocalPersistence);
+    A.onIdTokenChanged(auth,user=>{if(user)void refreshRank(user);else setRankOwner(null)});
     A.onAuthStateChanged(auth,user=>{void stateChanged(user)},error=>{loading=false;initError=true;status(errorText(error),'error');updateControls()});
   }catch(error){initError=true;loading=false;status('Firebase indisponible. Ouvre Duality sur GitHub Pages ou un serveur local, puis actualise.','error');updateControls();console.warn('Duality Firebase:',error?.code||error?.name)}
 })();
