@@ -1341,17 +1341,17 @@ html:has(#museum-intro[open]),body:has(#museum-intro[open]){overflow:hidden;over
 .boot-center{display:grid;place-items:center;perspective:1150px;transition:transform .65s cubic-bezier(.56,-.1,.71,.24)}
 .boot-lockup{display:grid;justify-items:center;align-content:center;transform:translateY(-5vh);perspective:920px;width:100%;text-align:center}
 .boot-symbol{
- width:min(21vh,28vw);aspect-ratio:128/136;position:relative;margin:0 0 min(2.7vh,4.5vw);
+ width:min(27vh,31vw);aspect-ratio:320/316;position:relative;margin:0 0 min(2.7vh,4.5vw);
  transform:rotateZ(-9deg);transform-style:preserve-3d;
 }
 .boot-symbol svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 9px 14px #000b2380) drop-shadow(0 0 15px #48fddb32)}
-.boot-symbol svg.boot-lid{transform-origin:50% 51%}
+.boot-symbol svg.boot-lid{transform-origin:50% 50%}
 .boot-word{font-family:"Segoe UI Black","Arial Black","Segoe UI",sans-serif;position:relative;display:flex;justify-content:center;align-items:center;font-size:min(12.5vh,16.9vw);line-height:1.04;letter-spacing:.045em;font-weight:950;perspective:750px;padding-left:.045em}
 .boot-word span{display:inline-block;transform-origin:50% 60%;position:relative;color:#e8fffe;text-shadow:0 .014em #c8ecff,0 .027em #9fd9f8,0 .041em #5ea1d0,0 .056em #246192,0 .074em #12375d,0 .135em .12em #000e2f80}
 .boot-word span::after{position:absolute;content:attr(data-char);inset:0;color:transparent;text-shadow:none;background:linear-gradient(180deg,#fff 32%,#e6ffff 57%,#acf6f3 100%);background-clip:text;-webkit-background-clip:text}
 .boot-caption{display:flex;align-items:center;gap:1.2em;margin-top:min(3vh,4vw);font-size:clamp(10px,min(2.1vh,3vw),23px);font-weight:750;color:#c7ffff;letter-spacing:.29em;line-height:1.3;text-shadow:0 2px 6px #041635}
 .boot-caption span{padding-left:.29em}
-.boot-caption b{color:#ff768d;font-weight:900}
+.boot-caption b{color:#ff6979;font-weight:900;font-size:1.13em;letter-spacing:.085em}
 .boot-caption i{display:block;height:2px;width:min(5vw,7.5vh);background:linear-gradient(90deg,transparent,#6ff9db);border-radius:1em}
 .boot-caption i:last-child{transform:rotate(180deg)}
 #boot-start{position:absolute;left:50%;top:81%;padding:16px 21px;white-space:nowrap;transform:translate(-50%,-50%);visibility:hidden;opacity:0;transition:opacity .42s ease,top .5s ease}
@@ -1378,7 +1378,7 @@ html:has(#museum-intro[open]),body:has(#museum-intro[open]){overflow:hidden;over
  93%{transform:translate3d(0,0,0) rotateZ(-8deg) rotateY(1deg) scale(.98)}
  100%{transform:rotateZ(-9deg)}
 }
-@keyframes boot-hinge{0%,30%{transform:rotateX(-163deg)}76%{transform:rotateX(10deg)}90%{transform:rotateX(-3deg)}100%{transform:rotateX(0deg)}}
+@keyframes boot-hinge{0%,28%{transform:rotateX(-169deg)}76%{transform:rotateX(11deg)}90%{transform:rotateX(-3deg)}100%{transform:rotateX(0deg)}}
 @keyframes boot-type{
  0%{transform:translate3d(0,.1em,-570px) rotateX(-84deg) rotateY(-27deg);opacity:0}
  34%{opacity:1}
@@ -1389,6 +1389,12 @@ html:has(#museum-intro[open]),body:has(#museum-intro[open]){overflow:hidden;over
 @keyframes boot-caption-in{from{transform:translateY(12px);opacity:0;letter-spacing:.64em}to{transform:none;opacity:1;letter-spacing:.29em}}
 @keyframes boot-gleam{0%,100%{opacity:0}14%{opacity:.82}}
 @keyframes boot-breathe{0%,100%{opacity:.98}50%{opacity:.42}}
+@keyframes boot-depth-on{from{transform:translateY(27px)}to{transform:translateY(0)}}
+@keyframes boot-menu-arrival{from{opacity:0;transform:translateY(23px) scale(.64)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .running .relief-switch{animation:boot-depth-on .61s 1.84s cubic-bezier(.17,.8,.42,1) both}
+ .running .boot-home-icons{transform-origin:160px 227px;animation:boot-menu-arrival .68s 1.37s cubic-bezier(.2,.83,.44,1.35) both}
+}
 @keyframes boot-hover{0%,100%{transform:translateY(0) rotateZ(-9deg)}50%{transform:translateY(-.7vh) rotateZ(-6deg)}}
 @keyframes boot-ink{0%,100%{filter:none}50%{filter:drop-shadow(0 0 .11em #99fff4bb) brightness(1.24)}}
 @media(prefers-reduced-motion:no-preference){
@@ -1400,13 +1406,13 @@ html:has(#museum-intro[open]),body:has(#museum-intro[open]){overflow:hidden;over
  .ready .boot-pulse{animation:boot-breathe 2.1s ease-in-out infinite}
 }
 @media(max-aspect-ratio:4/5){
- .boot-lockup{transform:translateY(-3vh)}
- .boot-symbol{width:32vw}
+ .boot-lockup{transform:translateY(-4vh)}
+ .boot-symbol{width:min(43vw,25vh)}
  .boot-word{font-size:16.5vw;letter-spacing:.016em}
  #museum-intro.ready #boot-start{top:73%}
 }
 @media(max-height:460px){
- .boot-symbol{width:19vh;margin-bottom:1vh}
+ .boot-symbol{width:24vh;margin-bottom:1vh}
  .boot-caption{margin-top:3vh}
  #museum-intro.ready #boot-start{top:84%}
 }
@@ -1702,25 +1708,80 @@ body footer{background:#061a27;color:#c3dfeb;padding-bottom:76px}
  <div class="boot-center" aria-hidden="true">
   <div class="boot-lockup">
    <div class="boot-symbol">
-    <svg viewBox="0 0 128 136" class="boot-lid">
+    <svg viewBox="0 0 320 316" class="boot-lid" aria-hidden="true">
      <defs>
-      <linearGradient id="boot-shell" x1="0" x2=".28" y1="0" y2="1"><stop stop-color="#f8fff8"/><stop offset=".38" stop-color="#bcffe0"/><stop offset="1" stop-color="#50f2d3"/></linearGradient>
-      <linearGradient id="boot-depth" x2="0" y2="1"><stop stop-color="#25678a"/><stop offset="1" stop-color="#0b213e"/></linearGradient>
+      <linearGradient id="aqua-shell" x1="0" x2=".28" y1="0" y2="1">
+       <stop stop-color="#f1fffc"/><stop offset=".07" stop-color="#8ffcf1"/><stop offset=".47" stop-color="#17b9cf"/><stop offset="1" stop-color="#15769f"/>
+      </linearGradient>
+      <linearGradient id="aqua-glass" x2=".25" y2="1"><stop stop-color="#5395b1"/><stop offset=".25" stop-color="#143248"/><stop offset="1" stop-color="#020d1e"/></linearGradient>
+      <linearGradient id="aqua-screen" x2=".15" y2="1"><stop stop-color="#163275"/><stop offset=".63" stop-color="#1986be"/><stop offset="1" stop-color="#64efe6"/></linearGradient>
+      <linearGradient id="aqua-hinge" x2="0" y2="1"><stop stop-color="#0e647e"/><stop offset=".16" stop-color="#aeffff"/><stop offset=".58" stop-color="#24b5c7"/><stop offset="1" stop-color="#064866"/></linearGradient>
+      <radialGradient id="aqua-stick" cx=".35" cy=".2" r=".8"><stop stop-color="#fff"/><stop offset="1" stop-color="#a9c2ce"/></radialGradient>
+      <g id="aqua-holes" fill="#060d18" stroke="#7993a2" stroke-width=".6">
+       <circle cy="-7" r="2"/><circle cy="7" r="2"/><circle cx="-6" cy="-3.5" r="2"/><circle cx="-6" cy="3.5" r="2"/><circle cx="6" cy="-3.5" r="2"/><circle cx="6" cy="3.5" r="2"/>
+      </g>
+      <g id="aqua-button"><circle cy="2" r="11.5" fill="#04374c"/><circle r="10.6" fill="url(#aqua-glass)" stroke="#59e5f5" stroke-width="1"/></g>
+      <clipPath id="aqua-window"><rect x="51" y="20" width="218" height="128" rx="3"/></clipPath>
      </defs>
-     <rect x="7" y="12" width="114" height="58" rx="15" fill="#148ba5" stroke="#1b7b9b" stroke-width="8"/>
-     <rect x="7" y="6" width="114" height="58" rx="15" fill="url(#boot-depth)" stroke="url(#boot-shell)" stroke-width="9"/>
-     <path d="M22 46 46 22 64 39 81 20 106 46" fill="none" stroke="#1c95ac" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-     <path d="M22 43 46 19 64 36 81 17 106 43" fill="none" stroke="url(#boot-shell)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-     <path d="M11 21 Q11 10 23 10 H104 L19 35 Q11 36 11 31Z" fill="#dcffff" opacity=".11"/>
+     <rect x="3" y="5" width="314" height="157" rx="21" fill="#084563"/>
+     <rect x="3" y="2" width="314" height="155" rx="20" fill="url(#aqua-shell)" stroke="#a9fffa" stroke-width="2"/>
+     <rect x="9" y="7" width="302" height="148" rx="15" fill="url(#aqua-glass)" stroke="#071823" stroke-width="2"/>
+     <circle cx="160" cy="13" r="4.3" fill="#071729" stroke="#81bcc8"/><circle cx="161" cy="12" r="1.5" fill="#74d2fe"/>
+     <use href="#aqua-holes" x="30" y="85"/><use href="#aqua-holes" x="286" y="85"/>
+     <rect x="48" y="17" width="224" height="134" rx="5" fill="#05101b" stroke="#456076"/>
+     <g clip-path="url(#aqua-window)">
+      <rect x="51" y="20" width="218" height="128" fill="url(#aqua-screen)"/>
+      <circle cx="211" cy="53" r="21" fill="#fff4b1"/>
+      <path d="M47 132 94 79 135 118 188 63 228 97 253 78 277 104V159H45Z" fill="#618bf1"/>
+      <path d="M45 124 105 85 155 116 191 87 231 115 280 72V165H45Z" fill="#164b98"/>
+      <path d="M39 142 85 118 116 128 161 101 199 134 234 109 290 142V156H42Z" fill="#073b6a"/>
+      <path d="M84 108 132 56 160 85 194 46 238 96" fill="none" stroke="#063651" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 5)"/>
+      <path d="M84 108 132 56 160 85 194 46 238 96" fill="none" stroke="#bffff2" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M51 20H207L51 105Z" fill="#fff" opacity=".14"/>
+      <g fill="#eaffff"><path d="m81 43 2 7 6 2-6 2-2 7-2-7-6-2 6-2zM246 33l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><circle cx="110" cy="32" r="2.4"/><circle cx="252" cy="67" r="2"/></g>
+     </g>
+     <text x="284" y="40" font-size="12" fill="#8aff90" font-family="Arial,sans-serif" font-weight="900">3D</text>
+     <rect x="302" y="30" width="5" height="43" rx="2.5" fill="#050e1d"/>
+     <rect class="relief-switch" x="299" y="31" width="11" height="13" rx="3" fill="#b9fff8" stroke="#3b859f"/>
+     <circle cx="288" cy="137" r="2.4" fill="#69ff94"/>
     </svg>
-    <svg viewBox="0 0 128 136" class="boot-pad">
-     <defs><linearGradient id="boot-edge" x2=".28" y2="1"><stop stop-color="#c1ffea"/><stop offset=".52" stop-color="#73f5df"/><stop offset="1" stop-color="#72cdff"/></linearGradient></defs>
-     <rect x="7" y="80" width="114" height="50" rx="15" fill="#1e78a0" stroke="#256499" stroke-width="8"/>
-     <rect x="7" y="74" width="114" height="50" rx="15" fill="url(#boot-depth)" stroke="url(#boot-edge)" stroke-width="9"/>
-     <path d="M35 88V110M24 99H46" fill="none" stroke="#d4fff8" stroke-width="7" stroke-linecap="round"/>
-     <circle cx="87" cy="93" r="5.8" fill="#ffe17f"/><circle cx="100" cy="105" r="5.8" fill="#ff819e"/>
+    <svg viewBox="0 0 320 316" class="boot-pad" aria-hidden="true">
+     <rect x="3" y="161" width="314" height="153" rx="20" fill="#053d62" stroke="#14b6d2" stroke-width="2"/>
+     <rect x="3" y="156" width="314" height="149" rx="19" fill="url(#aqua-shell)" stroke="#5af8ec" stroke-width="2"/>
+     <rect x="4" y="153" width="312" height="17" rx="8" fill="url(#aqua-hinge)"/>
+     <path d="M51 154V169M269 154V169" stroke="#14708c" stroke-width="2"/>
+     <rect x="284" y="158" width="16" height="5" rx="2" fill="#bdff76"/>
+     <rect x="69" y="174" width="182" height="127" rx="6" fill="#093a55" stroke="#69e8ef" stroke-width="2"/>
+     <rect x="77" y="180" width="166" height="100" rx="3" fill="#e2ffff"/>
+     <path d="M78 192H242M78 262H242" stroke="#a5d6e0" stroke-width="1.5"/>
+     <g fill="#26b5c9"><rect x="83" y="186" width="3" height="3"/><rect x="88" y="184" width="3" height="5"/><rect x="93" y="182" width="3" height="7"/><rect x="222" y="183" width="14" height="6" rx="1"/></g>
+     <g class="boot-home-icons">
+      <g transform="translate(86 207)"><rect width="37" height="37" rx="7" fill="#ff875b"/><rect x="7" y="11" width="23" height="17" rx="3" fill="white"/><circle cx="18" cy="19" r="6" fill="#f35c41"/></g>
+      <g transform="translate(133 200)">
+       <rect width="54" height="54" rx="10" fill="#38ded2" stroke="#1bafb7" stroke-width="3"/>
+       <rect x="4" y="4" width="46" height="46" rx="8" fill="#0c5175"/>
+       <path d="M10 28 21 15 27 22 34 14 44 26M15 33V43M10 38H20" stroke="#a5ffdd" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+       <circle cx="36" cy="35" r="3" fill="#ffe17f"/><circle cx="42" cy="41" r="3" fill="#ff819e"/>
+      </g>
+      <g transform="translate(197 207)"><rect width="37" height="37" rx="7" fill="#8976f7"/><path d="M14 25V11L26 8V21" fill="none" stroke="#fff" stroke-width="3.5"/><ellipse cx="11" cy="26" rx="5" ry="4" fill="#fff"/><ellipse cx="23" cy="22" rx="5" ry="4" fill="#fff"/></g>
+     </g>
+     <g fill="#48adc8"><circle cx="146" cy="271" r="2.5"/><circle cx="160" cy="271" r="3.7"/><circle cx="174" cy="271" r="2.5"/></g>
+     <g fill="#dcfeff" font-family="Arial,sans-serif" font-size="7.5" font-weight="bold" text-anchor="middle">
+      <text x="104" y="293">SELECT</text><text x="160" y="293">⌂ HOME</text><text x="216" y="293">START</text>
+     </g>
+     <circle cx="37" cy="204" r="24" fill="#0a6581"/><circle cx="37" cy="202" r="21" fill="#315966"/><circle cx="37" cy="200" r="19.5" fill="url(#aqua-stick)" stroke="#f3ffff"/>
+     <path d="M29 236H45V251H60V267H45V282H29V267H14V251H29Z" fill="url(#aqua-glass)" stroke="#8bf6ea" stroke-width="2" stroke-linejoin="round"/>
+     <g font-family="Arial,sans-serif" font-size="12" font-weight="bold" text-anchor="middle" fill="#fff">
+      <use href="#aqua-button" x="283" y="192"/><text x="283" y="196">X</text>
+      <use href="#aqua-button" x="303" y="213"/><text x="303" y="217">A</text>
+      <use href="#aqua-button" x="263" y="213"/><text x="263" y="217">Y</text>
+      <use href="#aqua-button" x="283" y="234"/><text x="283" y="238">B</text>
+     </g>
+     <rect x="266" y="274" width="32" height="12" rx="6" fill="#124765" stroke="#42bccf"/><circle cx="282" cy="280" r="3.5" fill="none" stroke="#c6faff"/>
+     <rect x="257" y="306" width="14" height="4" rx="2" fill="#3ecbff"/><rect x="274" y="306" width="10" height="4" rx="2" fill="#ffb24d"/>
     </svg>
    </div>
+
    <div class="boot-word"><span style="--n:0" data-char="D">D</span><span style="--n:1" data-char="U">U</span><span style="--n:2" data-char="A">A</span><span style="--n:3" data-char="L">L</span><span style="--n:4" data-char="I">I</span><span style="--n:5" data-char="T">T</span><span style="--n:6" data-char="Y">Y</span></div>
    <div class="boot-caption"><i></i><span>MUSÉE NINTENDO <b>3</b>DS</span><i></i></div>
   </div>
@@ -1869,7 +1930,7 @@ body footer{background:#061a27;color:#c3dfeb;padding-bottom:76px}
 <div id="other-collection"></div>
 </section>
 
-<footer><span>DUALITY · MUSÉE NINTENDO 3DS</span><span>VERSION 1.7 · 2026</span><button id="theme-credits" type="button" onclick="document.getElementById('theme-credit-dialog').showModal()">Crédits des décors</button></footer>
+<footer><span>DUALITY · MUSÉE NINTENDO 3DS</span><span>VERSION 1.8 · 2026</span><button id="theme-credits" type="button" onclick="document.getElementById('theme-credit-dialog').showModal()">Crédits des décors</button></footer>
 
 <div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
 <button class="lightbox-close" onclick="closeLightbox()">×</button>
@@ -5317,6 +5378,7 @@ window.openCategory=function(category){
  }
  function titleProblem(err){
   if(started)return;
+  if(err?.name==='AbortError'&&!opening.paused)return;
   openingBlocked=err?.name==='NotAllowedError';
   openingFailed=!openingBlocked;
   displayTitleSound();animateTitle();
@@ -5327,7 +5389,7 @@ window.openCategory=function(category){
   if(!muted)sound.title='Musique d’ouverture en lecture · Couper le son';
  }
  function playTitle(){
-  if(started||openingFailed)return;
+  if(started||openingFailed||muted)return;
   if(host){host.postMessage('intro:play');return}
   const n=++titleRequest;
   try{
@@ -5338,8 +5400,8 @@ window.openCategory=function(category){
  }
  function stopTitle(){
   ++titleRequest;
-  if(host)host.postMessage('intro:stop');
-  else{opening.pause();try{opening.currentTime=0}catch{}}
+  if(host){host.postMessage('intro:stop');host.postMessage('volume:'+musicVolume.value)}
+  else{opening.autoplay=false;opening.pause();try{opening.currentTime=0}catch{}}
  }
  function enter(){
   if(started)return;
@@ -5364,8 +5426,13 @@ window.openCategory=function(category){
   opening.addEventListener('error',()=>titleProblem());
  }
  volumes();update();
- opening.volume=+musicVolume.value/100;
- muted=opening.volume===0;
+ // L’ouverture garde son propre volume, même si la musique du musée avait été coupée.
+ const openingVolume=35;
+ opening.defaultMuted=false;opening.muted=false;opening.volume=openingVolume/100;
+ if(host){
+  host.postMessage('volume:'+openingVolume);
+  host.postMessage('intro:unmute');
+ }else opening.autoplay=true;
  displayTitleSound();
  intro.showModal();
  intro.focus({preventScroll:true});
@@ -5389,11 +5456,12 @@ window.openCategory=function(category){
  intro.addEventListener('click',e=>{
   if(started||sound.contains(e.target))return;
   if(awaitingClick)enter();
-  else if(openingBlocked)playTitle();
+  else if(openingBlocked&&opening.paused)playTitle();
  });
  intro.addEventListener('cancel',e=>{e.preventDefault();enter()});
  window.addEventListener('keydown',e=>{
   if(started||e.key==='Tab')return;
+  if(openingBlocked&&!awaitingClick&&e.key.length===1&&e.key!==' '&&!e.ctrlKey&&!e.metaKey&&!e.altKey)playTitle();
   if(e.metaKey||e.ctrlKey||e.altKey){if(e.key.toLowerCase()==='k')e.stopPropagation();return}
   if(e.key==='Escape'||((e.key==='Enter'||e.key===' ')&&e.target!==sound)){
    e.preventDefault();if(!e.repeat)enter();
@@ -5401,7 +5469,11 @@ window.openCategory=function(category){
   e.stopPropagation();
  },true);
  function firstInteraction(event){
-  if(!started||widget.contains(event.target))return;
+  if(!started){
+   if(openingBlocked&&!awaitingClick&&!muted&&event.type==='pointerdown'&&!sound.contains(event.target)&&!skip.contains(event.target))playTitle();
+   return;
+  }
+  if(widget.contains(event.target))return;
   if(enabled&&!isPlaying())start();
  }
  document.addEventListener('pointerdown',firstInteraction,true);
@@ -5413,7 +5485,11 @@ window.openCategory=function(category){
  },true);
  window.addEventListener('pageshow',e=>{
   if(!e.persisted)return;
-  if(started)start();else playTitle();
+  if(started)start();
+  else if(!muted){
+   if(host)host.postMessage('volume:'+openingVolume);
+   playTitle();
+  }
  });
  window.addEventListener('pagehide',()=>{
   if(!started){stopTitle();return}
@@ -5970,23 +6046,6 @@ setMode('login');updateControls();
   }catch(error){initError=true;loading=false;status('Firebase indisponible. Ouvre Duality sur GitHub Pages ou un serveur local, puis actualise.','error');updateControls();console.warn('Duality Firebase:',error?.code||error?.name)}
 })();
 
-</script>
-<script>
-window.addEventListener("load", () => {
-    const audio = document.getElementById("intro-audio");
-
-    if (!audio) return;
-
-    audio.autoplay = true;
-    audio.muted = false;
-    audio.volume = 0.35;
-
-    audio.play().catch(() => {
-        document.addEventListener("pointerdown", () => {
-            audio.play().catch(() => {});
-        }, { once: true });
-    });
-});
 </script>
 </body>
 </html>
