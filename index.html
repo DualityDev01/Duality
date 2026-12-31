@@ -2008,6 +2008,30 @@ html:has(#arc-box[open]){overflow:hidden}
  #dm .dm-person b{font-size:11px}
  #da-badge{font-size:9px}
 }
+.museum-share{position:relative;display:flex;align-items:center;gap:21px;padding:31px max(6%,calc((100vw - 1440px)/2));background:radial-gradient(ellipse at 18% 0%,#15545a80,transparent 65%),#0a2536;border-block:1px solid #9deee325;color:#f4fffe}
+.museum-share>svg{width:53px;flex-shrink:0}
+.museum-share h2{color:#f7fffe;font-size:clamp(22px,2.4vw,29px);font-weight:850;line-height:1.15;letter-spacing:-.03em}
+.museum-share p{margin:6px 0 0;color:#c6e1ea;font-size:15px;line-height:1.5}
+#share-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-left:auto;border:1px solid #a7f4df77;border-radius:28px;background:#a6f4de;color:#062739;cursor:pointer;font:inherit;font-weight:780;font-size:14px;padding:12px 20px;white-space:nowrap}
+#share-link svg{width:19px}
+#share-link:hover{background:#d4ffef}
+#share-address{max-width:100%;padding:10px;border:1px solid #9be2d7;border-radius:14px;color:#dcfcf6;background:#0a2335}
+#dm .dm-role{border:1px solid #99b9fb55;display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:15px;padding:11px 12px;margin:12px 0 18px;font-size:14px;background:#152e47}
+#dm #dm-change{background:#2a3d62;color:#dee7ff;border-color:#accdff6e;font-size:13px}
+#dm #dm-change:hover{background:#39568c}
+#dm[data-team=mod] .dm-head{background:linear-gradient(112deg,#25396b,#163453)}
+#dm[data-team=mod] .dm-head small,#dm .dm-person[data-team=mod] b{color:#c6d9ff}
+#da-badge[data-team=mod],#duality-account #da-admin[data-team=mod]{background:#1b305aab;color:#d9e3ff;border-color:#a6bffb99}
+#duality-account #da-nickname[aria-invalid=true]{border-color:#ff9999}
+#duality-account #name-note{font-size:12px;color:#b5d6e0;line-height:1.35;margin:0 0 5px}
+#duality-account #name-note[data-error=true]{color:#ffb1ab}
+@media(max-width:680px){
+ .museum-share{display:grid;grid-template-columns:37px 1fr;gap:14px;padding-block:25px}
+ .museum-share>svg{width:37px}
+ .museum-share p{font-size:14px}
+ #share-link,#share-address{grid-column:2;justify-self:start;margin:0}
+ #dm .dm-role{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -2299,7 +2323,17 @@ html:has(#arc-box[open]){overflow:hidden}
 <div id="other-collection"></div>
 </section>
 
-<footer><span>DUALITY · MUSÉE NINTENDO 3DS</span><span>VERSION 2.1 · 2026</span><button id="theme-credits" type="button" onclick="document.getElementById('theme-credit-dialog').showModal()">Crédits des décors</button></footer>
+<aside class="museum-share" aria-labelledby="share-title">
+ <svg viewBox="0 0 56 50" fill="none" aria-hidden="true">
+  <path d="M27 45 8 26V9h6V4h10v5h7V4h11v5h6v17Z" fill="#11474e" stroke="#88f8d6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M17 25h10m-5-5v10" stroke="#afffea" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="34" cy="24" r="2.4" fill="#ffe17f"/><circle cx="39" cy="18" r="2.4" fill="#ffe17f"/>
+ </svg>
+ <div><h2 id="share-title">Soutenir Duality</h2><p>Le musée te plaît ? Partage-le avec un autre fan de Nintendo 3DS.</p></div>
+ <button type="button" id="share-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M14 5V3H4v12h2"/></svg><span aria-live="polite">Copier le lien</span></button>
+ <input id="share-address" aria-label="Adresse de Duality à copier" readonly hidden value="https://dualitydev01.github.io/Duality/">
+</aside>
+<footer><span>DUALITY · MUSÉE NINTENDO 3DS</span><span>VERSION 2.2 · 2026</span><button id="theme-credits" type="button" onclick="document.getElementById('theme-credit-dialog').showModal()">Crédits des décors</button></footer>
 
 <div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
 <button class="lightbox-close" onclick="closeLightbox()">×</button>
@@ -6195,13 +6229,14 @@ function createBootScene(canvas,reduced){
 </dialog>
 <dialog id="dm" aria-labelledby="dm-title">
   <header class="dm-head">
-    <div><small>DUALITY &nbsp; / &nbsp; ADMINISTRATEUR</small><h2 id="dm-title">Administration</h2></div>
+    <div><small><span id="dm-kicker">DUALITY &nbsp; / &nbsp; ADMINISTRATEUR</span></small><h2 id="dm-title">Administration</h2></div>
     <button id="dm-close" type="button" aria-label="Retour au profil">×</button>
   </header>
   <div class="dm-nav">
     <button type="button" id="dm-tab-users" aria-pressed="true">Joueurs</button>
     <button type="button" id="dm-tab-site" aria-pressed="false">Accueil</button>
   </div>
+  <p id="dm-not-ready" class="dm-note" hidden>Les accès Firebase ne sont pas encore activés. Les outils de gestion attendent la publication des règles.</p>
   <section id="dm-users">
     <div class="dm-tools">
       <input id="dm-filter" type="search" aria-label="Filtrer les profils chargés" placeholder="Chercher parmi les profils chargés" maxlength="64">
@@ -6214,6 +6249,7 @@ function createBootScene(canvas,reduced){
   <form id="dm-editor" hidden>
     <button type="button" id="dm-back">← Joueurs</button>
     <h3 id="dm-name"></h3>
+    <div class="dm-role" id="dm-role-row" hidden><strong id="dm-type">Joueur</strong><button type="button" id="dm-change"></button></div>
     <label>Pseudo<input id="dm-nick" required minlength="2" maxlength="24"></label>
     <label>Bio<textarea id="dm-bio" maxlength="160" rows="3"></textarea></label>
     <label>XP du profil<input id="dm-xp" type="number" step="1" min="0" max="10000" required></label>
@@ -6269,7 +6305,7 @@ function createBootScene(canvas,reduced){
           </svg>
         </div>
         <div class="da-identity">
-          <span id="da-badge" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3.8 5.3v6.2C3.8 16 8.5 20.3 12 22c3.5-1.7 8.2-6 8.2-10.5V5.3Z"/><path d="m8 11 3 3 5-6"/></svg> Administrateur</span>
+          <span id="da-badge" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3.8 5.3v6.2C3.8 16 8.5 20.3 12 22c3.5-1.7 8.2-6 8.2-10.5V5.3Z"/><path d="m8 11 3 3 5-6"/></svg> <span id="da-role-title">Administrateur</span></span>
           <h3 id="da-display-name">Mon profil</h3>
           <span id="da-member-email"></span>
           <span id="da-verified" class="da-verification"></span>
@@ -6323,7 +6359,8 @@ function createBootScene(canvas,reduced){
     </div>
     <form id="da-profile-form" hidden>
       <label for="da-nickname">Ton pseudo</label>
-      <input id="da-nickname" type="text" autocomplete="nickname" minlength="2" maxlength="24" required placeholder="2 à 24 caractères">
+      <input id="da-nickname" aria-describedby="name-note" type="text" autocomplete="nickname" minlength="2" maxlength="24" required placeholder="2 à 24 caractères">
+      <p id="name-note">Pseudo unique · Les espaces, les accents français et les majuscules ne font pas la différence.</p>
       <div class="da-bio-title">
         <label for="da-bio">Ta bio</label>
         <span id="da-count">0 / 160</span>
@@ -6512,6 +6549,7 @@ function displayProfile(data={}){
   saved=readFields();preview();updateTrigger(saved.nickname);editing(!saved.nickname);
 }
 function resetEditor(){
+  clearNameNote();
   clearTimeout(saveTimer);
   saving=false;savePending=false;hideAfterSave=false;
   endCrop();note('');
@@ -6520,6 +6558,11 @@ function dirty(){
   const value=readFields();
   return fields.some(field=>value[field]!==saved[field]);
 }
+const defaultNameNote=$('name-note').textContent;
+function clearNameNote(){
+  $('name-note').textContent=defaultNameNote;$('name-note').dataset.error='false';nicknameField.removeAttribute('aria-invalid');
+}
+nicknameField.addEventListener('input',clearNameNote);
 function changed(now=false){
   preview();clearTimeout(saveTimer);hideAfterSave=false;
   if(!profileReady||!currentUid)return;
@@ -6528,6 +6571,91 @@ function changed(now=false){
   note('Modifications en attente…');
   if(now)void saveChanges();
   else saveTimer=setTimeout(()=>void saveChanges(),1150);
+}
+// Une réservation et le profil associé sont toujours écrits ensemble.
+function handleKey(name){
+  return 'n-'+name.replace(/[A-ZÀÁÂÄÃÅÉÈÊËÏÎÍÌÔÖÒÓÕÜÛÙÚÇŸŒÆÑ]/g,c=>c.toLowerCase()).replace(/[\s\p{Z}\p{Cf}\p{M}]/gu,'').replaceAll('/','-')
+    .replace(/[àáâäãå]/g,'a').replace(/[éèêë]/g,'e').replace(/[ïîíì]/g,'i')
+    .replace(/[ôöòóõ]/g,'o').replace(/[üûùú]/g,'u').replace(/ç/g,'c').replace(/ÿ/g,'y')
+    .replace(/œ/g,'oe').replace(/æ/g,'ae').replace(/ñ/g,'n');
+}
+const registry=(store=db)=>F.doc(store,'registry','state');
+const handleRef=(key,store=db)=>F.doc(store,'names',key);
+const profileRef=uid=>F.doc(db,'users',uid);
+function nameError(e){
+  if(e.message==='taken')return 'Ce pseudo est déjà pris. Choisis-en un autre.';
+  if(e.message==='registry')return 'La réservation des pseudos est en cours de préparation. Réessaie plus tard.';
+  if(e.message==='badname')return 'Choisis un pseudo visible de 2 à 24 caractères.';
+  if(e.message==='conflict')return 'Le profil a changé depuis son ouverture. Actualise la page avant de réessayer.';
+  return '';
+}
+async function reserve(tx,uid,oldName,newName,store=db){
+  const before=oldName?handleKey(oldName):null,after=newName?handleKey(newName):null;
+  if(after&&(after==='n-'||newName.length>24||newName.length<2||/\p{Cc}/u.test(newName)))throw Error('badname');
+  if(newName!==null){
+    let state;
+    try{state=await tx.get(registry(store))}catch(e){if(e.code==='permission-denied')throw Error('registry');throw e}
+    if(!state.exists())throw Error('registry');
+  }
+  let wanted=null,prior=null;
+  if(after){
+    try{wanted=await tx.get(handleRef(after,store))}
+    catch(e){if(e.code==='permission-denied')throw Error('taken');throw e}
+    if(wanted.exists()&&wanted.data().uid!==uid)throw Error('taken');
+  }
+  if(before&&before!==after){
+    try{prior=await tx.get(handleRef(before,store))}
+    catch(e){if(e.code!=='permission-denied')throw e}
+  }
+  if(after&&!wanted.exists())tx.set(handleRef(after,store),{uid});
+  if(prior?.data()?.uid===uid)tx.delete(handleRef(before,store));
+}
+async function saveMember(uid,patch,previous){
+  const ref=profileRef(uid);
+  if(!Object.hasOwn(patch,'nickname'))return F.setDoc(ref,patch,{merge:true});
+  await F.runTransaction(db,async tx=>{
+    const snap=await tx.get(ref),old=snap.data()?.nickname||'';
+    if(auth.currentUser?.uid!==uid||old!==previous)throw Error('conflict');
+    if(old!==patch.nickname)await reserve(tx,uid,old,patch.nickname);
+    tx.set(ref,patch,{merge:true});
+  });
+}
+async function deleteMember(uid){
+  const ref=profileRef(uid);
+  await F.runTransaction(db,async tx=>{
+    const snap=await tx.get(ref);if(!snap.exists())return;
+    if(auth.currentUser?.uid!==uid)throw Error('conflict');
+    await reserve(tx,uid,snap.data()?.nickname,null);tx.delete(ref);
+  });
+}
+async function registerLegacy(uid,alive){
+  const marker=await F.getDocFromServer(registry());
+  if(marker.exists()||!alive())return;
+  // Les nouveaux noms restent verrouillés jusqu’à la fin de l’inventaire.
+  const legacy=[];let last=null;
+  do{
+    const page=await F.getDocsFromServer(F.query(F.collection(db,'users'),F.orderBy(F.documentId()),...(last?[F.startAfter(last)]:[]),F.limit(20)));
+    if(!alive())return;
+    for(const doc of page.docs){
+      const data=doc.data();
+      if(typeof data.nickname==='string'&&data.nickname)legacy.push({uid:doc.id,name:data.nickname,time:data.createdAt?.toMillis?.()??Number.MAX_SAFE_INTEGER});
+    }
+    last=page.size===20?page.docs.at(-1):null;
+  }while(last);
+  legacy.sort((a,b)=>Number(b.uid===uid)-Number(a.uid===uid)||a.time-b.time||a.uid.localeCompare(b.uid));
+  for(const entry of legacy){
+    if(!alive())return;
+    await F.runTransaction(db,async tx=>{
+      const ref=handleRef(handleKey(entry.name));
+      const [snap,existing]=await Promise.all([tx.get(profileRef(entry.uid)),tx.get(ref)]);
+      if(!alive()||!snap.exists()||snap.data().nickname!==entry.name)return;
+      if(!existing.exists())tx.set(ref,{uid:entry.uid});
+    });
+  }
+  if(!alive())return;
+  await F.runTransaction(db,async tx=>{
+    if(!(await tx.get(registry())).exists()&&alive())tx.set(registry(),{initializedAt:F.serverTimestamp()});
+  });
 }
 function activeName(){const name=nicknameField.value.trim();return name.length>=2&&name.length<=24}
 async function saveChanges(manual=false){
@@ -6558,7 +6686,7 @@ async function saveChanges(manual=false){
   saving=true;savePending=false;note('Enregistrement…');updateControls();
   let success=false;
   try{
-    await F.setDoc(F.doc(db,'users',user.uid),patch,{merge:true});
+    await saveMember(user.uid,patch,saved.nickname);
     if(ticket!==generation||auth.currentUser?.uid!==user.uid)return;
     success=true;profileExists=true;saved=value;updateTrigger(value.nickname);
     if(!dirty()){
@@ -6568,12 +6696,19 @@ async function saveChanges(manual=false){
     }
   }catch(error){
     if(ticket!==generation)return;
-    hideAfterSave=false;note('Profil non enregistré. '+errorText(error),'error');
+    hideAfterSave=false;
+    const problem=nameError(error);
+    if(problem&&nicknameField.value.trim()===value.nickname){
+      $('name-note').dataset.error='true';$('name-note').textContent=problem;
+      nicknameField.setAttribute('aria-invalid','true');
+      $('da-display-name').textContent=saved.nickname||'Mon profil';
+    }
+    note(problem||('Profil non enregistré. '+errorText(error)),'error');
     if(!crop)editing(true);
   }finally{
     if(ticket===generation){
       saving=false;updateControls();
-      if(success&&(savePending||dirty())){savePending=false;void saveChanges()}
+      if((success&&(savePending||dirty()))||(!success&&savePending&&value.nickname!==nicknameField.value.trim())){savePending=false;void saveChanges()}
     }
   }
 }
@@ -6790,7 +6925,7 @@ $('da-delete-form').addEventListener('submit',event=>{
       await A.reauthenticateWithCredential(user,A.EmailAuthProvider.credential(user.email,password));
     }else{await A.reauthenticateWithPopup(user,new A.GoogleAuthProvider())}
     clearTimeout(saveTimer);
-    await F.deleteDoc(F.doc(db,'users',user.uid));profileExists=false;profileReady=false;profileError=true;
+    await deleteMember(user.uid);profileExists=false;profileReady=false;profileError=true;
     try{await A.deleteUser(user)}catch(e){status('Profil supprimé, mais le compte existe encore. Réessaie la suppression.','error');return}
     setMode('login');status('Ton compte et ton profil ont été supprimés.');
   });
@@ -7092,7 +7227,7 @@ const staff=(()=>{
   let verifiedUid=null,stopWatch=null,held=false,serial=0,confirmAction=null;
   let records=[],lastDoc=null,member=null,ban=false,bye=false;
   const eligible=()=>Boolean(verifiedUid&&auth?.currentUser?.uid===verifiedUid&&auth.currentUser.emailVerified&&currentUid===verifiedUid);
-  const admin=id=>Boolean(id&&verifiedUid===id&&eligible());
+  const admin=id=>Boolean(ownerMode&&id&&verifiedUid===id&&eligible());
   const controls=['line1','line2','summary','notice'];
   const heading=document.querySelector('.museum-copy h1'),introduction=document.querySelector('.museum-copy > p');
   const defaults={line1:heading.firstChild.textContent,line2:heading.querySelector('em').textContent,summary:introduction.textContent,notice:''};
@@ -7114,30 +7249,54 @@ const staff=(()=>{
   function message(t='',error=false){
     $('dm-msg').textContent=t;$('dm-msg').dataset.error=String(error);
   }
-  function reset(){
-    verifiedUid=null;button.hidden=badge.hidden=true;
-    stopWatch?.();stopWatch=null;
+  let ownerMode=false,offRole=null,selectedMod=false,selectedOwner=false;
+  const roleRef=id=>F.doc(db,'roles',id);
+  async function founderId(id){
+    if(!globalThis.crypto?.subtle)return false;
+    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id));
+    return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('')===fingerprint;
+  }
+  function applyRole(uid,isOwner){
+    ownerMode=isOwner;verifiedUid=uid;
+    const kind=isOwner?'admin':'mod';
+    badge.dataset.team=button.dataset.team=panel.dataset.team=kind;
+    $('da-role-title').textContent=isOwner?'Administrateur':'Modérateur';
+    $('dm-kicker').textContent=isOwner?'DUALITY  /  ADMINISTRATEUR':'DUALITY  /  MODÉRATION';
+    $('dm-title').textContent=isOwner?'Administration':'Modération';
+    badge.hidden=button.hidden=false;
+  }
+  function revoke(){
+    verifiedUid=null;ownerMode=false;button.hidden=badge.hidden=true;
     if(panel.open)panel.close();
     clearPanel();
+  }
+  function reset(){
+    stopWatch?.();stopWatch=null;offRole?.();offRole=null;
+    revoke();
   }
   async function activate(user,ticket){
     if(!user)return;
     const uid=user.uid;
-    if(user.emailVerified&&globalThis.crypto?.subtle){
-      const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(uid));
-      const digest=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
-      if(ticket!==generation||auth?.currentUser?.uid!==uid)return;
-      if(digest===fingerprint){
-        verifiedUid=uid;
-        badge.hidden=button.hidden=false;
-        showProgress(rankPosition({master:true}));
-        arcade.loadSolo(uid,{xp:10000});
-        return;
-      }
+    const alive=()=>ticket===generation&&auth?.currentUser?.uid===uid;
+    if(user.emailVerified&&await founderId(uid)){
+      if(!alive())return;
+      applyRole(uid,true);
+      showProgress(rankPosition({master:true}));
+      arcade.loadSolo(uid,{xp:10000});
+      void registerLegacy(uid,alive).catch(()=>{if(alive())$('dm-not-ready').hidden=false});
+      return;
     }
-    if(ticket!==generation||auth?.currentUser?.uid!==uid)return;
-    stopWatch=F.onSnapshot(banRef(uid),snapshot=>{
-      if(!snapshot.metadata.fromCache&&!snapshot.metadata.hasPendingWrites&&snapshot.data()?.active===true)void disconnect(uid);
+    if(!alive())return;
+    if(user.emailVerified){
+      offRole=F.onSnapshot(roleRef(uid),{includeMetadataChanges:true},snap=>{
+        if(!alive()||snap.metadata.hasPendingWrites||snap.metadata.fromCache)return;
+        if(snap.data()?.active===true)applyRole(uid,false);
+        else if(verifiedUid===uid)revoke();
+      },()=>{if(alive())revoke()});
+    }
+    stopWatch=F.onSnapshot(banRef(uid),{includeMetadataChanges:true},snapshot=>{
+      if(!alive()||snapshot.metadata.fromCache||snapshot.metadata.hasPendingWrites)return;
+      if(snapshot.data()?.active===true){revoke();void disconnect(uid)}
     },()=>{ /* Les règles de la base restent appliquées à chaque opération. */ });
   }
   async function disconnect(uid){
@@ -7180,7 +7339,7 @@ const staff=(()=>{
     try{await task(n)}
     catch(e){
       if(!current(n))return;
-      message(e.message==='conflict'?'Le profil a changé entre-temps. Actualise la liste avant de réessayer.':
+      message(nameError(e)?nameError(e):e.message==='conflict'?'Le profil a changé entre-temps. Actualise la liste avant de réessayer.':
         e.code==='permission-denied'?'Accès refusé par Firebase. Vérifie que les règles d’administration sont publiées.':
         'Opération non confirmée. Vérifie ta connexion et actualise la liste.',true);
     }finally{if(current(n))lock(false)}
@@ -7213,10 +7372,15 @@ const staff=(()=>{
       const icon=document.createElement(photo?'img':'i');
       if(photo){icon.src=d.photo;icon.alt=''}else icon.textContent=avatars.includes(d.avatar)?d.avatar:'🎮';
       const span=document.createElement('span'),sub=document.createElement('small'),tag=document.createElement('b');
-      span.textContent=name;span.dir='auto';sub.textContent=isSelf?'Administrateur · Master':(score===10000?'Master':'Niveau '+(1+Math.floor(score/100)))+' · …'+id.slice(-6);
+      span.textContent=name;span.dir='auto';
+      const role=item.owner?'Administrateur':item.mod?'Modérateur':'';
+      sub.textContent=(role?role+' · ':'')+(item.owner||score===10000?'Master':'Niveau '+(1+Math.floor(score/100)))+' · …'+id.slice(-6);
+      if(item.mod)row.dataset.team='mod';
+      const protectedUser=!ownerMode&&(item.owner||item.mod)&&!isSelf;
       span.append(sub);tag.textContent=isSelf?'Mon profil':item.banned?'Banni · Gérer':'Gérer →';
       row.append(icon,span,tag);
-      row.onclick=()=>isSelf?dismiss():void perform(n=>edit(id,n));
+      if(protectedUser){row.disabled=true;tag.textContent='Protégé'}
+      else row.onclick=()=>isSelf?dismiss():void perform(n=>edit(id,n));
       li.append(row);list.append(li);
     }
     if(!list.children.length)list.textContent='Aucun profil correspondant dans cette liste.';
@@ -7232,7 +7396,12 @@ const staff=(()=>{
       const set=await F.getDocsFromServer(F.query(F.collection(db,'suspensions'),F.where(F.documentId(),'in',rows.map(r=>r.id)),F.limit(20)));
       if(!current(n))return;
       const banned=new Set(set.docs.filter(s=>s.data().active===true).map(s=>s.id));
-      for(const row of rows)row.banned=banned.has(row.id);
+      const docs=await F.getDocsFromServer(F.query(F.collection(db,'roles'),F.where(F.documentId(),'in',rows.map(r=>r.id)),F.limit(20)));
+      const mods=new Set(docs.docs.filter(s=>s.data().active===true).map(s=>s.id));
+      await Promise.all(rows.map(async row=>{
+        row.banned=banned.has(row.id);row.mod=mods.has(row.id);row.owner=await founderId(row.id);
+      }));
+      if(!current(n))return;
     }
     records=append?records.concat(rows):rows;
     lastDoc=pageSnap.docs.at(-1);$('dm-more').hidden=rows.length<20;
@@ -7245,13 +7414,17 @@ const staff=(()=>{
   $('dm-more').onclick=()=>load(true);
   $('dm-back').onclick=()=>{section('users');renderList()};
   function banLabel(){
+    roleLabel();
     $('dm-state').textContent=ban?'Compte banni':'Compte actif';
     $('dm-toggle').textContent=ban?'Lever le bannissement':'Bannir ce compte';
     $('dm-toggle').classList.toggle('dm-red',!ban);
   }
   async function edit(id,n){
     if(id===verifiedUid||!current(n))return;
-    const [snap,flag]=await Promise.all([F.getDocFromServer(profile(id)),F.getDocFromServer(banRef(id))]);
+    const [snap,flag,role,owner]=await Promise.all([F.getDocFromServer(profile(id)),F.getDocFromServer(banRef(id)),F.getDocFromServer(roleRef(id)),founderId(id)]);
+    if(!current(n))return;
+    selectedOwner=owner;selectedMod=role.data()?.active===true;
+    if(owner||(!ownerMode&&selectedMod))throw Error('conflict');
     if(!current(n))return;
     if(!snap.exists())throw Error('conflict');
     const d=snap.data();member={id,d};ban=flag.data()?.active===true;
@@ -7262,13 +7435,40 @@ const staff=(()=>{
     $('dm-photo-line').hidden=!d.photo;$('dm-photo').checked=false;
     section('editor');banLabel();
   }
+  function roleLabel(){
+    $('dm-role-row').hidden=!ownerMode||selectedOwner;
+    $('dm-type').textContent=selectedMod?'Modérateur':'Joueur';
+    $('dm-change').textContent=selectedMod?'Retirer le rôle':'Nommer modérateur';
+    $('dm-change').disabled=ban&&!selectedMod;
+    $('dm-toggle').hidden=selectedOwner||(!ownerMode&&selectedMod);
+  }
+  $('dm-change').onclick=()=>{
+    if(!member||!ownerMode||!eligible()||member.id===verifiedUid||selectedOwner||(ban&&!selectedMod))return;
+    const {id,d}=member,prior=selectedMod;
+    const who=shortName(d,id)+' (…'+id.slice(-6)+')';
+    confirmStep(prior?'Retirer le rôle de modérateur à '+who+' ? Ses outils de gestion seront désactivés.':
+      'Nommer '+who+' modérateur ? Ce compte vérifié pourra gérer les profils des joueurs, les bannissements et les textes de l’accueil.',async n=>{
+      await F.runTransaction(db,async tx=>{
+        const target=await tx.get(profile(id)),r=await tx.get(roleRef(id)),s=await tx.get(banRef(id));
+        if(!current(n)||!ownerMode||!target.exists()||target.data().nickname!==d.nickname||
+          (r.data()?.active===true)!==prior||(!prior&&s.data()?.active===true))throw Error('conflict');
+        tx.set(roleRef(id),{active:!prior,updatedAt:F.serverTimestamp()});
+      });
+      if(!current(n))return;
+      selectedMod=!prior;roleLabel();
+      const item=records.find(r=>r.id===id);if(item)item.mod=selectedMod;
+      message(selectedMod?'Rôle attribué. Le compte doit avoir une adresse confirmée.':'Rôle retiré.');
+    });
+  };
   $('dm-toggle').onclick=()=>{
-    if(!member||member.id===verifiedUid)return;
+    if(!member||member.id===verifiedUid||selectedOwner||(!ownerMode&&selectedMod))return;
     const {id,d}=member,prior=ban;
     confirmStep((prior?'Rétablir l’accès de ':'Bannir ')+shortName(d,id)+' (…'+id.slice(-6)+') ? '+(prior?'Ce compte pourra à nouveau se connecter.':'Le compte perdra l’accès au profil et aux gains d’XP. Ses données seront conservées.'),async n=>{
       await F.runTransaction(db,async tx=>{
         const flag=await tx.get(banRef(id)),snap=await tx.get(profile(id));
         if(!current(n)||id===verifiedUid||!snap.exists()||snap.data().nickname!==d.nickname||(flag.data()?.active===true)!==prior)throw Error('conflict');
+        const role=await tx.get(roleRef(id));
+        if((role.data()?.active===true)!==selectedMod||(!ownerMode&&selectedMod))throw Error('conflict');
         tx.set(banRef(id),{active:!prior,updatedAt:F.serverTimestamp()});
       });
       if(!current(n))return;
@@ -7295,6 +7495,7 @@ const staff=(()=>{
         const patch={nickname,bio,updatedAt:F.serverTimestamp()};
         if(remove&&d.photo)patch.photo=F.deleteField();
         if(xp!==validXP(now.arcadeSolo?.xp))patch['arcadeSolo.xp']=xp;
+        if(nickname!==now.nickname)await reserve(tx,id,now.nickname||'',nickname);
         tx.update(profile(id),patch);
       });
       if(!current(n))return;
@@ -7317,6 +7518,15 @@ const staff=(()=>{
   };
   return {admin,activate,reset,readHome};
 })();
+let copyTimer;
+$('share-link').onclick=async()=>{
+  const text=$('share-link').querySelector('span'),field=$('share-address');
+  clearTimeout(copyTimer);
+  try{
+    await navigator.clipboard.writeText(field.value);text.textContent='Lien copié !';field.hidden=true;
+    copyTimer=setTimeout(()=>{text.textContent='Copier le lien'},2700);
+  }catch{field.hidden=false;field.focus();field.select();text.textContent='Sélectionner le lien'}
+};
 setMode('login');updateControls();
 (async()=>{
   try{
