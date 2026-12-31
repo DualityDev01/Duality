@@ -2032,6 +2032,86 @@ html:has(#arc-box[open]){overflow:hidden}
  #share-link,#share-address{grid-column:2;justify-self:start;margin:0}
  #dm .dm-role{flex-wrap:wrap}
 }
+/* Carte du joueur et classement */
+#league-open{position:relative;display:flex;align-items:center;text-align:left;width:100%;padding:20px clamp(18px,3vw,42px);gap:clamp(15px,2.4vw,36px);margin:26px auto 0;color:#fff;cursor:pointer;font:inherit;border:1px solid #ffdc875e;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 2% 0%,#96543875,transparent 58%),linear-gradient(114deg,#322737,#181f42 76%);box-shadow:0 12px 30px #03092133}
+#league-open::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#ffeeae5e 1px,transparent 1.5px) right center/15px 15px;mask-image:linear-gradient(105deg,transparent 52%,black)}
+#league-open>svg{width:clamp(62px,7vw,100px);flex-shrink:0;filter:drop-shadow(0 6px 6px #13102e80)}
+#league-open>span{display:grid;gap:4px}
+#league-open small,.v23-head small,#fav-banner small{font-weight:850;font-size:11px;letter-spacing:.13em;color:#ffe18f}
+#league-open strong{font-size:clamp(22px,2.45vw,32px);line-height:1.15;letter-spacing:-.04em}
+#league-open span span{font-size:14px;color:#e4e6f4}
+#league-open b{border-radius:50%;display:grid;place-items:center;min-width:40px;height:40px;font-size:22px;color:#231731;background:#ffe396;margin-left:auto}
+#league-open:hover,#league-open:focus-visible{border-color:#ffe08c;filter:brightness(1.09)}
+html:has(.v23-dialog[open]){overflow:hidden}
+dialog.v23-dialog{position:fixed;inset:0;margin:auto;max-height:90dvh;max-width:94vw;width:min(94vw,670px);color:#fff;border:1px solid #b5ebf449;border-radius:26px;background:#0b2233;box-shadow:0 25px 85px #031022b5;overflow:auto;overscroll-behavior:contain;scrollbar-color:#45677c #0b2233;scrollbar-width:thin;padding:0;text-align:left}
+.v23-dialog::backdrop{background:#07162bd6;backdrop-filter:blur(8px)}
+.v23-dialog [hidden]{display:none!important}
+.v23-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:22px 24px;background:linear-gradient(100deg,#294b61,#112337);border-bottom:1px solid #fbfdff30}
+#league .v23-head{background:linear-gradient(115deg,#533447,#23223e 80%)}
+#fav-dialog .v23-head small{color:#acf8e3}
+.v23-dialog .v23-head h2{color:#fff;margin:3px 0 0;font-size:clamp(24px,4vw,32px);line-height:1.1;letter-spacing:-.04em}
+.v23-dialog button{cursor:pointer;color:#e5fff9;border:1px solid #cff9ff4f;background:#15364b;padding:10px 14px;border-radius:13px;font:inherit;font-weight:720;font-size:14px}
+.v23-dialog button:is(:hover,:focus-visible){background:#214862;border-color:#95f0d7}
+.v23-dialog .v23-close{display:grid;place-items:center;width:39px;height:39px;flex-shrink:0;line-height:1;padding:0;color:#eeffff;background:#03182c70;border-radius:50%;font-size:24px}
+.v23-content{padding:18px 24px 24px}
+.v23-content p,#fav-count{font-size:14px;line-height:1.45;color:#c5dfea;margin:0}
+.v23-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+.v23-actions button{flex:none}
+#league-msg{font-weight:700;color:#ffe5a7}
+#league-list{margin:12px 0;padding:0;display:grid;gap:7px;list-style:none}
+#league-list li{display:flex;gap:13px;align-items:center;background:#102e41;border:1px solid #cfe7ff13;border-radius:14px;padding:12px 15px;--medal:#c6e4eb}
+#league-list li[data-place="1"]{--medal:#ffda69;background:linear-gradient(100deg,#584128,#27323f);border-color:#ffdc7959}
+#league-list li[data-place="2"]{--medal:#e0e9fa;background:linear-gradient(100deg,#394a5d,#19374b)}
+#league-list li[data-place="3"]{--medal:#ffb889;background:linear-gradient(100deg,#563738,#24354c)}
+#league-list li.is-me{box-shadow:inset 0 0 0 1.4px #87f4d0}
+#league-list b{border-radius:11px;display:grid;place-items:center;flex:none;width:38px;height:38px;background:#071e32;color:var(--medal);font-weight:850;font-size:16px;font-variant-numeric:tabular-nums}
+#league-list :is([data-place="1"],[data-place="2"],[data-place="3"]) b{background:var(--medal);color:#162739;box-shadow:inset 0 -3px 0 #0002}
+#league-list span{min-width:0;overflow-wrap:anywhere;line-height:1.35}
+#league-list strong{font-size:16px}
+#league-list small{display:block;color:#c7e1ed;font-size:13px}
+#league-list em{color:#91ffdd;font:inherit;font-weight:700;font-size:12px;margin-left:7px}
+#league-list i{margin-left:auto;color:var(--medal);font-weight:850;white-space:nowrap;font-style:normal;font-size:16px}
+#league .v23-detail{font-size:13px;color:#abc6d5}
+#fav-query{display:block;border:1px solid #a6e5ec56;background:#051b2b;border-radius:14px;font:inherit;font-size:16px;color:#fff;width:100%;padding:13px 15px;margin:14px auto}
+#fav-query::placeholder{color:#a1bac9}
+#fav-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#fav-list .fav-item{display:flex;align-items:center;padding:10px;text-align:left;gap:12px;line-height:1.25;min-width:0}
+#fav-list .fav-item[aria-pressed=true]{border-color:#9ef9de;background:#15514d}
+.fav-item img{width:55px;height:55px;object-fit:cover;border-radius:10px;flex-shrink:0;background:#0b2836}
+.fav-item span{min-width:0;overflow-wrap:anywhere}
+.fav-item strong{display:block;font-size:14px}
+.fav-item small{display:block;font-size:12px;font-weight:500;color:#bad7e5;margin-top:4px}
+#fav-more{display:block;margin:16px auto 0}
+#duality-account #fav-open{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0 0;width:100%;min-height:43px;background:#0d3844;color:#aff9e3;border:1px solid #7af7d043;font-size:14px}
+#duality-account #fav-open:hover{background:#174d58;border-color:#95f5d6}
+#duality-account #fav-open svg{width:18px;height:18px;color:#ffdd85}
+#duality-account[data-crop=true] #fav-open{display:none}
+#da-card.has-game{background:#0b283a;--inset:22px;padding:var(--inset)}
+#fav-banner{isolation:isolate;position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:132px;margin:calc(-1 * var(--inset)) calc(-1 * var(--inset)) 19px;padding:30px var(--inset) 15px;border-bottom:1px solid #efefff38}
+#fav-banner img,#fav-banner::before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#fav-banner::before{content:"";background:linear-gradient(180deg,#0315270a 0%,#0513263d 33%,#011322ed 100%),linear-gradient(90deg,#00172f73,transparent 80%);z-index:-1}
+#fav-banner strong{font-size:clamp(17px,3vw,22px);line-height:1.13;color:#fff;letter-spacing:-.02em;overflow-wrap:anywhere;text-shadow:0 2px 6px #000b}
+#fav-banner small{font-size:10px;margin-bottom:5px;text-shadow:0 1px 5px #000}
+#fav-icon{position:absolute;right:-6px;bottom:-3px;width:36px;height:36px;border-radius:10px;object-fit:cover;background:#103243;box-shadow:0 4px 8px #0005;border:2px solid var(--shine)}
+@media(max-width:550px){
+ #league-open{gap:10px;padding:16px 13px}
+ #league-open b{min-width:29px;height:29px;font-size:17px}
+ #league-open>svg{width:48px}
+ #league-open span span{font-size:12px}
+ #league-open strong{font-size:20px}
+ .v23-content{padding:15px}
+ .v23-head{padding:17px 15px}
+ .v23-head small{font-size:10px}
+ #league-list li{padding:10px;gap:9px}
+ #league-list strong,#league-list i{font-size:14px}
+ #league-list b{width:31px;height:31px;font-size:14px}
+ #fav-list{grid-template-columns:1fr}
+ .v23-actions{gap:8px}
+ .v23-actions button{font-size:12px;padding:9px}
+ #da-card.has-game{--inset:15px}
+ #fav-banner{min-height:115px}
+ #fav-icon{width:30px;height:30px}
+}
 </style>
 </head>
 <body>
@@ -2266,6 +2346,18 @@ html:has(#arc-box[open]){overflow:hidden}
     <span class="arc-cta">Jouer <b>↗</b></span>
    </button>
   </div>
+  <button type="button" id="league-open" aria-haspopup="dialog">
+   <svg viewBox="0 0 96 86" fill="none" aria-hidden="true">
+    <g stroke="#572e31" stroke-width="3" stroke-linejoin="round"><path fill="#ed9436" d="M37 45h22l-5 8v9l9 5H33l9-5v-9Z"/>
+    <path d="M29 36C12 35 9 23 10 14h18m39 22c17-1 20-13 19-22H68" stroke="#ffce69" stroke-width="7"/>
+    <path fill="#ffc34e" d="M24 7h48v14c0 21-16 31-24 31S24 42 24 21Z"/>
+    <path d="m48 12 5 10 11 2-8 8 2 11-10-6-10 6 2-11-8-8 11-2Z" fill="#fff3ba" stroke="#db882c" stroke-width="2"/>
+    <rect x="28" y="65" width="40" height="13" rx="4" fill="#d47a35"/><path d="M34 70h28" stroke="#ffe993" stroke-width="4"/>
+    </g><path fill="#fff5c3" d="m81 44 3 8 8 3-8 3-3 8-3-8-8-3 8-3ZM11 46l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+   </svg>
+   <span><small>TOP 100 &nbsp; / &nbsp; XP</small><strong>Classement général</strong><span>Découvre les meilleurs joueurs de Duality.</span></span>
+   <b aria-hidden="true">→</b>
+  </button>
   <div class="arc-account"><span id="arc-info">Entraîne-toi en invité ou connecte-toi pour gagner de l’XP.</span><button type="button" id="arc-profile">Connexion ↗</button></div>
  </section>
  <section class="museum-section universe-section" id="univers">
@@ -2333,7 +2425,7 @@ html:has(#arc-box[open]){overflow:hidden}
  <button type="button" id="share-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M14 5V3H4v12h2"/></svg><span aria-live="polite">Copier le lien</span></button>
  <input id="share-address" aria-label="Adresse de Duality à copier" readonly hidden value="https://dualitydev01.github.io/Duality/">
 </aside>
-<footer><span>DUALITY · MUSÉE NINTENDO 3DS</span><span>VERSION 2.2 · 2026</span><button id="theme-credits" type="button" onclick="document.getElementById('theme-credit-dialog').showModal()">Crédits des décors</button></footer>
+<footer><span>DUALITY · MUSÉE NINTENDO 3DS</span><span>VERSION 2.3 · 2026</span><button id="theme-credits" type="button" onclick="document.getElementById('theme-credit-dialog').showModal()">Crédits des décors</button></footer>
 
 <div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
 <button class="lightbox-close" onclick="closeLightbox()">×</button>
@@ -5411,7 +5503,7 @@ document.addEventListener('click',e=>{
  if(!e.target.closest('.home-search-wrap'))document.getElementById('home-search-results').hidden=true;
 });
 document.addEventListener('keydown',e=>{
- if(document.getElementById('duality-account')?.open||document.getElementById('arc-box')?.open)return;
+ if(document.getElementById('duality-account')?.open||document.getElementById('arc-box')?.open||document.getElementById('league')?.open)return;
  const target=e.target,editing=target?.matches?.('input,textarea,select,[contenteditable=true]');
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openMuseumSearch();return}
  if(e.key==='/'&&!editing&&!document.querySelector('dialog[open]')){e.preventDefault();openMuseumSearch();return}
@@ -6218,6 +6310,27 @@ function createBootScene(canvas,reduced){
 })();
 
 </script>
+<dialog id="league" class="v23-dialog" aria-labelledby="league-title">
+ <div class="v23-head"><div><small>ARCADE &nbsp; / &nbsp; TOP 100</small><h2 id="league-title">Classement général</h2></div>
+  <button type="button" class="v23-close" aria-label="Fermer le classement" id="league-close">×</button></div>
+ <div class="v23-content">
+  <div class="v23-actions"><p>Membres uniquement · XP cumulée sur tous les mini-jeux</p><button type="button" id="league-refresh">Actualiser</button></div>
+  <p id="league-msg" role="status" aria-live="polite"></p>
+  <ol id="league-list" aria-label="Les cent meilleurs scores"></ol>
+  <p class="v23-detail">L’équipe et les comptes bannis sont exclus. En cas d’égalité, les pseudos partagent le même rang.</p>
+ </div>
+</dialog>
+<dialog id="fav-dialog" class="v23-dialog" aria-labelledby="fav-title">
+ <div class="v23-head"><div><small>CARTE DE JOUEUR &nbsp; / &nbsp; LUDOTHÈQUE</small><h2 id="fav-title">Mon jeu préféré</h2></div>
+  <button type="button" class="v23-close" id="fav-close" aria-label="Revenir au profil">×</button></div>
+ <div class="v23-content">
+  <p>Choisis un jeu pour personnaliser ta bannière et l’icône de ton profil.</p>
+  <input id="fav-query" type="search" autocapitalize="off" autocomplete="off" placeholder="Rechercher un jeu, une licence…" aria-label="Rechercher dans tous les jeux">
+  <div class="v23-actions"><span id="fav-count" role="status"></span><button type="button" id="fav-remove" hidden>Retirer mon favori</button></div>
+  <div id="fav-list" role="group" aria-label="Jeux disponibles"></div>
+  <button type="button" id="fav-more">Afficher plus de jeux</button>
+ </div>
+</dialog>
 <dialog id="arc-box" aria-labelledby="arc-title-game">
  <div class="arc-top">
   <span class="arc-code" id="arc-code"></span>
@@ -6295,9 +6408,11 @@ function createBootScene(canvas,reduced){
   </section>
   <section id="da-member" hidden>
     <div id="da-card">
+      <div id="fav-banner" hidden><img id="fav-art" alt=""><small>JEU PRÉFÉRÉ</small><strong id="fav-name"></strong></div>
       <div class="da-player">
         <div class="da-portrait">
           <div id="da-avatar-preview" aria-hidden="true"><span id="da-emoji">🎮</span><img id="da-photo-preview" alt="" hidden></div>
+          <img id="fav-icon" alt="" hidden>
           <svg id="da-crown" viewBox="0 0 42 32" aria-hidden="true" hidden>
             <path d="M3 7l10 7L21 3l8 11 10-7-5 21H8Z" fill="#ffda50" stroke="#fff1a7" stroke-width="2.3" stroke-linejoin="round"/>
             <g fill="#fff3ab"><circle cx="3" cy="6" r="3"/><circle cx="21" cy="3" r="3"/><circle cx="39" cy="6" r="3"/></g>
@@ -6325,6 +6440,7 @@ function createBootScene(canvas,reduced){
       </div>
     </div>
 
+    <button type="button" id="fav-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.7l3.2 6.7 7.3 1-5.3 5.2 1.3 7.3-6.5-3.5-6.5 3.5 1.3-7.3-5.3-5.2 7.3-1Z"/></svg><span id="fav-label">Choisir mon jeu préféré</span></button>
     <button id="da-admin" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3.8 5.3v6.2C3.8 16 8.5 20.3 12 22c3.5-1.7 8.2-6 8.2-10.5V5.3Z"/><path d="m8 11 3 3 5-6"/></svg> Gérer Duality <span aria-hidden="true">→</span></button>
     <div id="da-verification-actions" hidden>
       <p class="da-note">Confirme ton adresse via le lien envoyé par e-mail.</p>
@@ -6360,7 +6476,7 @@ function createBootScene(canvas,reduced){
     <form id="da-profile-form" hidden>
       <label for="da-nickname">Ton pseudo</label>
       <input id="da-nickname" aria-describedby="name-note" type="text" autocomplete="nickname" minlength="2" maxlength="24" required placeholder="2 à 24 caractères">
-      <p id="name-note">Pseudo unique · Les espaces, les accents français et les majuscules ne font pas la différence.</p>
+      <p id="name-note">Le classement public affiche ton pseudo et tes XP. Le pseudo est unique, même si les espaces, les accents français ou les majuscules changent.</p>
       <div class="da-bio-title">
         <label for="da-bio">Ta bio</label>
         <span id="da-count">0 / 160</span>
@@ -6400,6 +6516,7 @@ function updateControls(){
   $('da-delete').disabled=blocked||!profileReady||saving||readingPhoto;
   $('da-logout').disabled=blocked||saving||readingPhoto;
   $('da-import').disabled=blocked||!profileReady||readingPhoto;
+  $('fav-open').disabled=blocked||!profileReady||readingPhoto||!$('da-delete-form').hidden;
   $('da-delete-form').querySelector('button[type=submit]').disabled=blocked||!profileReady||saving;
   if($('da-delete-form').hidden===false){
     for(const field of dialog.querySelectorAll('#da-profile-form button,#da-profile-form input,#da-profile-form textarea,#da-edit-tools button,#da-file,#da-remove-photo'))field.disabled=true;
@@ -6504,7 +6621,7 @@ async function refreshRank(user){
 }
 
 const nicknameField=$('da-nickname'),bioField=$('da-bio'),avatarField=$('da-avatar');
-const fields=['nickname','avatar','bio','photo'];
+const fields=['nickname','avatar','bio','photo','favorite'];
 const maxPortrait=92000;
 let photo='',saved={},saveTimer=0,savePending=false,saving=false,hideAfterSave=false;
 let decodeTicket=0,readingPhoto=false,crop=null;
@@ -6518,7 +6635,7 @@ function editing(value){
   $('da-edit-text').textContent=value?'Réduire':'Modifier le profil';
 }
 function readFields(){
-  return {nickname:nicknameField.value.trim(),avatar:avatarField.value,bio:bioField.value.trim(),photo};
+  return {nickname:nicknameField.value.trim(),avatar:avatarField.value,bio:bioField.value.trim(),photo,favorite:favorite.value()};
 }
 function preview(){
   const {nickname,avatar,bio}=readFields();
@@ -6542,6 +6659,7 @@ function updateTrigger(name){
   trigger.title=name?'Profil de '+name:'Mon profil';
 }
 function displayProfile(data={}){
+  favorite.restore(data.favorite);
   nicknameField.value=typeof data.nickname==='string'?data.nickname.slice(0,24):'';
   avatarField.value=avatars.includes(data.avatar)?data.avatar:avatars[0];
   bioField.value=typeof data.bio==='string'?data.bio.slice(0,160):'';
@@ -6589,6 +6707,47 @@ function nameError(e){
   if(e.message==='conflict')return 'Le profil a changé depuis son ouverture. Actualise la page avant de réessayer.';
   return '';
 }
+// Une ligne de classement contient seulement le pseudo et le cumul d’XP.
+const rowRef=name=>F.doc(db,'standings',handleKey(name));
+const validPoints=n=>Number.isSafeInteger(n)&&n>=0;
+function career(record){
+  if(record?.v===23&&validPoints(record.total))return record.total;
+  return validPoints(record?.xp)&&record.xp<=10000?record.xp:0;
+}
+async function memberOnly(tx,id){
+  if(await staff.founderId(id))return false;
+  const [role,ban]=await Promise.all([tx.get(F.doc(db,'roles',id)),tx.get(F.doc(db,'suspensions',id))]);
+  return !role.data()?.active&&!ban.data()?.active;
+}
+function syncRow(tx,nickname,record,eligible,previous=nickname){
+  if(previous&&(!nickname||handleKey(previous)!==handleKey(nickname)))tx.delete(rowRef(previous));
+  if(!nickname)return;
+  if(eligible)tx.set(rowRef(nickname),{nickname,xp:career(record)});
+  else tx.delete(rowRef(nickname));
+}
+async function seedLeague(alive){
+  const marker=F.doc(db,'registry','league23');
+  if((await F.getDocFromServer(marker)).exists()||!alive())return;
+  let last;
+  do{
+    const batch=await F.getDocsFromServer(F.query(F.collection(db,'users'),F.orderBy(F.documentId()),...(last?[F.startAfter(last)]:[]),F.limit(20)));
+    for(const entry of batch.docs){
+      if(!alive())return;
+      await F.runTransaction(db,async tx=>{
+        const current=(await tx.get(entry.ref)).data();
+        if(!current?.nickname||!alive())return;
+        const eligible=await memberOnly(tx,entry.id);
+        if(eligible&&alive())syncRow(tx,current.nickname,current.arcadeSolo,true);
+      });
+    }
+    last=batch.size===20?batch.docs.at(-1):null;
+  }while(last&&alive());
+  if(!alive())return;
+  await F.runTransaction(db,async tx=>{
+    if(!(await tx.get(marker)).exists()&&alive())tx.set(marker,{initializedAt:F.serverTimestamp()});
+  });
+  league.refreshIfOpen();
+}
 async function reserve(tx,uid,oldName,newName,store=db){
   const before=oldName?handleKey(oldName):null,after=newName?handleKey(newName):null;
   if(after&&(after==='n-'||newName.length>24||newName.length<2||/\p{Cc}/u.test(newName)))throw Error('badname');
@@ -6616,7 +6775,11 @@ async function saveMember(uid,patch,previous){
   await F.runTransaction(db,async tx=>{
     const snap=await tx.get(ref),old=snap.data()?.nickname||'';
     if(auth.currentUser?.uid!==uid||old!==previous)throw Error('conflict');
-    if(old!==patch.nickname)await reserve(tx,uid,old,patch.nickname);
+    if(old!==patch.nickname){
+      const eligible=await memberOnly(tx,uid);
+      await reserve(tx,uid,old,patch.nickname);
+      syncRow(tx,patch.nickname,snap.data()?.arcadeSolo,eligible,old);
+    }
     tx.set(ref,patch,{merge:true});
   });
 }
@@ -6625,7 +6788,9 @@ async function deleteMember(uid){
   await F.runTransaction(db,async tx=>{
     const snap=await tx.get(ref);if(!snap.exists())return;
     if(auth.currentUser?.uid!==uid)throw Error('conflict');
-    await reserve(tx,uid,snap.data()?.nickname,null);tx.delete(ref);
+    await reserve(tx,uid,snap.data()?.nickname,null);
+    if(snap.data()?.nickname)tx.delete(rowRef(snap.data().nickname));
+    tx.delete(ref);
   });
 }
 async function registerLegacy(uid,alive){
@@ -6990,13 +7155,13 @@ const arcade=(()=>{
   const modes=['Facile','Moyen','Difficile','Expert'],counts=[3,4,6,8];
   const orders=[[2,1,0,3],[1,0,2,3],[0,1,2,3],[0,1,2,3]];
   let kind=0,difficulty=0,player=null,total=0,epoch=0,locked=false,stage='';
-  let match=null,choices=[],results=[],roundUid=null,initialXP=0;
+  let match=null,choices=[],results=[],roundUid=null;
   const deck=k=>k===1?characterCards:gameCards;
-  const target=p=>deck(p.kind)[p.order[p.turn]];
+  const target=p=>deck(p.kind)[p.v===23?(Math.floor(p.started.toMillis())%24+p.turn*7+p.kind*5)%24:p.order[p.turn]];
   const reward=p=>(2+p.mode)*(5-p.hint);
   const position=xp=>rankPosition({level:Math.floor(xp/100)+1,percent:xp%100,master:xp>=10000});
   const label=xp=>xp>=10000?'Niveau Master':'Niveau '+(Math.floor(xp/100)+1)+' · '+xp%100+' / 100 XP';
-  const scoreUnit=()=>roundUid&&match?.xp<10000?'XP':'pts';
+  const scoreUnit=()=>roundUid&&!staff.admin(roundUid)?'XP':'pts';
   function updateXP(xp){
     if(!player||auth?.currentUser?.uid!==player)return;
     if(Number.isInteger(xp)&&xp>=0&&xp<=10000)total=Math.max(total,xp);
@@ -7061,7 +7226,7 @@ const arcade=(()=>{
     rule();
   }
   function rule(){
-    $('arc-rule').textContent=`5 questions · −${difficulty+2} XP par ${kind===2?'dézoom':'indice supplémentaire'}. ${player?(total>=10000?'Tu es Master. Joue pour le score !':'Tes gains vont directement sur ton profil.'):'En invité, tu joues pour le score. Connecte-toi avant de jouer pour gagner de l’XP.'}`;
+    $('arc-rule').textContent=`5 questions · −${difficulty+2} XP par ${kind===2?'dézoom':'indice supplémentaire'}. ${player?(total>=10000?(staff.admin(player)?'Tu es Master. Joue pour le score !':'Tu es Master. Tes XP continuent de s’additionner.'):'Tes gains vont directement sur ton profil.'):'En invité, tu joues pour le score. Connecte-toi avant de jouer pour gagner de l’XP.'}`;
   }
   document.querySelectorAll('.arc-choice').forEach(b=>b.addEventListener('click',()=>{
     if(box.open||dialog.open)return;
@@ -7078,29 +7243,44 @@ const arcade=(()=>{
     return {...p,at:time,guess:id,last,turn:p.turn+1,hint:0,wins:p.wins+Number(correct),
       points:p.points+last,xp:Math.min(10000,p.xp+last)};
   }
-  // Score personnel uniquement. Les classements doivent avoir leur propre source validée.
-  const safeXP=n=>staff.admin(player)?10000:Number.isSafeInteger(n)&&n>=0&&n<=10000?n:0;
+  // Le serveur fixe l’heure du tirage et contrôle le résultat de chaque tour.
+  const safeXP=n=>staff.admin(player)?10000:validPoints(n)&&n<=10000?n:0;
+  let shownAt=0;
   function loadSolo(uid,record){
     if(uid===player)updateXP(safeXP(record?.xp));
   }
   async function saveTurn(uid,previous,start,hint,id,token){
-    const ref=F.doc(db,'users',uid);
-    return F.runTransaction(db,async tx=>{
+    const ref=profileRef(uid),matchKey=start?crypto.randomUUID():previous.key;
+    if(!start&&!hint){
+      const rest=730-(performance.now()-shownAt);
+      if(rest>0)await new Promise(r=>setTimeout(r,rest));
+    }
+    const next=await F.runTransaction(db,async tx=>{
       const snap=await tx.get(ref);
       if(epoch!==token||auth.currentUser?.uid!==uid)throw Error('session');
-      const p=snap.data()?.arcadeSolo;
-      let next;
+      const data=snap.data()||{},p=data.arcadeSolo;
+      let d;
       if(start){
-        next={...newMatch(safeXP(p?.xp),F.Timestamp.now()),order:shuffle(deck(kind).map((_,i)=>i)).slice(0,5),key:crypto.randomUUID()};
+        const total=career(p);
+        d={...newMatch(Math.min(10000,total),F.serverTimestamp()),key:matchKey,total,v:23};
       }else{
-        if(!p||p.key!==previous.key||p.turn!==previous.turn||p.hint!==previous.hint||
-          p.kind!==previous.kind||p.mode!==previous.mode||p.xp!==previous.xp||p.points!==previous.points||
-          p.wins!==previous.wins||p.order?.join(',')!==previous.order.join(','))throw Error('session');
-        next=hint?{...previous,hint:previous.hint+1}:answer(previous,id,F.Timestamp.now());
+        if(!p||p.v!==23||p.key!==previous.key||p.turn!==previous.turn||p.hint!==previous.hint||
+          p.kind!==previous.kind||p.mode!==previous.mode||p.total!==previous.total||
+          p.points!==previous.points||!p.started.isEqual(previous.started))throw Error('session');
+        if(hint)d={...p,hint:p.hint+1};
+        else{
+          d=answer(p,id,F.serverTimestamp());d.total=p.total+d.last;
+          if(d.last&&data.nickname&&await memberOnly(tx,uid))syncRow(tx,data.nickname,d,true);
+        }
       }
-      tx.set(ref,{arcadeSolo:next},{mergeFields:['arcadeSolo']});
-      return next;
+      if(epoch!==token||auth?.currentUser?.uid!==uid)throw Error('session');
+      tx.set(ref,{arcadeSolo:d},{mergeFields:['arcadeSolo']});
+      return d;
     });
+    if(!start)return next;
+    const saved=(await F.getDocFromServer(ref)).data()?.arcadeSolo;
+    if(!saved||saved.key!==matchKey||saved.turn!==0||saved.hint!==0||!saved.started?.toMillis)throw Error('session');
+    return saved;
   }
   async function act(action,value){
     if(locked||!box.open)return;
@@ -7120,11 +7300,11 @@ const arcade=(()=>{
       if(uid&&uid===player)updateXP(next.xp);
       if(epoch!==token||!box.open)return;
       match=next;lock(false);
-      if(start){results=[];initialXP=next.xp;question()}
+      if(start){results=[];question()}
       else if(hint)renderQuestion();
       else{
         const card=target(previous);
-        results.push({title:card[1],gain:next.last,delta:next.xp-previous.xp});
+        results.push({title:card[1],gain:next.last,delta:uid&&!staff.admin(uid)?next.last:0});
         renderQuestion(previous,next);
       }
     }catch(error){
@@ -7138,6 +7318,7 @@ const arcade=(()=>{
     }
   }
   function question(){
+    shownAt=performance.now();
     const correct=target(match);
     const others=shuffle(deck(kind).filter(c=>c!==correct)).slice(0,counts[match.mode]-1);
     choices=shuffle([correct,...others]);
@@ -7162,14 +7343,14 @@ const arcade=(()=>{
     const next=p.hint<3?button('hint',(kind===2?'Dézoomer':'Indice suivant')+'  ·  −'+(p.mode+2)+' '+unit):'<span class="arc-small">'+(kind===2?'Image complète':'Tous les indices')+'</span>';
     let info='';
     if(verdict){
-      const offset=verdict.xp-p.xp;
+      const offset=roundUid&&!staff.admin(roundUid)?verdict.last:0;
       const bonus=good?(roundUid?offset?' · +'+offset+' XP':' · +'+gain+' pts':' · +'+gain+' pts'):'';
-      const levelUp=roundUid&&Math.floor(p.xp/100)<Math.floor(verdict.xp/100);
+      const levelUp=roundUid&&!staff.admin(roundUid)&&Math.floor(p.xp/100)<Math.floor(verdict.xp/100);
       info=`<div role="status" tabindex="-1" class="arc-verdict ${good?'':'miss'}"><b>${good?'Bien joué !':verdict.guess===-2?'Question passée':'Raté !'}${bonus}</b><br>${esc(card[1])}${levelUp?'<br>✦ '+(verdict.xp===10000?'Rang Master atteint !':'Niveau '+(1+Math.floor(verdict.xp/100))+' atteint !'):''}</div>`;
     }
     if(verdict&&roundUid){
-      const r=position(verdict.xp);
-      const meter='<small>'+label(verdict.xp)+'</small><div class="arc-meter"><i class="'+(r.master?'gold':'')+'" style="width:'+r.percent+'%"></i></div>';
+      const displayXP=staff.admin(roundUid)?10000:verdict.xp,r=position(displayXP);
+      const meter='<small>'+label(displayXP)+'</small><div class="arc-meter"><i class="'+(r.master?'gold':'')+'" style="width:'+r.percent+'%"></i></div>';
       info=info.slice(0,-6)+meter+'</div>';
     }
     show(`<div class="arc-row" tabindex="-1"><span>Question ${step+1} / 5</span><span class="arc-value">${verdict?match.wins+' / '+match.turn+' réussies':reward(p)+' '+unit+' en jeu'}</span></div>
@@ -7187,11 +7368,11 @@ const arcade=(()=>{
   }
   function summary(){
     stage='summary';
-    const {wins,xp,points}=match,r=position(xp);
+    const {wins,points}=match,xp=staff.admin(roundUid)?10000:match.xp,r=position(xp);
     const title=wins===5?'Sans faute !':wins>=3?'Bien joué !':'Partie terminée';
     const recap=results.map(q=>`<li class="${q.gain?'':'miss'}"><span>${esc(q.title)}</span><b>${q.gain?'+'+(roundUid&&q.delta?q.delta:q.gain)+(roundUid&&q.delta?' XP':' pts'):'—'}</b></li>`).join('');
     show(`<div class="arc-score" tabindex="-1"><strong>${wins} / 5</strong><h3>${title}</h3>
-      <p>${modes[match.mode]} · ${points} points${roundUid?(initialXP===10000?' · Rang maximum':' · +'+(xp-initialXP)+' XP enregistrés'):''}</p>
+      <p>${modes[match.mode]} · ${points} points${roundUid?(staff.admin(roundUid)?' · Rang maximum':' · +'+points+' XP enregistrés'):''}</p>
       ${roundUid?`<div class="arc-meter"><i class="${r.master?'gold':''}" style="width:${r.percent}%"></i></div><b>${label(xp)}</b>`:'<p class="arc-note">Entraînement sans XP</p>'}</div>
       <ul class="arc-recap">${recap}</ul>
       <div class="arc-actions">${button('menu','Difficulté')+button('profile',player?'Mon profil':'Connexion','plain')+button(player&&!roundUid?'practice':'start','Rejouer  ↻','primary')}</div>`,'.arc-score');
@@ -7283,7 +7464,7 @@ const staff=(()=>{
       applyRole(uid,true);
       showProgress(rankPosition({master:true}));
       arcade.loadSolo(uid,{xp:10000});
-      void registerLegacy(uid,alive).catch(()=>{if(alive())$('dm-not-ready').hidden=false});
+      void registerLegacy(uid,alive).then(()=>alive()&&seedLeague(alive)).catch(()=>{if(alive())$('dm-not-ready').hidden=false});
       return;
     }
     if(!alive())return;
@@ -7453,6 +7634,7 @@ const staff=(()=>{
         if(!current(n)||!ownerMode||!target.exists()||target.data().nickname!==d.nickname||
           (r.data()?.active===true)!==prior||(!prior&&s.data()?.active===true))throw Error('conflict');
         tx.set(roleRef(id),{active:!prior,updatedAt:F.serverTimestamp()});
+        syncRow(tx,d.nickname,target.data().arcadeSolo,prior&&!s.data()?.active);
       });
       if(!current(n))return;
       selectedMod=!prior;roleLabel();
@@ -7470,6 +7652,7 @@ const staff=(()=>{
         const role=await tx.get(roleRef(id));
         if((role.data()?.active===true)!==selectedMod||(!ownerMode&&selectedMod))throw Error('conflict');
         tx.set(banRef(id),{active:!prior,updatedAt:F.serverTimestamp()});
+        syncRow(tx,d.nickname,snap.data().arcadeSolo,prior&&!role.data()?.active);
       });
       if(!current(n))return;
       ban=!prior;banLabel();
@@ -7494,8 +7677,11 @@ const staff=(()=>{
         if(!current(n)||!now||id===verifiedUid||now.nickname!==d.nickname||now.bio!==d.bio||now.photo!==d.photo||now.arcadeSolo?.xp!==d.arcadeSolo?.xp)throw Error('conflict');
         const patch={nickname,bio,updatedAt:F.serverTimestamp()};
         if(remove&&d.photo)patch.photo=F.deleteField();
-        if(xp!==validXP(now.arcadeSolo?.xp))patch['arcadeSolo.xp']=xp;
+        const changeXP=xp!==validXP(now.arcadeSolo?.xp);
+        if(changeXP)patch.arcadeSolo={xp};
+        const eligible=await memberOnly(tx,id);
         if(nickname!==now.nickname)await reserve(tx,id,now.nickname||'',nickname);
+        if(changeXP||nickname!==now.nickname)syncRow(tx,nickname,patch.arcadeSolo||now.arcadeSolo,eligible,now.nickname);
         tx.update(profile(id),patch);
       });
       if(!current(n))return;
@@ -7516,7 +7702,7 @@ const staff=(()=>{
       if(current(n)){renderHome(data);message('Accueil publié. Les visiteurs le verront au prochain chargement.')}
     });
   };
-  return {admin,activate,reset,readHome};
+  return {admin,activate,reset,readHome,founderId};
 })();
 let copyTimer;
 $('share-link').onclick=async()=>{
@@ -7527,6 +7713,106 @@ $('share-link').onclick=async()=>{
     copyTimer=setTimeout(()=>{text.textContent='Copier le lien'},2700);
   }catch{field.hidden=false;field.focus();field.select();text.textContent='Sélectionner le lien'}
 };
+const league=(()=>{
+  const box=$('league'),list=$('league-list'),info=$('league-msg');
+  const fmt=n=>n.toLocaleString('fr-FR');
+  let request=0;
+  async function load(){
+    const token=++request;
+    list.replaceChildren();info.textContent='Chargement du classement…';$('league-refresh').disabled=true;
+    try{
+      if(!F||!db)throw Error('offline');
+      const q=F.query(F.collection(db,'standings'),F.orderBy('xp','desc'),F.limit(100));
+      const data=await F.getDocsFromServer(q);
+      if(!box.open||request!==token)return;
+      const rows=data.docs.map(doc=>doc.data());
+      const me=currentUid&&profileReady&&saved.nickname?handleKey(saved.nickname):'';
+      let myRank=0,place=0;
+      rows.forEach((entry,i)=>{
+        if(i===0||rows[i-1].xp!==entry.xp)place=i+1;
+        const own=me&&handleKey(entry.nickname)===me;
+        const li=document.createElement('li');li.dataset.place=String(place);
+        if(own){li.classList.add('is-me');myRank=place}
+        const level=entry.xp>=10000?'Master':'Niveau '+(1+Math.floor(entry.xp/100));
+        li.innerHTML=`<b>${place}</b><span><strong dir="auto">${esc(entry.nickname)}</strong>${own?'<em>Toi</em>':''}<small>${level}</small></span><i>${fmt(entry.xp)} XP</i>`;
+        list.append(li);
+      });
+      info.textContent=!rows.length?'Aucun membre classé pour le moment.':myRank?'Ton rang · '+myRank+(myRank===1?'er':'e'):rows.length===1?'1 membre classé':fmt(rows.length)+' membres classés';
+    }catch{
+      if(request===token)info.textContent='Classement indisponible. Vérifie ta connexion et réessaie dans un instant.';
+    }finally{if(request===token)$('league-refresh').disabled=false}
+  }
+  $('league-open').onclick=()=>{box.showModal();box.scrollTop=0;void load()};
+  $('league-close').onclick=()=>box.close();
+  box.addEventListener('close',()=>{++request;list.replaceChildren()});
+  $('league-refresh').onclick=load;
+  return {refreshIfOpen(){if(box.open)void load()}};
+})();
+
+const favorite=(()=>{
+  const box=$('fav-dialog'),list=$('fav-list'),query=$('fav-query'),card=$('da-card');
+  const games=gameCatalog.games,groups=new Map(gameCatalog.groups.map(g=>[g.id,g.name]));
+  const normalize=s=>String(s??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9\p{L}]/gu,'');
+  const promoted=[948,873,1711,824,94,914,871,1889];
+  const order=[...new Set([...promoted,...games.map((_,id)=>id)])];
+  const terms=games.map(g=>normalize([g.title,...g.groups.map(id=>groups.get(id)||id),g.year||''].join(' ')));
+  let selected=-1,rendered=-2,shown=0,items=[];
+  const valid=id=>Number.isInteger(id)&&id>=0&&id<games.length;
+  function paint(){
+    if(rendered===selected)return;
+    rendered=selected;
+    const g=games[selected],banner=$('fav-banner'),icon=$('fav-icon'),picture=$('fav-art');
+    $('fav-label').textContent=g?'Changer mon jeu préféré':'Choisir mon jeu préféré';
+    card.classList.toggle('has-game',!!g);
+    banner.hidden=icon.hidden=!g;$('fav-remove').hidden=!g;
+    if(!g){
+      picture.removeAttribute('src');icon.removeAttribute('src');$('fav-name').textContent='';return;
+    }
+    const source=g.visuals.find(v=>v.kind==='Capture')||g.visuals.find(v=>v.kind==='Écran-titre')||g.cover;
+    $('fav-name').textContent=g.title;
+    picture.onerror=()=>{picture.onerror=null;picture.src=g.cover.src};
+    picture.src=source.src;picture.style.objectPosition=selected===914?'50% 12%':'50% 44%';
+    icon.src=g.cover.src;icon.alt='Jeu préféré · '+g.title;icon.title=g.title;
+  }
+  function drawMore(){
+    const part=items.slice(shown,shown+24);
+    const fragment=document.createDocumentFragment();
+    for(const id of part){
+      const g=games[id],btn=document.createElement('button');
+      btn.type='button';btn.className='fav-item';btn.dataset.game=id;
+      btn.setAttribute('aria-pressed',String(selected===id));
+      btn.innerHTML=`<img loading="lazy" decoding="async" alt="" src="${esc(g.cover.src)}"><span><strong>${esc(g.title)}</strong><small>${esc([groups.get(g.groups[0]),g.year].filter(Boolean).join(' · ')||'Nintendo 3DS')}</small></span>`;
+      fragment.append(btn);
+    }
+    shown+=part.length;list.append(fragment);$('fav-more').hidden=shown>=items.length;
+  }
+  function search(){
+    const words=query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+    items=order.filter(i=>words.every(w=>terms[i].includes(w)));
+    if(valid(selected)&&items.includes(selected))items=[selected,...items.filter(id=>id!==selected)];
+    $('fav-count').textContent=items.length?items.length.toLocaleString('fr-FR')+(items.length===1?' jeu':' jeux'):'Aucun jeu trouvé.';
+    shown=0;list.replaceChildren();box.scrollTop=0;drawMore();
+  }
+  function choose(id){
+    if(!profileReady||!currentUid||currentUid!==auth?.currentUser?.uid||!box.open)return;
+    selected=valid(id)?id:-1;paint();box.close();
+    if(!activeName())editing(true);
+    changed(true);dialog.scrollTop=0;
+  }
+  $('fav-open').onclick=()=>{
+    if(!profileReady||!currentUid)return;
+    query.value='';box.showModal();search();query.focus({preventScroll:true});
+  };
+  $('fav-close').onclick=()=>box.close();
+  $('fav-remove').onclick=()=>choose(-1);
+  $('fav-more').onclick=drawMore;
+  query.addEventListener('input',search);
+  list.onclick=e=>{const b=e.target.closest('button[data-game]');if(b)choose(Number(b.dataset.game))};
+  return {
+    value:()=>selected,
+    restore(id){if(box.open)box.close();selected=valid(id)?id:-1;paint()}
+  };
+})();
 setMode('login');updateControls();
 (async()=>{
   try{
