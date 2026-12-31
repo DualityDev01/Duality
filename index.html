@@ -1650,6 +1650,49 @@ body footer{background:#061a27;color:#c3dfeb;padding-bottom:76px}
 .museum-hero .museum-copy h1 em{background:none;-webkit-text-fill-color:var(--sun);color:var(--sun)}
 .museum-hero .museum-copy>p{color:#f0f8fa}
 </style>
+<style>
+/* Espace personnel Duality */
+#duality-account-trigger{border:1px solid #a1e9d47a;color:#c3ffe8;background:#163b49;border-radius:30px;font-weight:800;font-size:13px;padding:10px 15px;white-space:nowrap;max-width:145px;overflow:hidden;text-overflow:ellipsis}
+#duality-account-trigger:hover{background:#255d60;border-color:#a1e9d4}
+#duality-account{position:fixed;inset:0;margin:auto;padding:28px;width:min(92vw,470px);max-height:90dvh;overflow:auto;background:linear-gradient(145deg,#19374b,#142536);border:1px solid #92ead654;border-radius:26px;color:#effbf9;box-shadow:0 24px 80px #00131b9e}
+#duality-account::backdrop{background:#061421bb;backdrop-filter:blur(7px)}
+#duality-account [hidden]{display:none!important}
+#duality-account h2{font-size:clamp(26px,5vw,36px);line-height:1.12;letter-spacing:-.04em;margin:8px 26px 8px 0}
+#duality-account .da-kicker{color:#9fe9d2;letter-spacing:.14em;font-size:10px;font-weight:800}
+#duality-account .da-close{position:absolute;top:15px;right:15px;width:34px;height:34px;border-radius:50%;padding:0;font-size:25px;line-height:1}
+#duality-account button{font:inherit;font-weight:700;color:#e4faf7;background:#ffffff0b;border:1px solid #b1f2df35;border-radius:12px;padding:11px 12px}
+#duality-account button:hover:not(:disabled){border-color:#b1f2df;background:#ffffff16}
+#duality-account button:disabled{opacity:.55;cursor:wait}
+#duality-account button:focus-visible,#duality-account input:focus-visible,#duality-account select:focus-visible,#duality-account-trigger:focus-visible{outline:2px solid #a4f5dc;outline-offset:3px}
+#duality-account #da-status{font-size:13px;line-height:1.5;color:#b8e4dd;min-height:1em;margin:12px 0;overflow-wrap:anywhere}
+#duality-account #da-status[data-kind="error"]{color:#ffb8bf}
+#duality-account .da-tabs,#duality-account .da-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#duality-account .da-tabs{margin:0 0 15px}
+#duality-account .da-tabs [aria-pressed=true]{color:#102f36;background:#a5edd5;border-color:#a5edd5}
+#duality-account form{display:grid;gap:9px}
+#duality-account label{font-size:12px;font-weight:750;color:#c5e0df;margin-top:5px}
+#duality-account input,#duality-account select{display:block;width:100%;min-width:0;background:#0d2434;border:1px solid #9cddce40;color:#f5fff9;border-radius:12px;padding:12px;font:inherit}
+#duality-account input::placeholder{color:#90abae}
+#duality-account .da-primary{margin-top:7px;background:#a4efd5;color:#102f36;border-color:#a4efd5}
+#duality-account .da-primary:hover:not(:disabled){background:#c9ffe8;color:#102f36}
+#duality-account .da-link{display:block;background:transparent;border:0;color:#a6e9d8;font-size:12px;text-align:center;width:100%;padding:10px}
+#duality-account .da-separator{display:flex;align-items:center;gap:12px;margin:6px 0 12px;color:#a8c0c6;font-size:12px}
+#duality-account .da-separator:before,#duality-account .da-separator:after{content:"";height:1px;flex:1;background:#ffffff24}
+#duality-account .da-google{width:100%;background:#eef8f7;color:#152e3b;border-color:#eef8f7;display:flex;align-items:center;justify-content:center;gap:12px}
+#duality-account .da-google:hover:not(:disabled){background:white;color:#152e3b}
+#duality-account .da-google span{font-size:18px;color:#3572bf;font-weight:900}
+#duality-account .da-note{font-size:12px;line-height:1.6;color:#adc4cd;margin:12px 0}
+#duality-account .da-profile-hero{display:flex;align-items:center;gap:13px;padding:15px;background:#ffffff0b;border:1px solid #ffffff15;border-radius:17px;margin-bottom:12px;overflow-wrap:anywhere}
+#duality-account #da-avatar-preview{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;background:#b9f4dc22;border-radius:18px;font-size:28px}
+#duality-account #da-member-email{font-size:12px;color:#b7cfd5;display:block;margin-top:4px;word-break:break-all}
+#duality-account .da-verification{display:block;color:#a5e9d3;font-size:11px;margin-top:5px}
+#duality-account .da-account-actions{margin-top:16px}
+#duality-account .da-danger{color:#ffc1c8;border-color:#ffb0bb45}
+#duality-account #da-delete-form{margin-top:13px;padding:12px;background:#ffb0bb0c;border-radius:14px}
+#duality-account #da-delete-form p{font-size:13px;line-height:1.5}
+@media(max-width:620px){#duality-account-trigger{max-width:91px;padding:8px 9px;font-size:11px}body .site-header .header-cta{display:none}#duality-account{padding:21px}}
+
+</style>
 </head>
 <body>
 <dialog id="museum-intro" aria-label="DUALITY, musée Nintendo 3DS" aria-describedby="boot-start" tabindex="-1">
@@ -1720,7 +1763,7 @@ body footer{background:#061a27;color:#c3dfeb;padding-bottom:76px}
   <a href="#univers" onclick="showHome()">Univers</a>
   <a href="#about" onclick="showHome()">À propos</a>
  </nav>
- <div class="header-actions"><button class="header-search" type="button" onclick="openMuseumSearch()" aria-label="Rechercher dans le musée"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Rechercher</span></button><a class="header-cta" href="#collections" onclick="showHome()">Explorer <span>↗</span></a></div>
+ <div class="header-actions"><button class="header-search" type="button" onclick="openMuseumSearch()" aria-label="Rechercher dans le musée"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Rechercher</span></button><a class="header-cta" href="#collections" onclick="showHome()">Explorer <span>↗</span></a><button type="button" id="duality-account-trigger">Connexion</button></div>
 </header>
 <main id="home">
  <section class="museum-hero"><div class="firelight" aria-hidden="true"><i style="--s:2px;--x:2%;--y:8%;--time:3s;--delay:-0s"></i><i style="--s:3px;--x:19%;--y:47%;--time:3.4s;--delay:-0.47s"></i><i style="--s:4px;--x:36%;--y:86%;--time:3.8s;--delay:-0.94s"></i><i style="--s:5px;--x:53%;--y:36%;--time:4.2s;--delay:-1.41s"></i><i style="--s:2px;--x:70%;--y:75%;--time:4.6s;--delay:-1.88s"></i><i style="--s:3px;--x:87%;--y:25%;--time:5s;--delay:-2.3499999999999996s"></i><i style="--s:4px;--x:8%;--y:64%;--time:5.4s;--delay:-2.82s"></i><i style="--s:5px;--x:25%;--y:14%;--time:3s;--delay:-3.29s"></i><i style="--s:2px;--x:42%;--y:53%;--time:3.4s;--delay:-3.76s"></i><i style="--s:3px;--x:59%;--y:92%;--time:3.8s;--delay:-4.2299999999999995s"></i><i style="--s:4px;--x:76%;--y:42%;--time:4.2s;--delay:-4.699999999999999s"></i><i style="--s:5px;--x:93%;--y:81%;--time:4.6s;--delay:-5.17s"></i><i style="--s:2px;--x:14%;--y:31%;--time:5s;--delay:-5.64s"></i><i style="--s:3px;--x:31%;--y:70%;--time:5.4s;--delay:-6.109999999999999s"></i><i style="--s:4px;--x:48%;--y:20%;--time:3s;--delay:-6.58s"></i><i style="--s:5px;--x:65%;--y:59%;--time:3.4s;--delay:-7.05s"></i><i style="--s:2px;--x:82%;--y:9%;--time:3.8s;--delay:-7.52s"></i><i style="--s:3px;--x:3%;--y:48%;--time:4.2s;--delay:-7.989999999999999s"></i><i style="--s:4px;--x:20%;--y:87%;--time:4.6s;--delay:-8.459999999999999s"></i><i style="--s:5px;--x:37%;--y:37%;--time:5s;--delay:-8.93s"></i><i style="--s:2px;--x:54%;--y:76%;--time:5.4s;--delay:-9.399999999999999s"></i><i style="--s:3px;--x:71%;--y:26%;--time:3s;--delay:-9.87s"></i><i style="--s:4px;--x:88%;--y:65%;--time:3.4s;--delay:-10.34s"></i></div>
@@ -5684,8 +5727,250 @@ function createBootScene(canvas,reduced){
 })();
 
 </script>
-</body>
-</html>
+<dialog id="duality-account" aria-labelledby="da-title">
+  <button type="button" class="da-close" id="da-close" aria-label="Fermer">×</button>
+  <div class="da-kicker">DUALITY · COMPTE</div>
+  <h2 id="da-title">Ton espace personnel</h2>
+  <p id="da-status" role="status" aria-live="polite"></p>
+  <section id="da-guest">
+    <div class="da-tabs" role="group" aria-label="Mode de connexion">
+      <button type="button" id="da-login-tab" aria-pressed="true">Connexion</button>
+      <button type="button" id="da-register-tab" aria-pressed="false">Inscription</button>
+    </div>
+    <form id="da-auth-form">
+      <label for="da-email">Adresse e-mail</label>
+      <input id="da-email" type="email" autocomplete="email" required maxlength="254" placeholder="nom@exemple.fr">
+      <label for="da-password">Mot de passe</label>
+      <input id="da-password" type="password" autocomplete="current-password" required placeholder="Ton mot de passe">
+      <button type="submit" class="da-primary" id="da-auth-submit">Se connecter</button>
+    </form>
+    <button type="button" class="da-link" id="da-reset">Mot de passe oublié ?</button>
+    <div class="da-separator">ou</div>
+    <button type="button" class="da-google" id="da-google"><span aria-hidden="true">G</span> Continuer avec Google</button>
+    <button type="button" class="da-link" id="da-browse">Continuer en tant qu’invité</button>
+    <p class="da-note">Le musée reste accessible sans compte. Firebase gère la connexion. Ton pseudo et ton avatar sont sauvegardés dans ta base de données privée. Ton e-mail n’est pas affiché aux autres visiteurs.</p>
+  </section>
+  <section id="da-member" hidden>
+    <div class="da-profile-hero">
+      <div id="da-avatar-preview" aria-hidden="true">🎮</div>
+      <div><h3 id="da-display-name">Mon profil</h3><span id="da-member-email"></span><span id="da-verified" class="da-verification"></span></div>
+    </div>
+    <div id="da-verification-actions" hidden>
+      <p class="da-note">Confirme ton adresse via le lien envoyé par e-mail.</p>
+      <div class="da-two"><button type="button" id="da-resend">Renvoyer le lien</button><button type="button" id="da-refresh">J’ai confirmé</button></div>
+    </div>
+    <form id="da-profile-form">
+      <label for="da-nickname">Ton pseudo</label>
+      <input id="da-nickname" type="text" autocomplete="nickname" minlength="2" maxlength="24" required placeholder="2 à 24 caractères">
+      <label for="da-avatar">Ton avatar</label>
+      <select id="da-avatar"><option value="🎮">🎮 Manette</option><option value="🦆">🦆 Canard</option><option value="⭐">⭐ Étoile</option><option value="🚀">🚀 Fusée</option><option value="🌊">🌊 Vague</option><option value="🐱">🐱 Chat</option><option value="👾">👾 Pixel</option><option value="🌿">🌿 Feuille</option></select>
+      <button type="submit" class="da-primary" id="da-save">Enregistrer mon profil</button>
+      <p class="da-note" id="da-save-note">Ton profil est sauvegardé automatiquement lorsque tu modifies tes choix.</p>
+    </form>
+    <div class="da-two da-account-actions"><button type="button" id="da-logout">Se déconnecter</button><button type="button" id="da-delete" class="da-danger">Supprimer mon compte</button></div>
+    <form id="da-delete-form" hidden>
+      <p>Cette action supprime ton profil et ton compte Duality. Pour confirmer, reconnecte-toi.</p>
+      <div id="da-delete-password-field"><label for="da-delete-password">Mot de passe actuel</label><input id="da-delete-password" type="password" autocomplete="current-password"></div>
+      <div class="da-two"><button type="submit" class="da-danger">Confirmer la suppression</button><button type="button" id="da-delete-cancel">Annuler</button></div>
+    </form>
+  </section>
+</dialog>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+const dialog = $('duality-account'), trigger = $('duality-account-trigger');
+const avatars = ['🎮','🦆','⭐','🚀','🌊','🐱','👾','🌿'];
+let auth, db, A, F, mode = 'login', profileReady = false, profileExists = false, currentUid = null, loading = true, busy = false, generation = 0, initError = false, profileError = false;
+function status(message='',kind=''){ $('da-status').textContent=message; $('da-status').dataset.kind=kind; }
+function updateControls(){
+  const blocked = loading || busy || initError;
+  for (const el of dialog.querySelectorAll('button,input,select')){
+    if(['da-close','da-browse'].includes(el.id)) continue;
+    el.disabled=blocked || (el.closest('#da-profile-form')&&!profileReady);
+  }
+  $('da-delete').disabled=blocked||!profileReady;
+  if(profileError && !blocked) $('da-save').disabled=true;
+}
+function setMode(next){
+  mode=next;
+  $('da-login-tab').setAttribute('aria-pressed',String(mode==='login'));
+  $('da-register-tab').setAttribute('aria-pressed',String(mode==='register'));
+  $('da-password').autocomplete=mode==='register'?'new-password':'current-password';
+  $('da-password').minLength=mode==='register'?6:1;
+  $('da-auth-submit').textContent=mode==='register'?'Créer mon compte':'Se connecter';
+  $('da-reset').hidden=mode==='register';
+}
+function errorText(error){
+  const messages={
+    'auth/invalid-email':'Cette adresse e-mail est invalide.',
+    'auth/invalid-credential':'Adresse ou mot de passe incorrect.',
+    'auth/wrong-password':'Mot de passe incorrect.',
+    'auth/user-not-found':'Adresse ou mot de passe incorrect.',
+    'auth/email-already-in-use':'Cette adresse est déjà utilisée. Connecte-toi ou récupère ton mot de passe.',
+    'auth/weak-password':'Choisis un mot de passe d’au moins 6 caractères.',
+    'auth/popup-closed-by-user':'La fenêtre de connexion a été fermée.',
+    'auth/popup-blocked':'Autorise les fenêtres de connexion Google dans ton navigateur.',
+    'auth/unauthorized-domain':'Ce domaine doit être autorisé dans Firebase Authentication.',
+    'auth/operation-not-allowed':'Cette méthode de connexion doit être activée dans Firebase.',
+    'auth/account-exists-with-different-credential':'Un compte existe déjà avec une autre méthode de connexion.',
+    'auth/too-many-requests':'Trop de tentatives. Réessaie plus tard.',
+    'auth/network-request-failed':'Connexion réseau indisponible. Réessaie.',
+    'auth/requires-recent-login':'Reconnecte-toi avant de modifier ou supprimer ton compte.',
+    'permission-denied':'Accès refusé par Firestore. Vérifie les règles du projet.',
+    'unavailable':'Firestore est temporairement indisponible.',
+    'resource-exhausted':'Le quota gratuit est atteint. Réessaie plus tard.'
+  };
+  return messages[error?.code]||'Une erreur est survenue. Réessaie ou vérifie la configuration Firebase.';
+}
+async function run(action){
+  if(busy||loading||initError)return;
+  busy=true;status('');updateControls();
+  try{await action()}catch(error){status(errorText(error),'error');console.warn('Duality Firebase:',error?.code||error?.name)}
+  finally{busy=false;updateControls()}
+}
+function verification(user){
+  $('da-verified').textContent=user.emailVerified?'Adresse confirmée':'Adresse à confirmer';
+  $('da-verification-actions').hidden=user.emailVerified;
+}
+function displayProfile(data={}){
+  const name=typeof data.nickname==='string'?data.nickname.slice(0,24):'';
+  const avatar=avatars.includes(data.avatar)?data.avatar:avatars[0];
+  $('da-nickname').value=name;$('da-avatar').value=avatar;
+  $('da-avatar-preview').textContent=avatar;
+  $('da-display-name').textContent=name||'Mon profil';
+  trigger.textContent=name?'Mon profil · '+name:'Mon profil';
+  trigger.title=name?'Profil de '+name:'Mon profil';
+}
+async function stateChanged(user){
+  const ticket=++generation;
+  currentUid=user?.uid||null;profileReady=false;profileExists=false;profileError=false;
+  $('da-guest').hidden=!!user;$('da-member').hidden=!user;
+  $('da-delete-form').hidden=true;$('da-delete-password').value='';
+  if(!user){$('da-password').value='';$('da-member-email').textContent='';displayProfile();trigger.textContent='Connexion';trigger.title='Connexion';loading=false;updateControls();if($('da-status').textContent==='Connexion à Firebase…')status('');return}
+  $('da-password').value='';$('da-member-email').textContent=user.email||'';
+  verification(user);displayProfile();loading=true;updateControls();
+  try{
+    const snap=await F.getDoc(F.doc(db,'users',user.uid));
+    if(ticket!==generation)return;
+    profileExists=snap.exists();displayProfile(profileExists?snap.data():{});
+    profileReady=true;
+    $('da-save-note').textContent=profileExists?'Ton profil est synchronisé avec Firebase.':'Choisis ton pseudo et ton avatar. Ils seront enregistrés automatiquement.';
+  }catch(error){if(ticket!==generation)return;profileError=true;status(errorText(error),'error')}
+  finally{if(ticket===generation){loading=false;updateControls();if($('da-status').textContent==='Connexion à Firebase…')status('')}}
+}
+function open(){
+  if(!dialog.open)dialog.showModal();
+  if(initError)status('Firebase est indisponible. Ouvre le site via GitHub Pages et actualise la page.','error');
+  else if(loading)status('Connexion à Firebase…');
+  else if(profileError&&auth?.currentUser){status('Le profil n’a pas pu être chargé. Actualisation…');void stateChanged(auth.currentUser)}
+  else status('');
+}
+trigger.addEventListener('click',open);
+$('da-close').addEventListener('click',()=>dialog.close());
+$('da-browse').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('close',()=>{$('da-password').value='';$('da-delete-password').value='';$('da-delete-form').hidden=true;});
+$('da-login-tab').addEventListener('click',()=>{setMode('login');status('')});
+$('da-register-tab').addEventListener('click',()=>{setMode('register');status('')});
+$('da-auth-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  const email=$('da-email').value.trim(),password=$('da-password').value;
+  void run(async()=>{
+    if(mode==='register'){
+      const result=await A.createUserWithEmailAndPassword(auth,email,password);
+      try{await A.sendEmailVerification(result.user);status('Compte créé. Un lien de confirmation a été envoyé par e-mail.')}
+      catch{status('Compte créé. Tu peux demander un nouveau lien de confirmation depuis ton profil.')}
+    }else{await A.signInWithEmailAndPassword(auth,email,password);status('Connexion réussie.')}
+    $('da-password').value='';
+  });
+});
+$('da-google').addEventListener('click',()=>void run(async()=>{
+  await A.signInWithPopup(auth,new A.GoogleAuthProvider());status('Connexion réussie.');
+}));
+$('da-reset').addEventListener('click',()=>{
+  const input=$('da-email');
+  if(!input.reportValidity())return;
+  void run(async()=>{
+    try{await A.sendPasswordResetEmail(auth,input.value.trim())}catch(e){if(e.code!=='auth/user-not-found')throw e}
+    status('Si un compte correspond à cette adresse, un e-mail de récupération sera envoyé.');
+  });
+});
+$('da-resend').addEventListener('click',()=>void run(async()=>{
+  if(!auth.currentUser)return;
+  await A.sendEmailVerification(auth.currentUser);status('Lien de confirmation envoyé.');
+}));
+$('da-refresh').addEventListener('click',()=>void run(async()=>{
+  const user=auth.currentUser;if(!user)return;await A.reload(user);verification(user);
+  status(user.emailVerified?'Adresse confirmée.':'Adresse encore non confirmée. Vérifie le lien reçu.');
+}));
+$('da-avatar').addEventListener('change',()=>{$('da-avatar-preview').textContent=$('da-avatar').value});
+$('da-profile-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  const nickname=$('da-nickname').value.trim(),avatar=$('da-avatar').value;
+  if(nickname.length<2||nickname.length>24||!avatars.includes(avatar)){status('Choisis un pseudo de 2 à 24 caractères et un avatar.','error');return}
+  void run(async()=>{
+    const user=auth.currentUser;if(!user||!profileReady||currentUid!==user.uid)return;
+    const ref=F.doc(db,'users',user.uid);
+    const data={nickname,avatar,updatedAt:F.serverTimestamp()};
+    if(!profileExists)data.createdAt=F.serverTimestamp();
+    await F.setDoc(ref,data,{merge:true});
+    if(auth.currentUser?.uid!==user.uid)return;
+    profileExists=true;displayProfile(data);$('da-save-note').textContent='Ton profil est synchronisé avec Firebase.';status('Profil enregistré.');
+  });
+});
+
+function autoSave(){
+  if(!profileReady||busy||loading||!auth?.currentUser)return;
+  if($('da-nickname').value.trim().length<2||!$('da-profile-form').checkValidity())return;
+  $('da-profile-form').requestSubmit();
+}
+$('da-nickname').addEventListener('change',autoSave);
+$('da-avatar').addEventListener('change',autoSave);
+
+$('da-logout').addEventListener('click',()=>void run(async()=>{await A.signOut(auth);setMode('login');status('Tu es déconnecté.')}));
+$('da-delete').addEventListener('click',()=>{
+  const user=auth.currentUser;if(!user)return;
+  $('da-delete-form').hidden=false;
+  const passwordProvider=user.providerData.some(p=>p.providerId==='password');
+  $('da-delete-password-field').hidden=!passwordProvider;
+  $('da-delete-password').required=passwordProvider;
+  if(passwordProvider)$('da-delete-password').focus();
+});
+$('da-delete-cancel').addEventListener('click',()=>{$('da-delete-form').hidden=true;$('da-delete-password').value=''});
+$('da-delete-form').addEventListener('submit',event=>{
+  event.preventDefault();const password=$('da-delete-password').value;
+  void run(async()=>{
+    const user=auth.currentUser;if(!user)return;
+    if(user.providerData.some(p=>p.providerId==='password')){
+      await A.reauthenticateWithCredential(user,A.EmailAuthProvider.credential(user.email,password));
+    }else{await A.reauthenticateWithPopup(user,new A.GoogleAuthProvider())}
+    await F.deleteDoc(F.doc(db,'users',user.uid));profileExists=false;
+    try{await A.deleteUser(user)}catch(e){status('Profil supprimé, mais le compte existe encore. Réessaie la suppression.','error');return}
+    setMode('login');status('Ton compte et ton profil ont été supprimés.');
+  });
+});
+setMode('login');updateControls();
+(async()=>{
+  try{
+    if(location.protocol==='file:')throw new Error('Use HTTPS or localhost');
+    const base='https://www.gstatic.com/firebasejs/13.5.1/';
+    const [appModule,authModule,firestoreModule]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
+    A=authModule;F=firestoreModule;
+    const app=appModule.initializeApp({
+  apiKey: "AIzaSyDV-34WS7rrttjGVvCNG5C_N3JAu2BsQSA",
+  authDomain: "duality-48f47.firebaseapp.com",
+  projectId: "duality-48f47",
+  storageBucket: "duality-48f47.firebasestorage.app",
+  messagingSenderId: "667184783522",
+  appId: "1:667184783522:web:b90a2c4ca0949754d1b7fb",
+  measurementId: "G-5FW1G9S1MW"
+});
+    auth=A.getAuth(app);db=F.getFirestore(app);
+    await A.setPersistence(auth,A.browserLocalPersistence);
+    A.onAuthStateChanged(auth,user=>{void stateChanged(user)},error=>{loading=false;initError=true;status(errorText(error),'error');updateControls()});
+  }catch(error){initError=true;loading=false;status('Firebase indisponible. Ouvre Duality sur GitHub Pages ou un serveur local, puis actualise.','error');updateControls();console.warn('Duality Firebase:',error?.code||error?.name)}
+})();
+
+</script>
 <script>
 window.addEventListener("load", () => {
     const audio = document.getElementById("intro-audio");
@@ -5694,7 +5979,7 @@ window.addEventListener("load", () => {
 
     audio.autoplay = true;
     audio.muted = false;
-    audio.volume = 35;
+    audio.volume = 0.35;
 
     audio.play().catch(() => {
         document.addEventListener("pointerdown", () => {
@@ -5703,3 +5988,5 @@ window.addEventListener("load", () => {
     });
 });
 </script>
+</body>
+</html>
