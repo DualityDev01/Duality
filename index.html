@@ -2257,6 +2257,58 @@ dialog#ds-zoom{background:transparent;--arrival:1;outline:0}
 .arc-options .arc-option{overflow-wrap:anywhere}
 @media(max-width:480px){.arc-write>div{flex-direction:column}.arc-write{padding:11px}}
 
+/* Message public du musée */
+#museum-post,#post-editor .post-sample{
+ position:relative;text-align:center;color:#f5fcff;isolation:isolate;
+ background:radial-gradient(ellipse at 50% 5%,#1b5b65a8,transparent 71%),linear-gradient(180deg,#0b283b,#071927);
+}
+#museum-post{padding:clamp(34px,4vw,70px) 6%;border-top:1px solid #9deee317}
+#museum-post::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle,#98efdc38 1px,transparent 1.5px) center/18px 18px;mask-image:linear-gradient(90deg,#000,transparent 39%,transparent 61%,#000)}
+.post-ornament{display:flex;align-items:center;gap:12px;max-width:260px;margin:0 auto 13px}
+.post-ornament::before,.post-ornament::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#9fead766)}
+.post-ornament::after{transform:rotate(180deg)}
+#post-caption,#post-preview-text{display:block;color:#f4fffe;font-size:clamp(22px,2.4vw,32px);max-width:760px;margin:0 auto 24px;font-weight:840;letter-spacing:-.032em;line-height:1.28;white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:pretty}
+#post-caption[data-long=true]{font-size:clamp(17px,1.65vw,22px);font-weight:650;line-height:1.52;letter-spacing:-.01em}
+.post-print{display:block;margin:auto;max-width:min(100%,800px);width:auto;height:auto;max-height:min(65vh,540px);object-fit:contain;background:white;box-shadow:0 0 0 5px #b1f8e422,0 0 0 6px #b1f8e450,0 15px 32px #0003;border-radius:5px}
+#museum-post [hidden],#post-editor [hidden],#post-feedback:empty{display:none!important}
+#post-feedback{color:#9dfadd;margin-top:12px;font-size:14px}
+#post-edit,#post-editor button{display:inline-flex;justify-content:center;align-items:center;gap:9px;font:inherit;font-size:14px;font-weight:780;padding:12px 16px;cursor:pointer;background:#183847;border:1px solid #a7f4df55;color:#effeff;border-radius:13px;line-height:1.25}
+#post-edit{margin-top:27px;color:#a6f4de;border-radius:30px}
+#post-edit:hover,#post-editor button:hover{border-color:#a6f4de;filter:brightness(1.09)}
+#post-editor{position:fixed;inset:0;margin:auto;padding:0;max-height:92dvh;width:min(550px,94vw);max-width:94vw;background:#0b2232;color:white;border:1px solid #9ed5de55;border-radius:24px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;box-shadow:0 24px 80px #00162788;text-align:left}
+#post-editor::backdrop{background:#021423cc;backdrop-filter:blur(8px)}
+#post-editor .post-head{position:static;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;background:linear-gradient(105deg,#184343,#1a2e3c);border-bottom:1px solid #ffebac36;height:auto}
+#post-editor .post-head small{font-size:10px;font-weight:850;letter-spacing:.11em;color:#fbdb83}
+#post-editor h2{color:#fff;font-size:27px;line-height:1.1;margin:4px 0 0;letter-spacing:-.04em}
+#post-editor #post-x{border-radius:50%;width:35px;height:35px;padding:0;font-size:24px}
+#post-form{padding:20px 24px}
+#post-form fieldset{margin:0;padding:0;border:none;min-width:0}
+#post-form label{display:block;font-size:14px;font-weight:750;color:#e3faf8}
+.post-label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#post-form small,#post-count{font-size:12px;font-weight:500;line-height:1.55;color:#aecdd8}
+#post-count{white-space:nowrap}
+#post-form textarea,#post-form input{font:inherit;font-size:16px;line-height:1.45;width:100%;margin-top:7px;border-radius:12px;padding:10px 12px;color:#fff;background:#071b2c;border:1px solid #99c9de55;resize:vertical;display:block}
+#post-editor :focus-visible,#post-edit:focus-visible{outline:2px solid #93f6d8;outline-offset:2px}
+#post-editor .post-sample{padding:16px 16px 22px;margin:14px 0;border-radius:15px;border:1px solid #9ed5de33}
+#post-preview-text{font-size:16px;max-height:110px;overflow:auto;line-height:1.35;margin-bottom:16px}
+#post-preview{max-height:136px;max-width:100%;box-shadow:0 0 0 3px #a5ecd02e}
+#post-form .post-file,.post-actions{display:flex;gap:9px;flex-wrap:wrap}
+#post-form .post-file{margin-bottom:6px}
+#post-form .post-file button{flex:auto;font-size:13px;padding:11px 9px}
+#post-accessible{margin-top:15px}
+#post-accessible label small{margin-left:4px}
+#post-status{font-size:13px;line-height:1.4;margin:16px 0;color:#b5d7e4}
+#post-status[data-error=true]{color:#ffb6b0}
+#post-form #post-save{flex:1;background:#a5f4dd;color:#092636;border-color:#adfbe7}
+#post-editor button:disabled{opacity:.55;cursor:default}
+#dm .dm-nav{flex-wrap:wrap}
+#dm #dm-tab-footer{white-space:nowrap;gap:5px}
+@media(max-width:500px){
+ #post-form,#post-editor .post-head{padding:16px}
+ #post-editor button{padding:12px 10px}
+ #dm #dm-tab-footer{flex-basis:100%}
+}
+
 </style>
 </head>
 <body>
@@ -2578,7 +2630,53 @@ dialog#ds-zoom{background:transparent;--arrival:1;outline:0}
  <button type="button" id="share-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M14 5V3H4v12h2"/></svg><span aria-live="polite">Copier le lien</span></button>
  <input id="share-address" aria-label="Adresse de Duality à copier" readonly hidden value="https://dualitydev01.github.io/Duality/">
 </aside>
-<footer><span>DUALITY · MUSÉE NINTENDO 3DS</span><span>VERSION 2.7 · 2026</span><button id="theme-credits" type="button" onclick="document.getElementById('theme-credit-dialog').showModal()">Crédits des décors</button></footer>
+<section id="museum-post" aria-labelledby="post-caption">
+ <div class="post-ornament" aria-hidden="true">
+  <svg width="66" height="26" viewBox="0 0 66 26" fill="none">
+   <path d="M33 1c1.6 8.6 3.2 10.1 11 12-7.8 1.9-9.4 3.4-11 12-1.6-8.6-3.2-10.1-11-12 7.8-1.9 9.4-3.4 11-12Z" fill="#ffdf94"/>
+   <path d="M7 7v10M2 12h10M58 10v8M54 14h8" stroke="#90eed7" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>
+ </div>
+ <h2 id="post-caption" dir="auto">Merci de ta visite !</h2>
+ <img id="post-picture" class="post-print" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='224' height='224'%3E%3Crect width='100%25' height='100%25' fill='white'/%3E%3C/svg%3E" alt="">
+ <button id="post-edit" type="button" aria-haspopup="dialog" hidden>
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m3 16 13-13a3.5 3.5 0 0 1 5 5L8 21H3ZM14 5l5 5"/></svg>
+  Modifier le texte et l’image
+ </button>
+ <p id="post-feedback" role="status"></p>
+</section>
+<dialog id="post-editor" aria-labelledby="post-title">
+ <div class="post-head"><div><small>DUALITY &nbsp; / &nbsp; ADMINISTRATION</small><h2 id="post-title">Bas de page</h2></div>
+  <button type="button" id="post-x" aria-label="Fermer">×</button>
+ </div>
+ <form id="post-form">
+  <fieldset>
+   <div class="post-label"><label for="post-text">Texte au-dessus de l’image</label><span id="post-count"></span></div>
+   <textarea id="post-text" required rows="3" maxlength="400" dir="auto"></textarea>
+   <div class="post-sample">
+    <strong id="post-preview-text" dir="auto"></strong>
+    <img id="post-preview" class="post-print" alt="Aperçu de l’image">
+   </div>
+   <div class="post-file">
+    <button id="post-pick" type="button">Choisir une image</button>
+    <input id="post-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+    <button id="post-white" type="button">Remettre l’image blanche</button>
+   </div>
+   <small>JPG, PNG ou WebP · 12 Mo maximum. L’image sera adaptée au site sans recadrage.</small>
+   <div id="post-accessible" hidden>
+    <label for="post-alt">Description de l’image <small>Facultatif</small></label>
+    <input id="post-alt" type="text" maxlength="180" placeholder="Pour les lecteurs d’écran">
+   </div>
+  </fieldset>
+  <p id="post-status" role="status" aria-live="polite"></p>
+  <div class="post-actions">
+   <button id="post-cancel" type="button">Annuler</button>
+   <button id="post-save" type="submit">Enregistrer et publier</button>
+  </div>
+ </form>
+</dialog>
+
+<footer><span>DUALITY · MUSÉE NINTENDO 3DS</span><span>VERSION 2.8 · 2026</span><button id="theme-credits" type="button" onclick="document.getElementById('theme-credit-dialog').showModal()">Crédits des décors</button></footer>
 
 <div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
 <button class="lightbox-close" onclick="closeLightbox()">×</button>
@@ -6587,6 +6685,7 @@ function createBootScene(canvas,reduced){
   <div class="dm-nav">
     <button type="button" id="dm-tab-users" aria-pressed="true">Joueurs</button>
     <button type="button" id="dm-tab-site" aria-pressed="false">Accueil</button>
+    <button type="button" id="dm-tab-footer" aria-haspopup="dialog" hidden>Bas de page</button>
   </div>
   <p id="dm-not-ready" class="dm-note" hidden>Les accès Firebase ne sont pas encore activés. Les outils de gestion attendent la publication des règles.</p>
   <section id="dm-users">
@@ -8195,6 +8294,7 @@ const staff=(()=>{
   }
   function applyRole(uid,isOwner){
     ownerMode=isOwner;verifiedUid=uid;
+    museumPost.access(isOwner);
     const kind=isOwner?'admin':'mod';
     badge.dataset.team=button.dataset.team=panel.dataset.team=kind;
     $('da-role-title').textContent=isOwner?'Administrateur':'Modérateur';
@@ -8204,6 +8304,7 @@ const staff=(()=>{
   }
   function revoke(){
     verifiedUid=null;ownerMode=false;button.hidden=badge.hidden=true;
+    museumPost.access(false);
     if(panel.open)panel.close();
     clearPanel();
   }
@@ -8258,7 +8359,7 @@ const staff=(()=>{
   function lock(value){
     held=value;
     panel.setAttribute('aria-busy',String(value));
-    for(const k of ['users','editor','site','tab-users','tab-site'])$('dm-'+k).inert=value||!!confirmAction;
+    for(const k of ['users','editor','site','tab-users','tab-site','tab-footer'])$('dm-'+k).inert=value||!!confirmAction;
     $('dm-yes').disabled=$('dm-no').disabled=value;
   }
   function clearPanel(){
@@ -8461,6 +8562,181 @@ const staff=(()=>{
   return {admin,activate,reset,readHome,founderId};
 })();
 let copyTimer;
+// Un seul document public, indépendant des textes délégués aux modérateurs.
+const museumPost=(()=>{
+  const editor=$('post-editor'),form=$('post-form'),text=$('post-text'),alt=$('post-alt'),file=$('post-file');
+  const picture=$('post-picture'),caption=$('post-caption'),save=$('post-save');
+  const blank=picture.getAttribute('src'),defaults={text:caption.textContent,image:'',alt:''};
+  const reference=()=>F.doc(db,'site','footer');
+  const canEdit=()=>staff.admin(auth?.currentUser?.uid);
+  let live=null,draft='',baseline=null,watching=false,observer=null,session=0,saving=false,loadingFile=false;
+  function show(data){
+    const value=data||defaults;
+    caption.textContent=value.text;
+    caption.dataset.long=String(value.text.length>88);
+    picture.alt=value.image?value.alt:'';
+    const src=value.image||blank;
+    if(picture.getAttribute('src')!==src)picture.src=src;
+  }
+  picture.addEventListener('error',()=>{if(picture.getAttribute('src')!==blank){picture.alt='';picture.src=blank}});
+  function status(msg,error=false){
+    $('post-status').textContent=msg;
+    $('post-status').dataset.error=String(error);
+  }
+  function same(a,b){
+    return a===b||Boolean(a&&b&&a.updatedAt?.isEqual(b.updatedAt));
+  }
+  function updateButtons(){
+    const stale=baseline!==undefined&&!same(baseline,live);
+    form.querySelector('fieldset').disabled=saving||baseline===undefined;
+    $('post-x').disabled=$('post-cancel').disabled=saving;
+    save.disabled=saving||loadingFile||stale||baseline===undefined||!text.value.trim()||!canEdit();
+    $('post-white').disabled=!draft||loadingFile;
+    $('post-pick').disabled=loadingFile;
+    if(stale&&!saving)status('Une autre fenêtre a publié une modification. Ferme puis rouvre cet éditeur pour voir la nouvelle version.',true);
+  }
+  function watch(){
+    if(watching)return;
+    watching=true;
+    observer?.disconnect();
+    F.onSnapshot(reference(),{includeMetadataChanges:true},snap=>{
+      if(snap.metadata.hasPendingWrites||snap.metadata.fromCache)return;
+      live=snap.data()||null;
+      show(live);
+      if(editor.open)updateButtons();
+    },()=>{
+      watching=false;
+      if(editor.open)status('La mise à jour en direct est indisponible. Vérifie ta connexion.',true);
+    });
+  }
+  function init(){
+    // La lecture est déclenchée à l’approche du bas de page ou à l’ouverture de l’éditeur.
+    if(!('IntersectionObserver' in window)){watch();return}
+    observer=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting))watch();
+    },{rootMargin:'650px 0px'});
+    observer.observe($('museum-post'));
+    window.addEventListener('online',()=>{if(!watching&&$('museum-post').getBoundingClientRect().top<innerHeight+650)watch()});
+  }
+  function clear(){
+    ++session;saving=false;loadingFile=false;baseline=undefined;draft='';
+    form.reset();$('post-preview').removeAttribute('src');$('post-preview-text').textContent='';
+    if(editor.open)editor.close();
+  }
+  function access(owner){
+    $('post-edit').hidden=$('dm-tab-footer').hidden=!owner;
+    $('post-feedback').textContent='';
+    if(!owner)clear();
+  }
+  function previewText(){
+    $('post-count').textContent=text.value.length+' / 400';
+    $('post-preview-text').textContent=text.value.trim();
+    updateButtons();
+  }
+  function preview(src){
+    draft=src;
+    $('post-preview').src=draft||blank;
+    $('post-accessible').hidden=!draft;
+    if(!draft)alt.value='';
+    previewText();
+  }
+  async function open(){
+    if(!canEdit()||editor.open)return;
+    const token=++session;
+    $('post-feedback').textContent='';
+    baseline=undefined;preview('');status('Chargement du bas de page…');
+    editor.showModal();editor.scrollTop=0;watch();
+    try{
+      const snap=await F.getDocFromServer(reference());
+      if(token!==session||!canEdit())return;
+      baseline=snap.data()||null;
+      if(!live||!baseline||live.updatedAt.toMillis()<=baseline.updatedAt.toMillis())live=baseline;
+      const data=baseline||defaults;
+      text.value=data.text;alt.value=data.alt;
+      status('Après enregistrement, le texte et l’image seront visibles par tout le monde.');
+      preview(data.image);
+    }catch{
+      if(token===session)status('Impossible de charger le contenu actuel. Vérifie ta connexion puis rouvre l’éditeur.',true);
+    }
+  }
+  // Création d’une image fixe sans les métadonnées du fichier importé.
+  async function prepare(source){
+    if(!['image/jpeg','image/png','image/webp'].includes(source.type))throw Error('Choisis un fichier JPG, PNG ou WebP.');
+    if(source.size>12*1024*1024)throw Error('L’image dépasse 12 Mo. Choisis un fichier plus léger.');
+    const url=URL.createObjectURL(source),img=new Image();
+    try{
+      img.src=url;
+      await img.decode().catch(()=>{throw Error('Ce fichier ne contient pas une image lisible.')});
+      const w=img.naturalWidth,h=img.naturalHeight;
+      if(!w||!h||w*h>48000000)throw Error('Les dimensions de cette image sont trop grandes.');
+      const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{alpha:false});
+      for(let edge=1280;edge>=300;edge=Math.floor(edge*.76)){
+        const ratio=Math.min(1,edge/Math.max(w,h));
+        canvas.width=Math.max(1,Math.round(w*ratio));
+        canvas.height=Math.max(1,Math.round(h*ratio));
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.imageSmoothingQuality='high';
+        ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        if(source.type==='image/png'){
+          const png=canvas.toDataURL('image/png');
+          if(png.length<95000)return png;
+        }
+        for(const q of [.91,.79,.66]){
+          let result=canvas.toDataURL('image/webp',q);
+          if(!result.startsWith('data:image/webp;'))result=canvas.toDataURL('image/jpeg',q);
+          if(result.length<=200000&&result.startsWith('data:image/'))return result;
+        }
+      }
+      throw Error('Impossible de réduire cette image. Essaie un autre fichier.');
+    }finally{URL.revokeObjectURL(url)}
+  }
+  $('post-edit').onclick=$('dm-tab-footer').onclick=open;
+  text.addEventListener('input',previewText);
+  $('post-pick').onclick=()=>file.click();
+  file.onchange=async()=>{
+    const source=file.files[0],token=session;file.value='';
+    if(!source||!editor.open||!canEdit()||saving||loadingFile)return;
+    loadingFile=true;status('Préparation de l’image…');updateButtons();
+    try{
+      const src=await prepare(source);
+      if(token!==session||!canEdit())return;
+      alt.value='';preview(src);status('L’aperçu est prêt. Enregistre pour le publier sur tout le site.');
+    }catch(e){if(token===session)status(e.message||'Cette image ne peut pas être importée.',true)}
+    finally{if(token===session){loadingFile=false;updateButtons()}}
+  };
+  $('post-white').onclick=()=>{preview('');status('L’image redeviendra blanche après enregistrement.')};
+  $('post-cancel').onclick=$('post-x').onclick=()=>{if(!saving)clear()};
+  editor.addEventListener('cancel',e=>{e.preventDefault();if(!saving)clear()});
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    if(!editor.open||!canEdit()||saving||loadingFile||save.disabled||!text.value.trim())return;
+    const token=session,expected=baseline;
+    const payload={text:text.value.trim(),image:draft,alt:draft?alt.value.trim():''};
+    saving=true;status('Publication en cours…');updateButtons();
+    try{
+      await F.runTransaction(db,async tx=>{
+        const ref=reference(),snap=await tx.get(ref);
+        if(token!==session||!canEdit())throw Error('account');
+        if(!same(expected,snap.data()||null))throw Error('conflict');
+        tx.set(ref,{...payload,updatedAt:F.serverTimestamp()});
+      });
+      if(token!==session||!canEdit())return;
+      clear();
+      const done='Bas de page publié pour tous les visiteurs.';
+      $('post-feedback').textContent=done;
+      if($('dm').open){$('dm-msg').dataset.error='false';$('dm-msg').textContent=done}
+    }catch(e){
+      if(token!==session)return;
+      saving=false;
+      status(e.message==='conflict'?'Le contenu a changé. Ferme puis rouvre l’éditeur avant de publier.':
+        e.code==='permission-denied'?'Publication refusée. Vérifie que le compte administrateur est connecté.':
+        'Publication non confirmée. Vérifie ta connexion puis réessaie.',true);
+      updateButtons();
+    }
+  };
+  return {init,access};
+})();
+
 $('share-link').onclick=async()=>{
   const text=$('share-link').querySelector('span'),field=$('share-address');
   clearTimeout(copyTimer);
@@ -8587,6 +8863,7 @@ setMode('login');updateControls();
 });
     auth=A.getAuth(app);db=F.getFirestore(app);
     void staff.readHome();
+    museumPost.init();
     await A.setPersistence(auth,A.browserLocalPersistence);
     A.onIdTokenChanged(auth,user=>{if(user)void refreshRank(user);else setRankOwner(null)});
     A.onAuthStateChanged(auth,user=>{void stateChanged(user)},error=>{loading=false;initError=true;status(errorText(error),'error');updateControls()});
