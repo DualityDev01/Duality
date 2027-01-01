@@ -1,0 +1,23 @@
+[
+  {
+    "id": 30,
+    "version": "3.0",
+    "title": "Ton courrier et tes premiers pas dans le musée",
+    "changes": [
+      "À ta première visite en invité, suis les repères lumineux pour découvrir les salles. Tu peux passer le guide ou le relancer ici.",
+      "Dans Ma collection, retrouve le catalogue, les jeux joués et tes étoiles. Le bouton de visibilité indique qui voit ta fiche et ta collection. Elles restent privées par défaut.",
+      "L’enveloppe rassemble les annonces pour tout le monde, même sans compte. Connecte-toi pour recevoir les messages privés de l’équipe.",
+      "Un problème sur une fiche publique ? Ouvre le profil et choisis « Signaler ». L’équipe peut examiner le profil, écrire au joueur, le modifier ou confirmer un bannissement selon son rôle.",
+      "Un modérateur peut écrire à un joueur signalé par une autre personne. L’administrateur peut contacter tout joueur."
+    ]
+  },
+  {
+    "id": 29,
+    "version": "2.9",
+    "title": "Ta collection et tes amis",
+    "changes": [
+      "Crée ta collection de consoles, de jeux, d’accessoires et d’éditions spéciales. Note les jeux auxquels tu as joué sur cinq étoiles.",
+      "Rends ton profil public pour échanger des demandes d’amitié par pseudo et visiter les collections de tes amis."
+    ]
+  }
+]
