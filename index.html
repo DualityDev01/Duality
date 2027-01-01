@@ -2309,6 +2309,121 @@ dialog#ds-zoom{background:transparent;--arrival:1;outline:0}
  #dm #dm-tab-footer{flex-basis:100%}
 }
 
+/* Collection personnelle, carnet d’amis et choix de visibilité */
+.club-entry{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.club-entry button{display:flex;align-items:center;text-align:left;gap:16px;padding:22px clamp(17px,2.1vw,32px);border:1px solid #90e2f14a;border-radius:22px;background:linear-gradient(112deg,#18364f,#25375b);font:inherit;color:#fff;cursor:pointer;box-shadow:0 10px 24px #001c3026;transition:transform .18s ease,border-color .18s}
+.club-entry button:hover{border-color:#b6f0ff;transform:translateY(-3px)}
+.club-entry .club-library{background:linear-gradient(112deg,#103345,#12534f)}
+.club-entry strong{display:block;color:white;font-size:clamp(20px,2.15vw,29px);line-height:1.15;letter-spacing:-.04em}
+.club-entry small{display:block;color:#d4e9f2;margin-top:5px;font-size:14px;font-weight:550;line-height:1.4}
+.club-entry i{font-size:23px;margin-left:auto;font-style:normal;color:#a6f1dc}
+.club-symbol{display:grid;place-items:center;flex:none;width:52px;aspect-ratio:1;border-radius:17px;background:#a2e8ff19;box-shadow:inset 0 0 0 1px #bdefff3b;color:#b5d7ff}
+.club-library .club-symbol{color:#92ffdc}
+.club-symbol svg{width:63%}
+#da-club{display:flex;gap:9px;margin:12px 0}
+#duality-account #da-club button{flex:1;background:#173847;color:#bdf7e5;border:1px solid #98cdcf50;font:inherit;font-weight:750;font-size:13px;border-radius:12px;padding:12px 6px;cursor:pointer}
+#duality-account #da-club button:hover{border-color:#9df4d7}
+#duality-account[data-crop=true] #da-club{display:none}
+#club{position:fixed;inset:0;margin:auto;padding:0;width:min(910px,96vw);max-width:96vw;height:min(840px,92dvh);max-height:92dvh;background:#0a1f30;color:#f5fcff;border:1px solid #92ddec52;border-radius:24px;overflow:hidden;text-align:left;box-shadow:0 28px 95px #031622a8}
+#club[open]{display:flex;flex-direction:column}
+#club::backdrop{background:#031827cc;backdrop-filter:blur(8px)}
+#club [hidden],#club :is(#cl-status,#cl-found):empty{display:none!important}
+#club :is(button,input,select){font:inherit;color:inherit;font-weight:720;font-size:14px;border:1px solid #99d3e138;background:#173447;cursor:pointer;border-radius:13px;line-height:1.25;padding:11px 15px}
+#club :is(button,input,select):focus-visible{outline:2px solid #8cebc9;outline-offset:2px}
+#club button{display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s;color:#e5f6fb}
+#club button:hover{border-color:#a9f6de;filter:brightness(1.09)}
+#club input{cursor:text;background:#061b2b;min-width:0;flex:1;font-size:16px;font-weight:520;outline-offset:2px;color-scheme:dark}
+#club input::placeholder{color:#a0bdcc}
+#club select{min-width:0;color-scheme:dark}
+#club button:disabled{opacity:.55;cursor:default}
+#club button.cl-primary,#club button[aria-pressed=true]{background:#9df0d8;border-color:#a0f4de;color:#062634}
+#club button.cl-red{color:#ffbdbb;background:#442939;border-color:#fbb1b539}
+#club h2,#club h3,#club p{margin:0;color:inherit;line-height:1.35}
+#club h3{font-size:19px;letter-spacing:-.025em}
+#club p{font-size:14px;color:#bbd7e3;line-height:1.55}
+#club :is(small,.cl-tag,#cl-sync,#cl-me){font-size:12px;color:#a8cdd9;font-weight:660;line-height:1.5}
+#club .cl-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:21px 28px;background:radial-gradient(#a1e2ea24 1px,transparent 1.5px) right center/17px 17px,linear-gradient(107deg,#15564f,#123652 76%,#182f49)}
+#club .cl-head small{color:#b0fbe0;font-size:10px;font-weight:850;letter-spacing:.13em}
+#club h2{font-size:clamp(26px,4vw,36px);font-weight:860;letter-spacing:-.05em;line-height:1.1;margin-top:4px}
+#club #cl-x{width:37px;height:37px;font-size:25px;border-radius:50%;padding:0}
+#club .cl-tabs{display:flex;gap:6px;padding:10px 24px;background:#0b283b;border-bottom:1px solid #8adaec21}
+#club .cl-tabs button{border:0;flex:1;background:transparent;color:#bad7e4;padding:11px 5px}
+#club .cl-tabs button[aria-pressed=true]{background:#1b4a55;color:#aaffdf}
+#cl-badge{border-radius:16px;background:#ffdb82;color:#302403;padding:1px 6px}
+#club .cl-body{padding:22px 26px 30px;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#club #cl-status,#club .cl-tip{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;background:#17404a;border:1px solid #8bd1bb4d;color:#c6ffeb;margin:0 0 16px;font-size:14px;line-height:1.5;border-radius:14px}
+#club #cl-status[data-bad=true]{background:#452631;color:#ffd2cb}
+#club .cl-row,#club .cl-filters,#cl-lookup,#club .cl-ops{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#cl-stats strong{display:block;font-size:22px;font-weight:850;letter-spacing:-.04em}
+#cl-stats small{display:block}
+#club .cl-lead{margin-bottom:18px}
+#cl-types{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+#club #cl-types button{font-size:12px;border-radius:99px;padding:8px 11px}
+#club #cl-types span{font-size:11px;opacity:.8}
+#club .cl-filters,#cl-lookup{margin:12px 0;align-items:stretch}
+#club #cl-count{font-size:13px;font-weight:700}
+#club #cl-sync{color:#9df0d8}
+#club #cl-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+#club .cl-item,#club .cl-person,#club .cl-setting,#club .cl-card{display:flex;gap:14px;border-radius:17px;padding:14px;border:1px solid #8ed3dc30;background:linear-gradient(140deg,#163547,#102b3e);min-width:0}
+#club .cl-item[data-in=true]{border-color:#88ebc66e}
+#club .cl-cover{width:85px;height:89px;object-fit:contain;flex-shrink:0;align-self:flex-start;border-radius:9px;background:#061e30}
+#club .cl-detail{min-width:0;flex:1;overflow-wrap:anywhere;align-self:center}
+#club .cl-item strong,#club .cl-person strong{display:block;font-size:15px;line-height:1.27;margin:2px 0 9px}
+#club .cl-ops{gap:6px;justify-content:flex-start}
+#club .cl-ops button{padding:8px 9px;border-radius:10px;font-size:12px}
+#club .cl-rating{display:flex;flex-wrap:wrap;align-items:center;margin-top:6px}
+#club .cl-rating button{font-size:23px;min-width:30px;min-height:33px;padding:0 2px;color:#7292a7;background:transparent;border:0}
+#club .cl-rating .lit,.cl-gold{color:#ffda74}
+#club .cl-rating button:hover{background:#ffdf861c;color:#ffe29c}
+#club #cl-more{display:flex;margin:14px auto}
+#club .cl-empty{grid-column:1/-1;text-align:center;padding:35px 20px;border:1px dashed #9ed5de48;border-radius:20px}
+#club .cl-empty p{margin:8px 0 14px}
+#club .cl-setting{display:block;padding:20px;margin-bottom:17px}
+#club .cl-setting p{margin:12px 0}
+#club .cl-tag{color:#9bf0d8;letter-spacing:.08em;text-transform:uppercase}
+#club .cl-group{margin-top:20px}
+#club .cl-group h3{margin-bottom:9px}
+#club .cl-person{align-items:center;margin-top:7px;gap:10px;flex-wrap:wrap}
+#club .cl-person .cl-detail{flex:1 0 110px}
+#club .cl-person strong{margin:0}
+#club .cl-avatar{display:grid;place-items:center;width:50px;height:50px;flex:none;overflow:hidden;border-radius:50%;background:#102637;border:2px solid #a2eddb;font-size:25px}
+#club .cl-avatar img{width:100%;height:100%;object-fit:cover}
+#club .cl-card{position:relative;display:block;isolation:isolate;overflow:hidden;padding:22px;margin-bottom:17px;background:linear-gradient(110deg,#133546,#15524b)}
+#club .cl-card .cl-art{position:absolute;inset:0 0 0 auto;width:70%;height:100%;object-fit:cover;opacity:.5;mask-image:linear-gradient(90deg,transparent,#000);z-index:-1}
+#club .cl-identity{display:flex;align-items:center;gap:15px;min-width:0;overflow-wrap:anywhere}
+#club .cl-identity h3{font-size:clamp(21px,3vw,30px);text-shadow:0 2px 6px #001827}
+#club .cl-card .cl-avatar{width:72px;height:72px;font-size:33px}
+#club .cl-card p{color:white;overflow-wrap:anywhere;white-space:pre-wrap;margin:12px 0;text-shadow:0 1px 4px #031926}
+#club .cl-fav{display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 6px;border-radius:13px;background:#071e2fd9;color:#fff;font-size:14px;line-height:1.35;font-weight:700}
+#club .cl-fav img{width:36px;height:36px;border-radius:7px;object-fit:contain}
+#club .cl-card .cl-ops{margin-top:13px}
+#club .cl-back{margin-bottom:12px}
+@media(max-width:800px){
+ .club-entry{grid-template-columns:1fr;gap:12px}
+ .club-entry button{padding:17px}
+ #club #cl-items{grid-template-columns:1fr}
+ #club .cl-body{padding:15px}
+ #club .cl-tabs{padding:9px 13px}
+ #club .cl-head{padding:17px}
+}
+@media(max-width:510px){
+ #club{height:95dvh;max-height:95dvh;border-radius:19px}
+ #club .cl-setting,#club .cl-card{padding:14px}
+ #club .cl-person,#club .cl-item{padding:11px;gap:10px}
+ #club .cl-cover{width:64px;height:72px}
+ #club .cl-identity .cl-avatar{width:54px;height:54px}
+ #club .cl-head small{font-size:9px}
+ #club .cl-item strong{font-size:14px}
+ #club .cl-filters input{flex-basis:100%}
+ #club .cl-filters select{flex-grow:1}
+ #club #cl-lookup input{flex-basis:140px}
+ #club .cl-rating button{min-width:29px;font-size:22px}
+ #club .cl-tip{flex-direction:column;align-items:flex-start}
+ #club #cl-stats{max-width:60%}
+ #club #cl-stats strong{font-size:19px}
+ #club #cl-add{padding:11px 13px}
+}
+
 </style>
 </head>
 <body>
@@ -2496,6 +2611,17 @@ dialog#ds-zoom{background:transparent;--arrival:1;outline:0}
    <button class="room room-digital" onclick="openCategory('numerique')"><span class="room-visual" aria-hidden="true"><img class="visual-main" data-kind="photo" src="assets/image-016.jpg" alt="" loading="lazy"><img class="visual-secondary" data-kind="photo" src="digital-art-v11/home-theme.png" alt="" loading="lazy"></span><span class="room-number">05 / NUMÉRIQUE</span><strong>Univers numérique</strong><small>11 applications et fonctions</small><b class="room-arrow">↗</b></button>
    <button class="room room-archives" onclick="openCategory('archives')"><span class="room-visual" aria-hidden="true"><img class="visual-main" data-kind="photo" src="assets/image-013.jpg" alt="" loading="lazy"><img class="visual-secondary" data-kind="photo" src="assets/image-007.jpg" alt="" loading="lazy"></span><span class="room-number">06 / ARCHIVES</span><strong>Archives & souvenirs</strong><small>9 dates et un album photo</small><b class="room-arrow">↗</b></button>
   </div>
+  <div class="club-entry">
+   <button type="button" class="club-library" data-club="library" aria-haspopup="dialog">
+    <span class="club-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M4 10l12-6 12 6-12 6zM4 10v12l12 6 12-6V10M16 16v12M10 7l12 6v6"/></svg></span>
+    <span><strong>Ma collection</strong><small>Mes consoles, mes jeux et mes notes</small></span><i aria-hidden="true">→</i>
+   </button>
+   <button type="button" data-club="friends" aria-haspopup="dialog">
+    <span class="club-symbol" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="11" r="5"/><path d="M3 26v-2a9 7 0 0 1 18 0v2M21 6a5 5 0 0 1 0 10M24 19a7 6 0 0 1 5 6"/></svg></span>
+    <span><strong>Mes amis</strong><small>Retrouver un joueur et visiter sa collection</small></span><i aria-hidden="true">→</i>
+   </button>
+  </div>
+
  </section>
  <section class="museum-section" id="arcade" aria-labelledby="arc-title">
   <div class="section-heading">
@@ -2645,6 +2771,58 @@ dialog#ds-zoom{background:transparent;--arrival:1;outline:0}
  </button>
  <p id="post-feedback" role="status"></p>
 </section>
+<dialog id="club" aria-labelledby="club-title">
+ <div class="cl-head">
+  <div><small>DUALITY &nbsp; / &nbsp; ESPACE JOUEUR</small><h2 id="club-title">Ma collection</h2></div>
+  <button type="button" id="cl-x" aria-label="Fermer">×</button>
+ </div>
+ <div class="cl-tabs" role="group" aria-label="Espace joueur">
+  <button type="button" data-tab="library">Collection</button>
+  <button type="button" data-tab="friends">Amis <span id="cl-badge" hidden></span></button>
+  <button type="button" data-tab="privacy">Visibilité</button>
+ </div>
+ <div class="cl-body">
+  <p id="cl-status" role="status" aria-live="polite"></p>
+  <div id="cl-privacy" hidden>
+   <div id="cl-mycard"></div>
+   <div class="cl-setting">
+    <span class="cl-tag" id="cl-current"></span>
+    <h3>Qui peut voir mon profil ?</h3>
+    <p>En privé, les autres joueurs ne peuvent ni ouvrir ta fiche, ni voir ta collection, même s’ils sont déjà amis avec toi. Tes liens d’amitié sont conservés.</p>
+    <p>En public, les joueurs connectés qui connaissent ton pseudo peuvent consulter ta photo, ta bio, ton niveau, ton jeu préféré, ta collection et tes notes. Tu peux recevoir et envoyer des demandes d’amitié.</p>
+    <p>Ton adresse e-mail et ta liste d’amis restent privées. Le classement du musée affiche toujours le pseudo et les XP des membres classés. L’équipe conserve ses outils de modération.</p>
+    <button class="cl-primary" id="cl-switch" type="button" disabled></button>
+   </div>
+  </div>
+  <div id="cl-people" hidden>
+   <div class="cl-setting cl-find">
+    <div class="cl-row"><h3>Ajouter un ami</h3><span id="cl-me"></span></div>
+    <form id="cl-lookup"><input id="cl-name" maxlength="24" type="search" autocapitalize="off" autocomplete="off" placeholder="Pseudo exact du joueur" aria-label="Pseudo exact du joueur" required><button class="cl-primary">Rechercher</button></form>
+    <div id="cl-found" aria-live="polite"></div>
+   </div>
+   <div id="cl-private" class="cl-tip" hidden><span>Ton profil est privé. Pour envoyer ou recevoir une demande, passe en public.</span><button type="button" data-tab="privacy">Visibilité</button></div>
+   <div id="cl-edges"></div>
+  </div>
+  <div id="cl-visit" hidden>
+   <button type="button" data-tab="friends" class="cl-back">← Mes amis</button>
+   <div id="cl-card"></div>
+  </div>
+  <div id="cl-library" hidden>
+   <div class="cl-row cl-lead"><div id="cl-stats"></div>
+    <button type="button" id="cl-add" class="cl-primary">＋ Ajouter</button>
+   </div>
+   <div class="cl-pills" id="cl-types" role="group" aria-label="Catégories"></div>
+   <div class="cl-filters">
+    <input id="cl-search" type="search" placeholder="Chercher dans ma collection" aria-label="Rechercher un objet">
+    <select id="cl-filter" aria-label="Filtrer la collection"><option value="all">Tous les objets</option><option value="owned">Possédés</option><option value="played">Jeux joués</option><option value="rated">Jeux notés</option><option value="top">Meilleures notes</option></select>
+   </div>
+   <div class="cl-row"><p id="cl-count"></p><span id="cl-sync" role="status"></span></div>
+   <div id="cl-items"></div>
+   <button type="button" id="cl-more" hidden>Afficher la suite</button>
+  </div>
+ </div>
+</dialog>
+
 <dialog id="post-editor" aria-labelledby="post-title">
  <div class="post-head"><div><small>DUALITY &nbsp; / &nbsp; ADMINISTRATION</small><h2 id="post-title">Bas de page</h2></div>
   <button type="button" id="post-x" aria-label="Fermer">×</button>
@@ -2676,7 +2854,7 @@ dialog#ds-zoom{background:transparent;--arrival:1;outline:0}
  </form>
 </dialog>
 
-<footer><span>DUALITY · MUSÉE NINTENDO 3DS</span><span>VERSION 2.8 · 2026</span><button id="theme-credits" type="button" onclick="document.getElementById('theme-credit-dialog').showModal()">Crédits des décors</button></footer>
+<footer><span>DUALITY · MUSÉE NINTENDO 3DS</span><span>VERSION 2.9 · 2026</span><button id="theme-credits" type="button" onclick="document.getElementById('theme-credit-dialog').showModal()">Crédits des décors</button></footer>
 
 <div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
 <button class="lightbox-close" onclick="closeLightbox()">×</button>
@@ -6779,6 +6957,11 @@ function createBootScene(canvas,reduced){
     </div>
 
     <button type="button" id="fav-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.7l3.2 6.7 7.3 1-5.3 5.2 1.3 7.3-6.5-3.5-6.5 3.5 1.3-7.3-5.3-5.2 7.3-1Z"/></svg><span id="fav-label">Choisir mon jeu préféré</span></button>
+    <div id="da-club">
+      <button type="button" data-club="library" aria-haspopup="dialog">Ma collection</button>
+      <button type="button" data-club="friends" aria-haspopup="dialog">Mes amis</button>
+      <button type="button" data-club="privacy" aria-haspopup="dialog">Visibilité</button>
+    </div>
     <button id="da-admin" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3.8 5.3v6.2C3.8 16 8.5 20.3 12 22c3.5-1.7 8.2-6 8.2-10.5V5.3Z"/><path d="m8 11 3 3 5-6"/></svg> Gérer Duality <span aria-hidden="true">→</span></button>
     <div id="da-verification-actions" hidden>
       <p class="da-note">Confirme ton adresse via le lien envoyé par e-mail.</p>
@@ -7109,15 +7292,16 @@ async function reserve(tx,uid,oldName,newName,store=db){
 }
 async function saveMember(uid,patch,previous){
   const ref=profileRef(uid);
-  if(!Object.hasOwn(patch,'nickname'))return F.setDoc(ref,patch,{merge:true});
+
   await F.runTransaction(db,async tx=>{
     const snap=await tx.get(ref),old=snap.data()?.nickname||'';
     if(auth.currentUser?.uid!==uid||old!==previous)throw Error('conflict');
-    if(old!==patch.nickname){
+    if(Object.hasOwn(patch,'nickname')&&old!==patch.nickname){
       const eligible=await memberOnly(tx,uid);
       await reserve(tx,uid,old,patch.nickname);
       syncRow(tx,patch.nickname,snap.data()?.arcadeSolo,eligible,old);
     }
+    shareCard(tx,uid,snap.data()||{},patch,!!patch.photo&&typeof patch.photo!=='string');
     tx.set(ref,patch,{merge:true});
   });
 }
@@ -7128,8 +7312,9 @@ async function deleteMember(uid){
     if(auth.currentUser?.uid!==uid)throw Error('conflict');
     await reserve(tx,uid,snap.data()?.nickname,null);
     if(snap.data()?.nickname)tx.delete(rowRef(snap.data().nickname));
-    tx.delete(ref);
+    tx.delete(cardRef(uid));tx.delete(shelfRef(uid));tx.delete(ref);
   });
+  await clearEdges(uid);
 }
 async function registerLegacy(uid,alive){
   const marker=await F.getDocFromServer(registry());
@@ -7335,6 +7520,7 @@ $('da-profile-form').addEventListener('submit',e=>{e.preventDefault();void saveC
 
 async function stateChanged(user){
   const ticket=++generation;
+  club.reset();
   staff.reset();
   resetEditor();
   setRankOwner(user?.uid||null);
@@ -8105,6 +8291,7 @@ const arcade=(()=>{
         else{
           d=answer(p,id,F.serverTimestamp());d.total=p.total+d.last;
           if(d.last&&data.nickname&&await memberOnly(tx,uid))syncRow(tx,data.nickname,d,true);
+          if(d.last&&data.sharing&&p.xp!==d.xp)shareCard(tx,uid,data,{arcadeSolo:d});
         }
       }
       if(epoch!==token||auth?.currentUser?.uid!==uid)throw Error('session');
@@ -8539,6 +8726,7 @@ const staff=(()=>{
         const eligible=await memberOnly(tx,id);
         if(nickname!==now.nickname)await reserve(tx,id,now.nickname||'',nickname);
         if(changeXP||nickname!==now.nickname)syncRow(tx,nickname,patch.arcadeSolo||now.arcadeSolo,eligible,now.nickname);
+        shareCard(tx,id,now,patch,remove);
         tx.update(profile(id),patch);
       });
       if(!current(n))return;
@@ -8845,6 +9033,391 @@ const favorite=(()=>{
     restore(id){if(box.open)box.close();selected=valid(id)?id:-1;paint()}
   };
 })();
+// Les données du compte, la carte partagée et la collection ont des règles distinctes.
+const cardRef=id=>F.doc(db,'cards',id);
+const shelfRef=id=>F.doc(db,'shelves',id);
+const edgeList=id=>F.collection(db,'contacts',id,'edges');
+const edgeRef=(id,other)=>F.doc(edgeList(id),other);
+function shareCard(tx,id,data,patch={},removePhoto=false){
+  if(!data.sharing)return;
+  const d={...data,...patch};
+  tx.set(cardRef(id),{
+    nickname:d.nickname,bio:d.bio??'',avatar:d.avatar??'🎮',
+    photo:removePhoto?'':d.photo??'',favorite:d.favorite??-1,
+    xp:staff.admin(id)?10000:(d.arcadeSolo?.xp??0)
+  });
+}
+async function clearEdges(uid){
+  for(;;){
+    if(auth.currentUser?.uid!==uid)throw Error('session');
+    const page=await F.getDocsFromServer(F.query(edgeList(uid),F.limit(8)));
+    if(page.empty)break;
+    const batch=F.writeBatch(db);
+    for(const d of page.docs){batch.delete(d.ref);batch.delete(edgeRef(d.id,uid))}
+    await batch.commit();
+  }
+}
+const club=(()=>{
+  const box=$('club'),body=box.querySelector('.cl-body');
+  const q=k=>$('cl-'+k);
+  const title={library:'Ma collection',friends:'Mes amis',privacy:'Visibilité du profil',visit:'Profil du joueur'};
+  const types={all:'Tout',c:'Consoles',g:'Jeux',a:'Accessoires',e:'Éditions spéciales',n:'Applications',s:'Souvenirs'};
+  const normalize=s=>normalizeGameText(s).replace(/\s/g,'');
+  const list=[],byId=new Map();
+  function add(type,id,name,src,sub,keywords=''){
+    const key=type+id,entry={key,type,name,src,sub,term:normalize([name,sub,keywords].join(' '))};
+    list.push(entry);byId.set(key,entry);
+  }
+  function catalogue(){
+    if(list.length)return;
+    Object.entries(consoles).forEach(([id,c],i)=>add('c',i,c.name,(dataFor(id).photos[0]||builtInPhotos[id])?.src,c.year+' · '+c.short,id));
+    accessoryCatalog.forEach((v,i)=>add('a',i,v.title,'accessory-art/'+v.image,v.category,v.aliases));
+    for(const [type,section] of [['e','editions'],['n','numerique'],['s','archives']]){
+      annex[section].entries.forEach((v,i)=>add(type,i,v.title,v.src,annexLabel(section,v)));
+    }
+    const aliases=new Map(gameCards.map(c=>[c[0],[c[1],...c[8]].join(' ')]));
+    const games=gameCatalog.games;
+    for(const id of new Set([948,1875,94,873,1711,824,1884,914,...games.map((_,i)=>i)])){
+      const g=games[id];
+      add('g',id,g.title,g.cover.src,['Jeu 3DS',g.year].filter(Boolean).join(' · '),
+        [aliases.get(id),...g.groups.map(k=>groupMap.get(k)?.name||k)].join(' '));
+    }
+  }
+  // o = possédé, p = joué, b = les deux. Seuls les jeux joués ont une note.
+  function unpack(s=''){
+    const map=new Map();
+    for(const row of s.split(',')){
+      const k=row.slice(0,-2);if(!byId.has(k))continue;
+      map.set(k,row.slice(-2));
+    }
+    return map;
+  }
+  const pack=map=>Array.from(map,([key,value])=>key+value+',').join('');
+  const flags=code=>({owned:code?.[0]==='o'||code?.[0]==='b',played:code?.[0]==='p'||code?.[0]==='b',rating:Number(code?.[1]||0)});
+  const escape=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const validImg=s=>typeof s==='string'&&s.length<=maxPortrait&&/^data:image\/jpeg;base64,\/9j\/[a-zA-Z0-9+/]+={0,2}$/.test(s);
+  let owner=null,serial=0,tab='',scope='all',adding=false,size=24,pending=false,visible=null;
+  let mine=null,remote=null,account=null,visitor=null,found=null,lookupTicket=0,limit=15;
+  let links=new Map(),people=new Map(),listeners=new Map(),unsub=[],offShelf=null;
+  const here=()=>box.open&&owner&&auth?.currentUser?.uid===owner&&owner===currentUid;
+  const current=t=>here()&&serial===t;
+  function message(msg='',bad=false){
+    q('status').textContent=msg;q('status').dataset.bad=String(bad);
+    if(msg&&bad)body.scrollTop=0;
+  }
+  function failure(e){
+    return e.message==='changed'?'Cette fiche a changé. Vérifie les informations avant de réessayer.':
+     e.code==='permission-denied'?'Cette action n’est plus disponible. Vérifie la visibilité des deux profils.':
+     'Impossible de confirmer la modification. Vérifie ta connexion puis réessaie.';
+  }
+  function clear(){
+    ++serial;++lookupTicket;offEdges?.();offEdges=null;
+    for(const stop of unsub)stop();
+    unsub=[];for(const stop of listeners.values())stop();listeners.clear();offShelf?.();offShelf=null;
+    links.clear();people.clear();owner=visitor=found=account=remote=mine=visible=null;
+    tab='';pending=false;body.inert=false;
+    for(const id of ['found','card','items','mycard','edges','me','stats','count','sync','badge','current','types','status'])q(id).replaceChildren();
+    q('name').value=q('search').value='';q('badge').hidden=true;
+    q('switch').disabled=true;q('switch').textContent='Chargement…';
+    if(box.open)box.close();
+  }
+  function listen(ref,onData,onError){
+    const t=serial;
+    return F.onSnapshot(ref,{includeMetadataChanges:true},snap=>{
+      if(!current(t)||snap.metadata.hasPendingWrites||snap.metadata.fromCache)return;
+      onData(snap);
+    },err=>{if(current(t))onError(err)});
+  }
+  async function task(fn,done){
+    if(!here()||pending)return;
+    const t=serial;
+    pending=true;body.inert=true;message();
+    try{
+      const data=await fn(t);
+      if(current(t))done?.(data);
+    }catch(e){if(current(t)){q('sync').textContent='';message(failure(e),true)}}
+    finally{if(current(t)){pending=false;body.inert=false}}
+  }
+  function avatar(c){
+    return '<span class="cl-avatar">'+(validImg(c.photo)?'<img alt="" src="'+c.photo+'">':escape(avatars.includes(c.avatar)?c.avatar:'🎮'))+'</span>';
+  }
+  function level(c){
+    return c.xp>=10000?'👑 Master':'Niveau '+(1+Math.floor(c.xp/100));
+  }
+  function relations(id){
+    if(visible!==true)return '';
+    const button=(act,txt,cls='')=>'<button type="button" class="'+cls+'" data-person="'+escape(id)+'" data-connection="'+act+'">'+txt+'</button>';
+    switch(links.get(id)){
+      case 'sent':return button('drop','Annuler la demande');
+      case 'received':return button('accept','Accepter','cl-primary')+button('drop','Refuser');
+      case 'friend':return button('remove','Retirer des amis','cl-red');
+      default:return button('ask','＋ Ajouter en ami','cl-primary');
+    }
+  }
+  function profile(c,id){
+    const fav=gameCatalog.games[c.favorite];
+    const art=fav&&(fav.visuals.find(v=>v.kind==='Capture')||fav.cover).src;
+    return '<div class="cl-card">'+(art?'<img class="cl-art" src="'+escape(art)+'" alt="">':'')+
+      '<div class="cl-identity">'+avatar(c)+'<div><h3 dir="auto">'+escape(c.nickname)+'</h3><span class="cl-gold">'+level(c)+'</span></div></div>'+
+      (c.bio?'<p dir="auto">'+escape(c.bio)+'</p>':'')+
+      (fav?'<div class="cl-fav"><img alt="" src="'+escape(fav.cover.src)+'"><span><small>Jeu préféré</small><br>'+escape(fav.title)+'</span></div>':'')+
+      (id?'<div class="cl-ops">'+relations(id)+'</div>':'')+'</div>';
+  }
+  function privacy(){
+    q('current').textContent=visible===null?'Vérification…':visible?'Profil public':'Profil privé';
+    q('switch').textContent=visible?'Rendre mon profil privé':'Rendre mon profil public';
+    q('switch').disabled=visible===null;
+    q('mycard').innerHTML=account?profile(account):'';
+    q('me').textContent='Mon identifiant · '+(account?.nickname||saved.nickname);
+    q('private').hidden=visible!==false;
+    q('lookup').hidden=visible!==true;
+    if(visible===false){
+      found=null;q('name').value='';q('found').replaceChildren();++lookupTicket;
+    }
+  }
+  q('switch').onclick=()=>{
+    if(visible===null)return;
+    const next=!visible,id=owner;
+    if(next&&!confirm('Rendre ton profil public ? Les autres joueurs connectés pourront voir ta photo, ta bio, ton niveau, ton jeu préféré, ta collection et tes notes.'))return;
+    void task(t=>F.runTransaction(db,async tx=>{
+      const snap=await tx.get(profileRef(id)),d=snap.data();
+      if(!current(t)||!d?.nickname||Boolean(d.sharing)===next)throw Error('changed');
+      tx.update(snap.ref,{sharing:next});
+      if(next)shareCard(tx,id,{...d,sharing:true});else tx.delete(cardRef(id));
+    }),()=>message(next?'Ton profil est public.':'Ton profil et ta collection sont privés.'));
+  };
+  function tile(item,state,readonly){
+    const {key,type,name,sub,src}=item,{owned,played,rating}=flags(state);
+    const toggle=(action,yes,on,off)=>'<button type="button" data-item="'+key+'" data-change="'+action+'" aria-pressed="'+yes+'">'+(yes?'✓ '+on:off)+'</button>';
+    let detail='';
+    if(readonly){
+      const label=type==='g'?[owned?'Possédé':'',played?'Joué':'',rating?'★ '+rating+' / 5':''].filter(Boolean).join(' · '):'';
+      if(label)detail='<span class="cl-gold">'+label+'</span>';
+    }else{
+      detail='<div class="cl-ops">'+(type==='g'?toggle('own',owned,'Possédé','Je le possède')+toggle('play',played,'Joué','J’y ai joué'):
+        (owned?'<button type="button" data-item="'+key+'" data-change="own">Retirer</button>':toggle('own',false,'','＋ Ajouter')))+'</div>';
+      if(played)detail+='<div class="cl-rating" role="group" aria-label="Note du jeu">'+
+        [1,2,3,4,5].map(n=>'<button type="button" class="'+(rating>=n?'lit':'')+'" data-item="'+key+'" data-change="'+n+'" aria-label="'+(rating===n?'Retirer la note':n+' sur 5')+'" title="'+(rating===n?'Retirer la note':n+' sur 5')+'">★</button>').join('')+
+        '<small>'+(rating?rating+'/5':'Noter')+'</small></div>';
+    }
+    return '<article class="cl-item" data-in="'+!!state+'"><img class="cl-cover" loading="lazy" src="'+escape(src)+'" alt=""><div class="cl-detail"><small>'+escape(sub)+'</small><strong>'+escape(name)+'</strong>'+detail+'</div></article>';
+  }
+  function renderItems(){
+    if(!['library','visit'].includes(tab))return;
+    const visit=tab==='visit',data=visit?remote:mine;
+    q('add').hidden=visit;
+    q('add').textContent=adding?'Voir ma collection':'＋ Ajouter';
+    q('filter').hidden=adding;
+    q('search').placeholder=adding?'Chercher dans le catalogue…':'Rechercher dans la collection…';
+    q('items').replaceChildren();q('count').textContent='';q('types').replaceChildren();q('more').hidden=true;
+    if(!data){q('stats').textContent='Chargement de la collection…';return}
+    const full=list.filter(item=>data.has(item.key));
+    const marks=full.map(item=>flags(data.get(item.key))).filter(x=>x.rating);
+    const played=full.filter(c=>flags(data.get(c.key)).played).length;
+    const avg=marks.length?(marks.reduce((s,x)=>s+x.rating,0)/marks.length).toFixed(1).replace('.',','):'';
+    q('stats').innerHTML='<strong>'+(adding?'Ajouter à ma collection':(visit?'Collection · ':'')+data.size+' objet'+(data.size===1?'':'s'))+'</strong><small>'+
+      played+' jeu'+(played===1?' joué':'x joués')+(avg?' · Moyenne '+avg+' / 5':'')+'</small>';
+    const pool=adding?list:full;
+    const counts={all:pool.length};for(const item of pool)counts[item.type]=(counts[item.type]||0)+1;
+    q('types').innerHTML=Object.entries(types).map(([k,label])=>'<button type="button" data-scope="'+k+'" aria-pressed="'+(k===scope)+'">'+label+' <span>'+ (counts[k]||0)+'</span></button>').join('');
+    const term=normalize(q('search').value),filter=adding?'all':q('filter').value;
+    const rows=pool.filter(x=>{
+      if(scope!=='all'&&scope!==x.type||term&&!x.term.includes(term))return false;
+      const f=flags(data.get(x.key));
+      return filter==='all'||(filter==='owned'?f.owned:filter==='played'?f.played:f.rating>0);
+    });
+    if(filter==='top')rows.sort((a,b)=>flags(data.get(b.key)).rating-flags(data.get(a.key)).rating);
+    q('count').textContent=rows.length+' résultat'+(rows.length===1?'':'s');
+    if(!rows.length){
+      const empty=!data.size&&!adding;
+      q('items').innerHTML='<div class="cl-empty"><h3>'+(empty?(visit?'Collection vide':'Ta première pièce t’attend'):'Aucun résultat')+'</h3>'+
+        (empty&&!visit?'<p>Ajoute une console ou retrouve un jeu auquel tu as joué.</p><button type="button" class="cl-primary" data-start>Parcourir le catalogue</button>':
+        empty?'':'<p>Essaie une autre recherche ou change les filtres.</p><button type="button" data-reset>Réinitialiser</button>')+'</div>';return;
+    }
+    q('items').innerHTML=rows.slice(0,size).map(x=>tile(x,data.get(x.key),visit)).join('');
+    q('more').hidden=rows.length<=size;
+  }
+  function filters(){
+    size=24;scope='all';q('filter').value='all';q('search').value='';q('sync').textContent='';
+  }
+  function browse(){
+    adding=!adding;filters();renderItems();body.scrollTop=0;
+  }
+  q('add').onclick=browse;
+  q('filter').onchange=q('search').oninput=()=>{size=24;renderItems()};
+  q('more').onclick=()=>{size+=24;renderItems()};
+  function change(key,act){
+    if(tab!=='library'||!mine||!byId.has(key)||pending)return;
+    const before=mine.get(key),id=owner;
+    let {owned,played,rating}=flags(before);
+    if(act==='own')owned=!owned;
+    else if(act==='play'&&key[0]==='g'){
+      if(played&&rating&&!confirm('Retirer la mention « Joué » et ta note de ce jeu ?'))return;
+      played=!played;if(!played)rating=0;
+    }else if(played&&/^[1-5]$/.test(act))rating=rating===Number(act)?0:Number(act);
+    else return;
+    const code=played?(owned?'b':'p')+rating:owned?'o0':'';
+    q('sync').textContent='Enregistrement…';
+    void task(t=>F.runTransaction(db,async tx=>{
+      const s=await tx.get(shelfRef(id)),items=unpack(s.data()?.items);
+      if(!current(t)||items.get(key)!==before)throw Error('changed');
+      if(code)items.set(key,code);else items.delete(key);
+      tx.set(s.ref,{items:pack(items)});
+    }),()=>{q('sync').textContent='✓ Enregistré'});
+  }
+  function person(id){
+    const c=people.get(id),key=escape(id);
+    if(c===undefined)return '<div class="cl-person"><p>Chargement…</p></div>';
+    if(!c)return '<div class="cl-person"><div class="cl-detail">Profil indisponible</div><div class="cl-ops"><button data-person="'+key+'" data-connection="remove">Retirer</button></div></div>';
+    return '<div class="cl-person">'+avatar(c)+'<div class="cl-detail"><strong dir="auto">'+escape(c.nickname)+'</strong><small>'+level(c)+'</small></div><div class="cl-ops">'+
+      '<button data-visit="'+key+'">Voir le profil</button>'+relations(id)+'</div></div>';
+  }
+  function showPeople(){
+    if(tab==='friends'){
+      if(found)q('found').innerHTML=people.get(found)===null?'<p>Profil introuvable ou privé.</p>':person(found);
+      const groups=[['received','Demandes reçues'],['friend','Mes amis'],['sent','Demandes envoyées']];
+      let html='';
+      for(const [state,label] of groups){
+        const ids=[...links].filter(pair=>pair[1]===state).map(pair=>pair[0]);
+        if(ids.length)html+='<section class="cl-group"><h3>'+label+' · '+ids.length+'</h3>'+ids.map(person).join('')+'</section>';
+      }
+      q('edges').innerHTML=(html||'<div class="cl-empty"><h3>Ta liste d’amis est vide</h3><p>Une demande acceptée ajoute le joueur à ta liste et toi à la sienne.</p></div>')+
+        (links.size>=limit?'<button type="button" id="cl-next">Voir la suite</button>':'');
+    }
+    if(tab==='visit'){
+      const c=people.get(visitor);
+      q('card').innerHTML=c?profile(c,visitor):'<p>Ce profil n’est plus disponible.</p>';
+      q('library').hidden=!c;
+      if(!c){
+        remote=null;offShelf?.();offShelf=null;renderItems();
+      }
+    }
+  }
+  function syncPeople(){
+    const needed=new Set();
+    if(tab==='friends'){
+      for(const id of links.keys())needed.add(id);
+      if(found)needed.add(found);
+    }
+    if(tab==='visit'&&visitor)needed.add(visitor);
+    for(const [id,stop] of listeners)if(!needed.has(id)){
+      stop();listeners.delete(id);people.delete(id);
+    }
+    for(const id of needed){
+      if(listeners.has(id))continue;
+      const update=c=>{
+        if(!listeners.has(id))return;
+        people.set(id,c);showPeople();
+      };
+      listeners.set(id,listen(cardRef(id),s=>update(s.data()||null),()=>update(null)));
+    }
+    showPeople();
+  }
+  let offEdges=null;
+  function watchLinks(){
+    offEdges?.();
+    offEdges=listen(F.query(edgeList(owner),F.limit(limit)),snap=>{
+      if(q('status').textContent==='Demande envoyée.')message();
+      links=new Map(snap.docs.map(d=>[d.id,d.data().state]));
+      const n=[...links.values()].filter(x=>x==='received').length;
+      q('badge').hidden=!n;q('badge').textContent=String(n);
+      syncPeople();
+    },()=>message('Liste d’amis inaccessible. Vérifie ta connexion.',true));
+  }
+  async function search(e){
+    e.preventDefault();
+    const raw=q('name').value.trim(),key=handleKey(raw);
+    if(!here()||visible!==true||!raw||key==='n-')return;
+    const t=++lookupTicket;
+    found=null;syncPeople();q('found').textContent='Recherche…';message();
+    try{
+      const s=await F.getDocFromServer(handleRef(key)),id=s.data()?.uid;
+      if(!here()||tab!=='friends'||t!==lookupTicket)return;
+      if(!id){q('found').textContent='Profil introuvable ou privé.';return}
+      if(id===owner){q('found').textContent='C’est ton propre identifiant.';return}
+      const edge=await F.getDocFromServer(edgeRef(owner,id));
+      if(!here()||tab!=='friends'||t!==lookupTicket)return;
+      if(edge.exists())links.set(id,edge.data().state);
+      found=id;syncPeople();
+    }catch(e){
+      if(t===lookupTicket)q('found').textContent=e.code==='permission-denied'?'Profil introuvable ou privé.':'Recherche indisponible. Réessaie dans un instant.';
+    }
+  }
+  q('lookup').onsubmit=search;
+  q('name').oninput=()=>{++lookupTicket;found=null;q('found').replaceChildren();syncPeople()};
+  function connection(id,action){
+    if(!id||id===owner||!here()||pending)return;
+    if(action==='remove'&&!confirm('Retirer ce joueur de ta liste ?'))return;
+    const state=links.get(id),me=owner;
+    if(action==='ask'&&(state||!visible)||action==='accept'&&(state!=='received'||!visible))return;
+    const next=action==='ask'?'sent':action==='accept'?'friend':null;
+    void task(async()=>{
+      const batch=F.writeBatch(db),a=edgeRef(me,id),b=edgeRef(id,me);
+      if(next){
+        batch.set(a,{state:next});batch.set(b,{state:next==='sent'?'received':'friend'});
+      }else{batch.delete(a);batch.delete(b)}
+      await batch.commit();
+    },()=>{
+      if(next)links.set(id,next);else links.delete(id);
+      if(found===id){found=null;q('found').replaceChildren();q('name').value=''}
+      syncPeople();message(next==='friend'?'Demande acceptée.':next?'Demande envoyée.':state==='friend'?'Ami retiré.':'Demande retirée.');
+      body.scrollTop=0;
+    });
+  }
+  function section(next,id=null){
+    if(!here()||pending)return;
+    ++lookupTicket;offShelf?.();offShelf=null;visitor=id;remote=null;adding=false;filters();
+    tab=next;message();body.scrollTop=0;
+    $('club-title').textContent=title[tab];
+    for(const el of box.querySelectorAll('.cl-tabs button'))el.setAttribute('aria-pressed',String(el.dataset.tab===(tab==='visit'?'friends':tab)));
+    q('people').hidden=tab!=='friends';q('visit').hidden=tab!=='visit';q('privacy').hidden=tab!=='privacy';
+    q('library').hidden=tab!=='library'&&tab!=='visit';
+    q('card').replaceChildren();q('edges').replaceChildren();q('items').replaceChildren();q('found').replaceChildren();
+    if(tab==='visit'){
+      offShelf=listen(shelfRef(id),s=>{
+        if(tab==='visit'&&id===visitor){remote=unpack(s.data()?.items);renderItems()}
+      },()=>{
+        if(id===visitor){remote=null;q('library').hidden=true;q('items').replaceChildren();message('Cette collection est privée ou indisponible.')}
+      });
+    }
+    syncPeople();privacy();renderItems();
+  }
+  function open(next){
+    if(!currentUid||!profileReady||!profileExists){
+      if(!dialog.open)trigger.click();
+      if(currentUid)note('Enregistre ton pseudo pour accéder à ton espace joueur.');
+      return;
+    }
+    if(box.open)return;
+    catalogue();owner=currentUid;limit=15;
+    box.showModal();section(next);
+    unsub.push(listen(cardRef(owner),s=>{
+      visible=s.exists();account=s.data()||null;
+      privacy();syncPeople();
+    },()=>{visible=null;account=null;privacy();message('Impossible de vérifier la visibilité.',true)}));
+    unsub.push(listen(shelfRef(owner),s=>{
+      mine=unpack(s.data()?.items);if(tab==='library')renderItems();
+    },()=>{mine=null;renderItems();message('Collection indisponible. Vérifie ta connexion.',true)}));
+    watchLinks();
+  }
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b||pending)return;
+    if(b.dataset.tab) section(b.dataset.tab);
+    else if(b.hasAttribute('data-start'))browse();
+    else if(b.hasAttribute('data-reset')){filters();renderItems()}
+    else if(b.dataset.scope){scope=b.dataset.scope;size=24;renderItems()}
+    else if(b.dataset.change)change(b.dataset.item,b.dataset.change);
+    else if(b.dataset.connection)connection(b.dataset.person,b.dataset.connection);
+    else if(b.dataset.visit&&people.get(b.dataset.visit))section('visit',b.dataset.visit);
+    else if(b.id==='cl-next'){limit+=15;watchLinks()}
+  });
+  document.querySelectorAll('[data-club]').forEach(b=>b.onclick=()=>open(b.dataset.club));
+  q('x').onclick=()=>{if(!pending)clear()};
+  box.addEventListener('cancel',e=>{e.preventDefault();if(!pending)clear()});
+  return {reset:clear};
+})();
+
 setMode('login');updateControls();
 (async()=>{
   try{
