@@ -1,5 +1,16 @@
 [
   {
+    "id": 32,
+    "version": "3.2",
+    "title": "Trois défis chaque jour à la salle d’arcade",
+    "changes": [
+      "Retrouve une mission par mini-jeu. Les objectifs et les difficultés tournent chaque jour à minuit UTC. Termine les cinq questions pour valider un défi.",
+      "Chaque réussite rapporte 20, 35 ou 55 XP supplémentaires, une fois par jour et par défi. Le bonus est crédité automatiquement.",
+      "Décroche les trois missions pour gagner 5 XP par jour de série, jusqu’à 35 XP de plus. Ta série du palmarès est reprise.",
+      "Compare tes gains d’XP avec ceux des autres membres dans le Top 100 de la semaine. Le classement repart le lundi à minuit UTC. Le classement général garde tout ton historique."
+    ]
+  },
+  {
     "id": 31,
     "version": "3.1",
     "title": "Ton palmarès prend vie",

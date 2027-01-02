@@ -2609,6 +2609,82 @@ dialog#vault{width:min(780px,95vw);max-width:95vw;max-height:90dvh;position:fixe
  #vault-home>span>span:not(.v31-medal){font-size:12px}
 }
 </style>
+<style>
+/* Arcade 3.2 */
+#quests32{position:relative;isolation:isolate;overflow:hidden;text-align:left;background:radial-gradient(ellipse at 86% 0%,#27787950,transparent 58%),linear-gradient(122deg,#103647fa,#0a2031fa 73%);color:#f4fffe;padding:clamp(17px,2.4vw,32px);border:1px solid #78dfce82;border-radius:26px;margin:10px 0 24px;box-shadow:0 16px 38px #03162240}
+#quests32:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(#91efd527 1px,transparent 1.6px) 0 0/14px 14px;mask-image:linear-gradient(0deg,transparent 72%,black)}
+#quests32 :is(h3,h4,b,p,small){text-align:left;line-height:1.28;margin:0;color:inherit;font-family:inherit}
+#quests32 :is(.q32-row,.q32-head,.q32-tail),#quest-progress,#quest-week,.q32-tabs{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#quests32 .q32-head{margin-bottom:16px}
+#quests32 #quest-title{font-size:clamp(26px,3.8vw,40px);font-weight:900;letter-spacing:-.05em;line-height:1.08;margin-top:3px}
+#quests32 small{font-size:12px;color:#a6eeda;font-weight:800}
+#quests32 .q32-kicker{display:flex;align-items:center;gap:8px;letter-spacing:.13em;font-size:10px}
+.q32-kicker span{width:7px;height:7px;background:#a5fed1;border-radius:50%;box-shadow:0 0 10px #9df9c0}
+.q32-clock{text-align:right;border-radius:15px;border:1px solid #92e4dd46;padding:9px 16px;background:#06232e82}
+#quests32 .q32-clock small{font-size:11px;color:#b1d6dd;display:block;text-align:right}
+#quest-clock{display:block;color:#ffdf91;font-size:clamp(17px,2.5vw,25px);font-weight:900;letter-spacing:.04em;font-variant-numeric:tabular-nums;line-height:1.25}
+#quest-progress,#quest-series{font-size:13px;font-weight:750;color:#cdece9}
+#quest-progress span{display:flex;align-items:center;gap:4px}
+#quest-progress i{width:26px;height:8px;background:#02182299;border-radius:4px;border:1px solid #afd8e53a;transform:skewX(-20deg)}
+#quest-progress i.q32-lit{background:#92edc9;box-shadow:0 0 8px #80fbdc42}
+#quest-series{color:#ffdc94}
+#quest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+#quest-grid article{--tint:#95f0d7;--wash:#2b7b7859;display:flex;flex-direction:column;align-items:stretch;padding:clamp(14px,1.8vw,23px);border:1px solid #a6eada45;border-radius:19px;background:radial-gradient(ellipse at 0% 0%,var(--wash),transparent 90%),#0f2b40;min-width:0}
+#quest-grid .q32-m1{--tint:#bfd0ff;--wash:#4c5ea46b}
+#quest-grid .q32-m2{--tint:#ffdc92;--wash:#ba743247}
+#quest-grid .q32-symbol{display:grid;place-items:center;width:47px;height:47px;border-radius:15px;background:var(--wash);color:var(--tint);box-shadow:inset 0 0 0 1px #ffffff18}
+#quest-grid svg,#quest-week svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#quest-grid .q32-row b{font-size:14px;color:var(--tint);background:#051f317e;border-radius:20px;padding:7px 12px}
+#quest-grid h4{font-size:clamp(19px,2.2vw,24px);letter-spacing:-.04em;margin:15px 0 3px}
+#quest-grid article small{color:var(--tint)}
+#quest-grid article p,#quests32 .q32-tail p,#quests32 details p{font-size:14px;line-height:1.48;color:#c3dce4;margin:8px 0 17px}
+#quest-grid button,#quest-week,.q32-tabs button{font-family:inherit;font-size:14px;font-weight:850;padding:12px 14px;min-height:44px;background:var(--tint);color:#0a2836;border:1px solid transparent;border-radius:13px;transition:filter .15s,background .15s}
+#quest-grid button{margin-top:auto}
+#quest-grid button:enabled:hover,#quest-week:hover,.q32-tabs button:hover{filter:brightness(1.13)}
+#quest-grid button:disabled{background:#041a2b96;color:var(--tint);cursor:default;border-color:#99cece4f}
+#quest-grid .q32-done .q32-symbol{background:#183c46;color:#a1f2c9}
+#quests32 .q32-tail{margin-top:19px}
+#quests32 .q32-tail b{font-size:15px;color:#ffdc94}
+#quests32 .q32-tail p{margin:4px 0 0;font-size:13px}
+#quest-week{background:#1b4456;color:#e5fffa;border-color:#8fddc757;flex-shrink:0;justify-content:center}
+#quest-week svg{width:19px;height:19px;color:#9eebcf;stroke-width:1.7}
+#quests32 details{font-size:13px;margin-top:14px;line-height:1.5;border-top:1px solid #9ed4da32}
+#quests32 summary{cursor:pointer;color:#a7e4da;font-weight:750;margin-top:12px;width:fit-content}
+#quests32 details p{max-width:84ch;margin:9px 0;font-size:13px}
+#quests32 :is(button,summary):focus-visible,.q32-tabs button:focus-visible{outline:2px solid #ffdc94;outline-offset:3px}
+#arc-body .q32-goal,#arc-body .q32-win{background:#0d3446;border-radius:10px;color:#b1f3de;font-size:13px;font-weight:750;text-align:center;padding:8px 12px;margin:10px 0}
+#arc-body .q32-win{color:#ffe49e;background:#fbc44114;border:1px solid #fcd98966}
+#league .q32-tabs{margin:0 0 12px;background:#031c29;border-radius:14px;padding:4px;gap:4px}
+#league .q32-tabs button{flex:1;background:transparent;color:#cff4ed;padding:8px;min-height:38px}
+#league .q32-tabs button[aria-pressed=true]{background:#98eed1;color:#0b2836}
+@media(max-width:800px){
+ #quest-grid{grid-template-columns:1fr;gap:10px}
+ #quest-grid article{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:2px 8px;padding:14px}
+ #quest-grid article .q32-row{grid-area:1/2/3/3;flex-direction:row-reverse;gap:7px}
+ #quest-grid article .q32-symbol{width:36px;height:36px;border-radius:12px}
+ #quest-grid article .q32-row b{font-size:12px;padding:5px 8px}
+ #quest-grid h4{margin:0}
+ #quest-grid article p,#quest-grid article button{grid-column:1/-1}
+ #quest-grid article p{margin:5px 0 9px}
+ #quest-grid svg{width:25px;height:25px}
+ #quests32 .q32-tail{align-items:flex-start;flex-direction:column}
+ #quest-week{width:100%}
+}
+@media(max-width:550px){
+ #quests32 .q32-head{align-items:flex-start;gap:6px}
+ #quests32 #quest-title{font-size:23px}
+ #quests32 .q32-kicker{font-size:9px;letter-spacing:.04em}
+ #quests32 .q32-clock{padding:7px 9px}
+ #quests32 .q32-clock small{font-size:9px}
+ #quests32>.q32-row{flex-wrap:wrap;gap:6px}
+ #quest-series,#quest-progress{font-size:12px}
+ #quest-progress i{width:17px}
+ #quest-grid article .q32-symbol{display:none}
+ #quest-grid h4{font-size:18px}
+ #league .q32-tabs button{font-size:12px}
+}
+@media(max-width:380px){#quests32 .q32-head{flex-wrap:wrap}#quests32 .q32-clock{display:flex;align-items:center;justify-content:space-between;width:100%}#quests32 .q32-clock small{font-size:11px}}
+</style>
 </head>
 <body>
 <dialog id="museum-intro" aria-label="DUALITY, musée Nintendo 3DS" aria-describedby="boot-start" tabindex="-1">
@@ -2812,7 +2888,26 @@ dialog#vault{width:min(780px,95vw);max-width:95vw;max-height:90dvh;position:fixe
    <div><div class="eyebrow"><span class="section-index">02</span> MINI-JEUX</div><h2 id="arc-title">La salle d’arcade<span>.</span></h2></div>
    <p>672 questions, cinq par partie. Moins tu demandes d’indices, plus tu gagnes d’XP.</p>
   </div>
+  <section id="quests32" aria-labelledby="quest-title">
+   <div class="q32-head">
+    <div><small class="q32-kicker"><span aria-hidden="true"></span> ARCADE &nbsp; / &nbsp; MISSIONS</small>
+     <h3 id="quest-title">Défis du jour</h3></div>
+    <div class="q32-clock"><small>Renouvellement dans</small><strong id="quest-clock" role="timer">--:--:--</strong></div>
+   </div>
+   <div class="q32-row"><div id="quest-progress" aria-live="polite"></div><span id="quest-series"></span></div>
+   <div id="quest-grid"></div>
+   <div class="q32-tail">
+    <div><b id="quest-gift"></b><p id="quest-info"></p></div>
+    <button id="quest-week" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h6v11H3zM9 4h6v17H9zM15 14h6v7h-6z"/></svg>Top de la semaine <span aria-hidden="true">→</span></button>
+   </div>
+   <details><summary>Comment gagner les bonus ?</summary>
+    <p>Connecte-toi, puis termine les cinq questions du mini-jeu indiqué en respectant l’objectif. Tu peux réessayer autant de fois que tu veux. Chaque défi rapporte son bonus une seule fois par jour. Tes autres parties rapportent toujours les XP des bonnes réponses.</p>
+    <p>Réponds au moins une fois chaque jour pour prolonger ta série. Termine les trois défis pour recevoir 5 XP de plus par jour de série, jusqu’à 35 XP. Si tu manques une journée, tu gardes tous tes XP et ton record.</p>
+    <p>Le jour et la semaine sont ceux du début de la partie. Les défis changent à minuit UTC et le classement repart le lundi à minuit UTC. Il compte tous les XP des parties et des défis de la semaine, hors équipe de modération et comptes suspendus.</p>
+   </details>
+  </section>
   <div class="arc-grid">
+   <!-- Mini-jeux et objectifs du jour -->
    <button type="button" class="arc-choice" data-quiz="0">
     <span class="arc-tag">01 &nbsp; / &nbsp; INDICES</span>
     <svg viewBox="0 0 280 172" class="arc-illustration" aria-hidden="true">
@@ -3097,7 +3192,7 @@ dialog#vault{width:min(780px,95vw);max-width:95vw;max-height:90dvh;position:fixe
  </form>
 </dialog>
 
-<footer><span>DUALITY · MUSÉE NINTENDO 3DS</span><span>VERSION 3.1</span><button id="theme-credits" type="button" onclick="document.getElementById('theme-credit-dialog').showModal()">Crédits des décors</button></footer>
+<footer><span>DUALITY · MUSÉE NINTENDO 3DS</span><span>VERSION 3.2</span><button id="theme-credits" type="button" onclick="document.getElementById('theme-credit-dialog').showModal()">Crédits des décors</button></footer>
 
 <div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
 <button class="lightbox-close" onclick="closeLightbox()">×</button>
@@ -7072,7 +7167,8 @@ function createBootScene(canvas,reduced){
  <div class="v23-head"><div><small>ARCADE &nbsp; / &nbsp; TOP 100</small><h2 id="league-title">Classement général</h2></div>
   <button type="button" class="v23-close" aria-label="Fermer le classement" id="league-close">×</button></div>
  <div class="v23-content">
-  <div class="v23-actions"><p>Membres uniquement · XP cumulée sur tous les mini-jeux</p><button type="button" id="league-refresh">Actualiser</button></div>
+  <div class="q32-tabs" role="group" aria-label="Période du classement"><button id="q32-all" type="button" aria-pressed="true">Général</button><button id="q32-weekly" type="button" aria-pressed="false">Cette semaine</button></div>
+   <div class="v23-actions"><p id="q32-dates">Membres uniquement · XP cumulée sur tous les mini-jeux</p><button type="button" id="league-refresh">Actualiser</button></div>
   <p id="league-msg" role="status" aria-live="polite"></p>
   <ol id="league-list" aria-label="Les cent meilleurs scores"></ol>
   <p class="v23-detail">L’équipe et les comptes bannis sont exclus. En cas d’égalité, les pseudos partagent le même rang.</p>
@@ -7474,7 +7570,7 @@ function nameError(e){
   if(e.message==='conflict')return 'Le profil a changé depuis son ouverture. Actualise la page avant de réessayer.';
   return '';
 }
-// Une ligne de classement contient seulement le pseudo et le cumul d’XP.
+// Les lignes publiques contiennent le pseudo, le cumul et le compteur hebdomadaire.
 const rowRef=name=>F.doc(db,'standings',handleKey(name));
 const validPoints=n=>Number.isSafeInteger(n)&&n>=0;
 function career(record){
@@ -7489,7 +7585,7 @@ async function memberOnly(tx,id){
 function syncRow(tx,nickname,record,eligible,previous=nickname){
   if(previous&&(!nickname||handleKey(previous)!==handleKey(nickname)))tx.delete(rowRef(previous));
   if(!nickname)return;
-  if(eligible)tx.set(rowRef(nickname),{nickname,xp:career(record)});
+  if(eligible)tx.set(rowRef(nickname),{nickname,xp:career(record),...(record?.weekXP?{weekXP:record.weekXP}:{})});
   else tx.delete(rowRef(nickname));
 }
 async function seedLeague(alive){
@@ -7771,6 +7867,7 @@ async function stateChanged(user){
   club.reset();
   staff.reset();
   mail.session(user);visit30.auth(user);
+  missions.session(user);
   trophies.session(user);
   resetEditor();
   setRankOwner(user?.uid||null);
@@ -7791,6 +7888,7 @@ async function stateChanged(user){
     if(ticket!==generation)return;
     arcade.loadSolo(user.uid,snap.data()?.arcadeSolo);
     trophies.restore(user.uid,snap.data());
+    missions.progress(user.uid,snap.data()?.arcadeSolo);
     profileExists=typeof snap.data()?.nickname==='string';displayProfile(profileExists?snap.data():{});
     profileReady=true;
     note(profileExists?'Modifications enregistrées automatiquement.':'Choisis ton pseudo pour sauvegarder ton profil.');
@@ -8533,18 +8631,19 @@ const arcade=(()=>{
       let d;
       if(start){
         const total=career(p);
-        d={...newMatch(Math.min(10000,total),F.serverTimestamp()),key:matchKey,total,v:23,seed:p?.seed??F.serverTimestamp(),cycle:nextCycle(p?.cycle,kind)};
+        d={...newMatch(Math.min(10000,total),F.serverTimestamp()),key:matchKey,total,v:23,...missions.fields(p),seed:p?.seed??F.serverTimestamp(),cycle:nextCycle(p?.cycle,kind)};
       }else{
         if(!p||p.v!==23||p.key!==previous.key||p.turn!==previous.turn||p.hint!==previous.hint||
           p.kind!==previous.kind||p.mode!==previous.mode||p.total!==previous.total||
           p.points!==previous.points||!p.started.isEqual(previous.started))throw Error('session');
         if(hint)d={...p,hint:p.hint+1};
         else{
-          d=answer(p,id,F.serverTimestamp());d.total=p.total+d.last;
-          const member=d.last&&data.nickname&&await memberOnly(tx,uid);
-          await trophies.countTurn(tx,uid,p,d,target(p)[6]);
-          if(member)syncRow(tx,data.nickname,d,true);
-          if(d.last&&data.sharing&&p.xp!==d.xp)shareCard(tx,uid,data,{arcadeSolo:d});
+          d=answer(p,id,F.serverTimestamp());
+          const member=(d.last||d.turn===5)&&data.nickname&&await memberOnly(tx,uid);
+          const stats=await trophies.countTurn(tx,uid,p,d,target(p)[6]);
+          missions.credit(p,d,stats);
+          if(member&&d.total!==p.total)syncRow(tx,data.nickname,d,true);
+          if(data.sharing&&p.xp!==d.xp)shareCard(tx,uid,data,{arcadeSolo:d});
         }
       }
       if(epoch!==token||auth?.currentUser?.uid!==uid)throw Error('session');
@@ -8573,13 +8672,14 @@ const arcade=(()=>{
         start?{...newMatch(0,null),order:practiceOrder(kind)}:hint?{...previous,hint:previous.hint+1}:answer(previous,value,null);
       if(uid&&uid===player)updateXP(next.xp);
       if(uid&&uid===player&&!hint)trophies.progress(uid,next);
+      if(uid&&uid===player&&!hint)missions.progress(uid,next);
       if(epoch!==token||!box.open)return;
       match=next;lock(false);
       if(start){results=[];question()}
       else if(hint)renderQuestion();
       else{
         const card=target(previous);
-        results.push({title:card[1],gain:next.last,delta:uid&&!staff.admin(uid)?next.last:0});
+        results.push({title:card[1],gain:next.last,gift:missions.earned(previous,next),delta:uid&&!staff.admin(uid)?next.last:0});
         renderQuestion(previous,next);
       }
     }catch(error){
@@ -8634,10 +8734,10 @@ const arcade=(()=>{
     if(verdict&&roundUid){
       const displayXP=staff.admin(roundUid)?10000:verdict.xp,r=position(displayXP);
       const meter='<small>'+label(displayXP)+'</small><div class="arc-meter"><i class="'+(r.master?'gold':'')+'" style="width:'+r.percent+'%"></i></div>';
-      info=info.slice(0,-6)+meter+'</div>';
+      info=info.slice(0,-6)+missions.result(missions.earned(p,verdict),p)+meter+'</div>';
     }
     show(`<div class="arc-row" tabindex="-1"><span>Question ${step+1} / 5</span><span class="arc-value">${verdict?match.wins+' / '+match.turn+' réussies':reward(p)+' '+unit+' en jeu'}</span></div>
-      <div class="arc-steps" aria-hidden="true">${track}</div>${visual}
+      <div class="arc-steps" aria-hidden="true">${track}</div>${roundUid&&!verdict&&missions.note(p)?'<p class="q32-goal">'+missions.note(p)+'</p>':''}${visual}
       ${free?form:verdict&&p.mode===3&&p.hint<3?'':'<div class="arc-options">'+options+'</div>'}${info}
       <div class="arc-actions">${verdict?button('next',step===4?'Voir le bilan  →':'Question suivante  →','primary'):next+button('pass','Passer','plain')}</div>`,verdict?'.arc-verdict':'.arc-row');
     if(free){
@@ -8664,13 +8764,14 @@ const arcade=(()=>{
   }
   function summary(){
     stage='summary';
+    const gift=results.at(-1)?.gift||0;
     const {wins,points}=match,xp=staff.admin(roundUid)?10000:match.xp,r=position(xp);
     const title=wins===5?'Sans faute !':wins>=3?'Bien joué !':'Partie terminée';
     const recap=results.map(q=>`<li class="${q.gain?'':'miss'}"><span>${esc(q.title)}</span><b>${q.gain?'+'+(roundUid&&q.delta?q.delta:q.gain)+(roundUid&&q.delta?' XP':' pts'):'—'}</b></li>`).join('');
     show(`<div class="arc-score" tabindex="-1"><strong>${wins} / 5</strong><h3>${title}</h3>
-      <p>${modes[match.mode]} · ${points} points${roundUid?(staff.admin(roundUid)?' · Rang maximum':' · +'+points+' XP enregistrés'):''}</p>
+      <p>${modes[match.mode]} · ${points} points${roundUid?(staff.admin(roundUid)?' · Rang maximum':' · +'+(points+gift)+' XP enregistrés'):''}</p>
       ${roundUid?`<div class="arc-meter"><i class="${r.master?'gold':''}" style="width:${r.percent}%"></i></div><b>${label(xp)}</b>`:'<p class="arc-note">Entraînement sans XP</p>'}</div>
-      <ul class="arc-recap">${recap}</ul>
+      ${missions.result(gift,match)}<ul class="arc-recap">${recap}</ul>
       <div class="arc-actions">${button('menu','Difficulté')+button('profile',player?'Mon profil':'Connexion','plain')+button(player&&!roundUid?'practice':'start','Rejouer  ↻','primary')}</div>`,'.arc-score');
   }
   body.addEventListener('click',e=>{
@@ -8976,7 +9077,7 @@ const staff=(()=>{
         const patch={nickname,bio,updatedAt:F.serverTimestamp()};
         if(remove&&d.photo)patch.photo=F.deleteField();
         const changeXP=xp!==validXP(now.arcadeSolo?.xp);
-        if(changeXP)patch.arcadeSolo={xp};
+        if(changeXP)patch.arcadeSolo={xp,...missions.fields(now.arcadeSolo)};
         const eligible=await memberOnly(tx,id);
         if(nickname!==now.nickname)await reserve(tx,id,now.nickname||'',nickname);
         if(changeXP||nickname!==now.nickname)syncRow(tx,nickname,patch.arcadeSolo||now.arcadeSolo,eligible,now.nickname);
@@ -9199,16 +9300,23 @@ $('share-link').onclick=async()=>{
 const league=(()=>{
   const box=$('league'),list=$('league-list'),info=$('league-msg');
   const fmt=n=>n.toLocaleString('fr-FR');
-  let request=0;
+  let request=0,weekly=false;
   async function load(){
     const token=++request;
     list.replaceChildren();info.textContent='Chargement du classement…';$('league-refresh').disabled=true;
+    const day=missions.current(),base=missions.base(day),monday=day-(day+3)%7;
+    const date=val=>new Date(val*86400000).toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'});
+    $('q32-dates').textContent=weekly?'Du '+date(monday)+' au '+date(monday+6)+' · XP des quiz et défis':'Membres uniquement · XP cumulée sur tous les mini-jeux';
+    $('league-title').textContent=weekly?'Top de la semaine':'Classement général';
+    $('q32-all').setAttribute('aria-pressed',String(!weekly));
+    $('q32-weekly').setAttribute('aria-pressed',String(weekly));
     try{
       if(!F||!db)throw Error('offline');
-      const q=F.query(F.collection(db,'standings'),F.orderBy('xp','desc'),F.limit(100));
+      const ordering=weekly?[F.where('weekXP','>',base),F.where('weekXP','<',base+missions.scale),F.orderBy('weekXP','desc')]:[F.orderBy('xp','desc')];
+      const q=F.query(F.collection(db,'standings'),...ordering,F.limit(100));
       const data=await F.getDocsFromServer(q);
       if(!box.open||request!==token)return;
-      const rows=data.docs.map(doc=>doc.data());
+      const rows=data.docs.map(doc=>{const d=doc.data();return {...d,career:d.xp,xp:weekly?d.weekXP-base:d.xp}});
       const me=currentUid&&profileReady&&saved.nickname?handleKey(saved.nickname):'';
       let myRank=0,place=0;
       rows.forEach((entry,i)=>{
@@ -9216,7 +9324,7 @@ const league=(()=>{
         const own=me&&handleKey(entry.nickname)===me;
         const li=document.createElement('li');li.dataset.place=String(place);
         if(own){li.classList.add('is-me');myRank=place}
-        const level=entry.xp>=10000?'Master':'Niveau '+(1+Math.floor(entry.xp/100));
+        const level=entry.career>=10000?'Master':'Niveau '+(1+Math.floor(entry.career/100));
         li.innerHTML=`<b>${place}</b><span><strong dir="auto">${esc(entry.nickname)}</strong>${own?'<em>Toi</em>':''}<small>${level}</small></span><i>${fmt(entry.xp)} XP</i>`;
         list.append(li);
       });
@@ -9225,7 +9333,11 @@ const league=(()=>{
       if(request===token)info.textContent='Classement indisponible. Vérifie ta connexion et réessaie dans un instant.';
     }finally{if(request===token)$('league-refresh').disabled=false}
   }
-  $('league-open').onclick=()=>{box.showModal();box.scrollTop=0;void load()};
+  function display(week){
+    weekly=week;if(!box.open)box.showModal();box.scrollTop=0;void load();
+  }
+  $('league-open').onclick=$('q32-all').onclick=()=>display(false);
+  $('quest-week').onclick=$('q32-weekly').onclick=()=>display(true);
   $('league-close').onclick=()=>box.close();
   box.addEventListener('close',()=>{++request;list.replaceChildren()});
   $('league-refresh').onclick=load;
@@ -9714,6 +9826,7 @@ const visit30=(()=>{
     ['.club-library','Crée ta collection','Une fois connecté, ouvre le catalogue pour ajouter tes objets. Coche « J’y ai joué » pour noter un jeu. Ta collection est privée par défaut.'],
     ['.club-entry [data-club="friends"]','Retrouve tes amis','Dans « Public / Privé », passe en public si tu veux partager ta collection. Cherche un pseudo exact pour inviter un ami. Sur sa fiche, « Signaler » permet de prévenir l’équipe.'],
     ['#arcade','Teste tes connaissances','Identifie un jeu, un personnage ou une capture. Choisis une difficulté et joue avec un compte pour conserver tes XP.'],
+    ['#quests32','Les défis du jour','Une mission par mini-jeu et un bonus si tu termines les trois. Compare tes gains dans le classement de la semaine.'],
     ['#vault-home','Tes succès','Décroche des badges, suis tes statistiques et choisis jusqu’à trois distinctions à afficher sur ta fiche.'],
     ['#league-open','Le classement','Compare ta progression aux 100 membres qui ont gagné le plus d’XP.'],
     ['#univers','Les visages de la 3DS','Découvre le rôle de Mario, Link et Kirby et retrouve leurs jeux sur la console.'],
@@ -9800,6 +9913,17 @@ const visit30=(()=>{
 const mail=(()=>{
   // Les notes livrées avec le site fonctionnent aussi en local et sans compte.
   let releases=[
+  {
+    "id": 32,
+    "version": "3.2",
+    "title": "Trois défis chaque jour à la salle d’arcade",
+    "changes": [
+      "Retrouve une mission par mini-jeu. Les objectifs et les difficultés tournent chaque jour à minuit UTC. Termine les cinq questions pour valider un défi.",
+      "Chaque réussite rapporte 20, 35 ou 55 XP supplémentaires, une fois par jour et par défi. Le bonus est crédité automatiquement.",
+      "Décroche les trois missions pour gagner 5 XP par jour de série, jusqu’à 35 XP de plus. Ta série du palmarès est reprise.",
+      "Compare tes gains d’XP avec ceux des autres membres dans le Top 100 de la semaine. Le classement repart le lundi à minuit UTC. Le classement général garde tout ton historique."
+    ]
+  },
   {
     "id": 31,
     "version": "3.1",
@@ -10338,7 +10462,7 @@ const trophies=(()=>{
         receive(snap.data()||{});loaded|=flag;refresh();
       },()=>{if(t===seq){broken=true;refresh()}}));
     }
-    watch(record(id),1,d=>{stats=d});
+    watch(record(id),1,d=>{stats=d;missions.history(d)});
     watch(shelfRef(id),2,d=>{shelf=club.collectionStats(d.items)});
     watch(stamp(id),4,d=>{earned=d});
     watch(pins(id),8,d=>{pinned=clean(d.pins)});
@@ -10371,6 +10495,110 @@ const trophies=(()=>{
   q('login').onclick=()=>{box.close();trigger.click()};
   q('close').onclick=()=>box.close();
   return {session,restore,countTurn,erase,progress,visit,preview};
+})();
+const missions=(()=>{
+  // Trois bits par jour et un compteur hebdomadaire dans la sauvegarde de la partie.
+  const unit=86400000,scale=1000000000;
+  const dayOf=millis=>Math.floor(millis/unit);
+  const base=day=>Math.floor((day+3)/7)*scale;
+  const current=()=>dayOf(Date.now());
+  const maskAt=(p,day)=>Math.floor((p?.daily||0)/8)===day?p.daily%8:0;
+  const weekAt=(p,day)=>Math.floor((p?.weekXP||0)/scale)*scale===base(day)?p.weekXP%scale:0;
+  const fields=p=>({daily:p?.daily||0,weekXP:p?.weekXP||0});
+  const titles=['Jeu mystère','Qui suis-je ?','Arrêt sur image'];
+  const levels=['Facile','Moyen','Difficile','Expert'];
+  const icons=[
+    '<path d="m24 5 5.6 12 13 1.6-9.5 9.1L35.7 41 24 34.5 12.3 41l2.5-13.3-9.4-9.1 13-1.6Z"/><path d="m18 25 4 4 8-9"/>',
+    '<circle cx="23" cy="26" r="17"/><circle cx="23" cy="26" r="10"/><path d="m23 26 12-13m0 0V7l6-4v5h5l-5 5Z"/><circle cx="23" cy="26" r="2"/>',
+    '<path d="M27 4 9 28h13l-2 16 19-25H26Z"/><path d="m8 10 5 4m26 20-5-3M35 6l-2 4M10 39l4-3"/>'
+  ];
+  function goal(day,slot){
+    return {slot,kind:(slot+3-day%3)%3,bit:1<<slot,min:slot===2?1+day%2:0,
+      need:[1+day%2,3+Math.floor(day/2)%2,4-day%2][slot],xp:[20,35,55][slot]};
+  }
+  function credit(p,d,stats){
+    const day=dayOf(d.started.toMillis()),mask=maskAt(p,day),g=goal(day,(day+d.kind)%3);
+    const ok=d.turn===5&&!(mask&g.bit)&&d.wins>=g.need&&d.mode>=g.min;
+    const updated=ok?mask|g.bit:mask;
+    const bonus=ok?g.xp+(updated===7?Math.min(stats.streak,7)*5:0):0;
+    const gain=d.last+bonus;
+    d.daily=day*8+updated;
+    d.weekXP=base(day)+weekAt(p,day)+gain;
+    d.total=p.total+gain;d.xp=Math.min(d.total,10000);
+    return bonus;
+  }
+  const q=k=>$('quest-'+k);
+  let who='',game=null,stats={},day=-1,ready=false,serial=0;
+  const signed=()=>who&&auth?.currentUser?.uid===who;
+  function refresh(){
+    day=current();
+    const mask=maskAt(game,day);
+    const count=[1,2,4].filter(i=>mask&i).length;
+    const run=(stats.day===day||stats.day===day-1)?stats.streak||0:0;
+    const prize=Math.min(7,stats.day===day?run:run+1)*5;
+    q('progress').innerHTML='<span aria-hidden="true">'+[0,1,2].map(i=>'<i class="'+(mask&(1<<i)?'q32-lit':'')+'"></i>').join('')+'</span>Défis · '+count+' / 3';
+    q('series').textContent=who?'Série · '+run+' jour'+(run>1?'s':''):'Bonus de série · jusqu’à 35 XP';
+    q('gift').textContent=who?(count===3?'Trio réussi · +'+prize+' XP de série obtenus':'Termine les trois défis pour gagner '+prize+' XP de série'):'Jusqu’à 145 XP de bonus par jour';
+    q('info').textContent=!who?'Connecte-toi pour participer. Les mini-jeux restent accessibles en invité.':
+      !ready?'Synchronisation de ton palmarès…':weekAt(game,day).toLocaleString('fr-FR')+' XP cette semaine · Récompenses automatiques';
+    const focus=document.activeElement?.dataset?.mission;
+    q('grid').innerHTML=[0,1,2].map(slot=>{
+      const g=goal(day,slot),done=!!(mask&g.bit);
+      const text='Termine une partie avec au moins '+g.need+' bonne'+(g.need===1?' réponse':'s réponses')+' sur 5.';
+      return '<article class="q32-m'+slot+(done?' q32-done':'')+'">'+
+        '<div class="q32-row"><span class="q32-symbol"><svg aria-hidden="true" viewBox="0 0 48 48">'+icons[slot]+'</svg></span><b>+'+g.xp+' XP</b></div>'+
+        '<h4>'+titles[g.kind]+'</h4><small>'+(g.min?levels[g.min]+' ou plus':'Toutes difficultés')+'</small>'+
+        '<p>'+text+'</p><button type="button" data-mission="'+slot+'" '+(done||who&&!ready?'disabled':'')+' aria-label="'+
+        (done?'Défi réussi':who?'Jouer':'Connexion')+' · '+titles[g.kind]+'">'+(done?'✓ Bonus obtenu':who?'Relever le défi →':'Se connecter →')+'</button></article>';
+    }).join('');
+    if(focus!=null)q('grid').querySelector('[data-mission="'+focus+'"]')?.focus({preventScroll:true});
+  }
+  function timer(){
+    if(document.hidden)return;
+    const now=Date.now();
+    if(day!==dayOf(now)){refresh();if($('league').open)league.refreshIfOpen()}
+    const s=86400-Math.floor((now%unit)/1000);
+    q('clock').textContent=[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':');
+  }
+  function session(user){
+    ++serial;who=user?.uid||'';game=null;stats={};ready=false;refresh();
+  }
+  function progress(uid,value){
+    if(who!==uid)return;
+    ++serial;game=value||{};ready=true;refresh();
+  }
+  function history(d){stats=d;refresh()}
+  function note(p){
+    if(!p?.started?.toMillis)return '';
+    const when=dayOf(p.started.toMillis()),g=goal(when,(when+p.kind)%3);
+    if(maskAt(p,when)&g.bit)return '';
+    return p.mode<g.min?'Défi du jour · '+levels[g.min]+' minimum':'Défi · '+Math.min(g.need,p.wins)+' / '+g.need+' bonnes réponses · +'+g.xp+' XP';
+  }
+  function result(extra,match){
+    if(!extra)return '';
+    const mission=goal(dayOf(match.started.toMillis()),(dayOf(match.started.toMillis())+match.kind)%3).xp,bonus=extra-mission;
+    return '<div class="q32-win" role="status">✦ Défi réussi · +'+mission+' XP'+(bonus>0?' · Série +'+bonus+' XP':'')+'</div>';
+  }
+  function earned(p,d){
+    return p?.total!=null&&d?.total!=null?Math.max(0,d.total-p.total-d.last):0;
+  }
+  q('grid').addEventListener('click',e=>{
+    const button=e.target.closest('button[data-mission]');
+    if(!button||button.disabled)return;
+    if(current()!==day){timer();return}
+    if(!signed()){trigger.click();return}
+    const g=goal(day,Number(button.dataset.mission));
+    document.querySelector('.arc-choice[data-quiz="'+g.kind+'"]').click();
+    const mode=$('arc-box').querySelector('[data-mode="'+g.min+'"]');
+    if($('arc-box').open&&mode)mode.click();
+  });
+  document.addEventListener('visibilitychange',async()=>{
+    timer();if(document.hidden||!signed()||!db||!ready)return;
+    const t=++serial;
+    try{const snap=await F.getDocFromServer(profileRef(who));if(t===serial&&signed())progress(who,snap.data()?.arcadeSolo)}catch{}
+  });
+  timer();setInterval(timer,1000);
+  return {session,progress,history,fields,credit,earned,note,result,base,current,scale,weekAt};
 })();
 setMode('login');updateControls();
 (async()=>{
