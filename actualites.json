@@ -1,5 +1,15 @@
 [
   {
+    "id": 31,
+    "version": "3.1",
+    "title": "Ton palmarès prend vie",
+    "changes": [
+      "Douze succès récompensent tes parties, ta régularité, tes niveaux et ta collection. Regarde la progression de chaque badge dans la salle d’arcade ou sur ton profil.",
+      "Épingle jusqu’à trois badges sur ta fiche. Seuls ces favoris suivent la visibilité de ton profil. Les statistiques restent personnelles.",
+      "Suis tes bonnes réponses, tes résultats par difficulté, tes licences les mieux maîtrisées, tes séries de jours et ta collection. Les nouveaux compteurs de jeu commencent en version 3.1. Les XP, la collection et la dernière partie enregistrée peuvent déjà débloquer des badges."
+    ]
+  },
+  {
     "id": 30,
     "version": "3.0",
     "title": "Ton courrier et tes premiers pas dans le musée",
